@@ -982,6 +982,23 @@ dl {
   letter-spacing: 0;
 }
 
+/* ---------- single-photo and contact photo ---------- */
+.gallery--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 420px;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.contact__photo {
+  margin: 1.5rem 0 0;
+  max-width: 300px;
+}
+.contact__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
 /* ---------- QR ---------- */
 .qr {
   display: flex;
@@ -1200,6 +1217,12 @@ dl {
   .qr img {
     width: 84px;
     height: 84px;
+  }
+  .gallery--one {
+    max-width: 55mm;
+  }
+  .contact__photo {
+    max-width: 45mm;
   }
 
   .award {

@@ -88,11 +88,11 @@
       <figure class="hero__figure">
         <div class="frame">
           <picture>
-            <source srcset="../assets/img/rover-bench.webp" type="image/webp">
-            <img src="../assets/img/rover-bench.jpg" width="960" height="1200" alt="روفر بأربع عجلات وعليه ESP32 ولوحة توصيل وعجلات صفراء، على طاولة في معرض الهندسة." fetchpriority="high" decoding="async">
+            <source srcset="../assets/img/hero.webp" type="image/webp">
+            <img src="../assets/img/hero.jpg" width="1400" height="1866" alt="أحمد واقفًا عند منصّة مشروعه في المعرض، وبجانبه بوستر الروفر والروفر وحاسوب على الطاولة." fetchpriority="high" decoding="async">
           </picture>
         </div>
-        <figcaption><span>شكل 1</span><span>الروفر على طاولة المعرض، كلية الهندسة، ديسمبر 2026.</span></figcaption>
+        <figcaption><span>شكل 1</span><span>عند المنصّة، معرض كلية الهندسة، ديسمبر 2026.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -116,7 +116,7 @@
           <div class="prose">
             <p>بنيته مع زميل واحد في مقرر الروبوتيكس: سيارة بأربع عجلات على متحكّمين دقيقين، تستشعر ما حولها بحساسات مسافة، وتبني خريطة محلية، وتخطّط مسارها في نافذة متصفح، ثم تقود نفسها حول العوائق. الـ <strong>ESP32</strong> هو المتحكّم الرئيسي، و<strong>Arduino Uno</strong> يتولّى القيادة منخفضة المستوى، وبينهما رابط تسلسلي.</p>
             <p>لا شيء يخرج من الطاولة: لا كاميرا، ولا اتصال بالإنترنت، ولا خدمة سحابية في أي جزء من المسار، وهذا هو مقصد التصميم كله، أن يعمل في ممر مخزن أو قبو بلا GPS. الملاحة بمخطّط <strong><bdi>Dynamic A*</bdi></strong> في واجهة متصفح، ومتحكّم <strong>MLP</strong> صغير ينعّم أوامر القيادة. توقيت المحركات PWM عتادي على المؤقّت Timer1، وعلى خط الطاقة 400 ميكروفاراد تنعيمًا حتى لا تُسقط المحركاتُ المنطقَ.</p>
-            <p>وحصل على <strong>المركز الأول</strong> في كلية الذكاء الاصطناعي، وعُرض المشروع في معرض المشاريع الهندسية بكلية الهندسة، وأرسلت الكلية شهادة شكر وتقدير بذلك.</p>
+            <p>وعرضت كلية الهندسة المشروع في معرضها للمشاريع الهندسية، وأرسلت شهادة شكر وتقدير عنه.</p>
           </div>
 
           <div class="flow" role="img" aria-label="المسار: استشعار، ثم خريطة، ثم تخطيط، ثم قيادة.">
@@ -150,7 +150,7 @@
           <div><dt>السحابة</dt><dd>لا يوجد. يعمل دون اتصال بالتصميم</dd></div>
           <div><dt>الفريق</dt><dd>شخصان، وكنت منسّق الفريق</dd></div>
           <div><dt>الإشراف</dt><dd>د. عماد الشيخ</dd></div>
-          <div><dt>النتيجة</dt><dd>المركز الأول، كلية الذكاء الاصطناعي، 2026</dd></div>
+          <div><dt>النتيجة</dt><dd>عُرض في معرض المشاريع الهندسية بكلية الهندسة، 2026</dd></div>
         </dl>
       </div>
 
@@ -171,13 +171,30 @@
         </figure>
       </div>
 
+      <div class="gallery gallery--two">
+        <figure>
+          <picture>
+            <source srcset="../assets/img/hardware.webp" type="image/webp">
+            <img src="../assets/img/hardware.jpg" width="1400" height="1866" alt="الروفر وسيارة ذكية صغيرة على مكتب، والأسلاك والحساسات ظاهرة." decoding="async">
+          </picture>
+          <figcaption><span>شكل 5</span><span>العتاد نفسه: متحكّمان، وبرج الحساسات، ودرايفر المحركات.</span></figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="../assets/img/stand.webp" type="image/webp">
+            <img src="../assets/img/stand.jpg" width="1400" height="1866" alt="منصّة المشروع من الأمام، والبوستر والروفر على الطاولة." decoding="async">
+          </picture>
+          <figcaption><span>شكل 6</span><span>المنصّة من الأمام، البوستر والروفر معًا.</span></figcaption>
+        </figure>
+      </div>
+
       <div class="gallery gallery--poster">
         <figure>
           <picture>
             <source srcset="../assets/img/poster.webp" type="image/webp">
             <img src="../assets/img/poster.jpg" width="1280" height="720" alt="بوستر المعرض: المشكلة، ومخطط النظام، والتطبيقات، والفريق." decoding="async">
           </picture>
-          <figcaption><span>شكل 4</span><span>بوستر المعرض. بيانات التواصل مطموسة عن قصد. <a href="../assets/img/poster.jpg">افتحه بالحجم الكامل</a>.</span></figcaption>
+          <figcaption><span>شكل 7</span><span>بوستر المعرض. بيانات التواصل مطموسة عن قصد. <a href="../assets/img/poster.jpg">افتحه بالحجم الكامل</a>.</span></figcaption>
         </figure>
       </div>
     </article>
@@ -316,15 +333,15 @@
     <div class="award">
       <div class="award__copy">
         <span class="label label--ink">جائزة</span>
-        <h3>المركز الأول، كلية الذكاء الاصطناعي</h3>
-        <p>المركز الأول في كليته، كلية الذكاء الاصطناعي، عن الروفر المنجَز لمقرر الروبوتيك بإشراف د. عماد الشيخ. وأرسلت كلية الهندسة شهادة شكر وتقدير لمشاركة المشروع في معرضها للمشاريع الهندسية، موقّعة من د. طارق حسنين، ود. طه شريف، ود. أماني إبراهيم. وحقل المستوى في تلك الشهادة يذكر سنة الدراسة، لا نتيجة ترتيب.</p>
+        <h3>تقدير في معرض المشاريع الهندسية</h3>
+        <p>عرضت كلية الهندسة الروفر في معرضها للمشاريع الهندسية 2026، وأرسلت شهادة شكر وتقدير عنه. أُنجز المشروع لمقرر الروبوتيك بإشراف د. عماد الشيخ، والشهادة موقّعة من د. طارق حسنين، ود. طه شريف، ود. أماني إبراهيم. والشهادة هي المستند، فتُعرض كما وصلت.</p>
       </div>
       <figure class="award__figure">
         <picture>
-          <source srcset="../assets/img/award-exhibition.webp" type="image/webp">
-          <img src="../assets/img/award-exhibition.jpg" width="591" height="420" alt="شهادة شكر وتقدير من كلية الهندسة لمشاركة مشروع الروفر في معرضها." decoding="async">
+          <source srcset="../assets/img/certificate-box.webp" type="image/webp">
+          <img src="../assets/img/certificate-box.jpg" width="1400" height="1866" alt="شهادة شكر وتقدير من كلية الهندسة داخل علبة التقديم." decoding="async">
         </picture>
-        <figcaption><span>شكل 5</span><span>تقدير من معرض كلية الهندسة.</span></figcaption>
+        <figcaption><span>شكل 8</span><span>الشهادة داخل علبة التقديم.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -357,6 +374,37 @@
         <div class="status">متحدّث</div>
       </div>
     </div>
+
+    <div class="gallery gallery--two">
+        <figure>
+          <picture>
+            <source srcset="../assets/img/teaching-class.webp" type="image/webp">
+            <img src="../assets/img/teaching-class.jpg" width="1400" height="1050" alt="أحمد يشرح أمام صفّ، وشاشة خلفه." decoding="async">
+          </picture>
+          <figcaption><span>شكل 9</span><span>جلسة تعليم أمام صفّ.</span></figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="../assets/img/teaching-deck.webp" type="image/webp">
+            <img src="../assets/img/teaching-deck.jpg" width="1200" height="1600" alt="أحمد يقدّم عرضًا والعرض على الشاشة خلفه." decoding="async">
+          </picture>
+          <figcaption><span>شكل 10</span><span>تقديم بعرض شرائح خلفي.</span></figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="../assets/img/creativa-session.webp" type="image/webp">
+            <img src="../assets/img/creativa-session.jpg" width="1400" height="1864" alt="أحمد يتحدّث في كريتيفا طنطا." decoding="async">
+          </picture>
+          <figcaption><span>شكل 11</span><span>جلسة في كريتيفا طنطا.</span></figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="../assets/img/creativa-talk.webp" type="image/webp">
+            <img src="../assets/img/creativa-talk.jpg" width="1400" height="1864" alt="أحمد أثناء حديثه في كريتيفا طنطا." decoding="async">
+          </picture>
+          <figcaption><span>شكل 12</span><span>أثناء الحديث في كريتيفا طنطا.</span></figcaption>
+        </figure>
+    </div>
   </section>
 
   <section class="wrap section" id="leadership">
@@ -368,8 +416,8 @@
     <div class="index">
       <div class="index__row">
         <div class="index__name">شباب مستقبل</div>
-        <div class="index__what">قيادة وتنسيق على مستوى محافظة الغربية، ثم مسؤوليات على المستوى المركزي في التقنية والتحوّل الرقمي. فرق ومبادرات وصلت إلى 400 مشارك.</div>
-        <div class="status">حتى 400</div>
+        <div class="index__what">المنسّق العام لمحافظة الغربية. فرق ومبادرات وصلت إلى 400 مشارك، وتنظيم فعاليات، وعمل في تنمية الشباب.</div>
+        <div class="status">منسّق عام</div>
       </div>
       <div class="index__row">
         <div class="index__name">جامعة المنوفية الأهلية</div>
@@ -391,6 +439,17 @@
         <div class="index__what">فعاليات <bdi>NASA Space Apps</bdi>، وفعاليات <bdi>GDG</bdi>، وفعاليات تقنية جامعية.</div>
         <div class="status">متطوّع</div>
       </div>
+    </div>
+  </section>
+
+    <div class="gallery gallery--one">
+        <figure>
+          <picture>
+            <source srcset="../assets/img/coordinator-card.webp" type="image/webp">
+            <img src="../assets/img/coordinator-card.jpg" width="1254" height="1254" alt="بطاقة إعلان شباب مستدام التي تسمّي أحمد مرزوق منسّقًا عامًا لمحافظة الغربية." decoding="async">
+          </picture>
+          <figcaption><span>شكل 13</span><span>إعلان الكيان نفسه عن الدور.</span></figcaption>
+        </figure>
     </div>
   </section>
 
@@ -451,6 +510,23 @@
         <p>أدرس الذكاء الاصطناعي وعلوم البيانات في جامعة المنوفية الأهلية، وأتخرّج في 2027. معظم ما أبنيه يقع عند تقاطع النص العربي مع الرؤية الحاسوبية: تعرّف على الحروف العربية، وتحديد اللهجة، وعمل التقييم غير اللافت الذي يخبرك هل تحسّن النموذج فعلًا أم لا.</p>
         <p>خارج الدراسة أبني أجهزة، لأن رقمًا على شاشة ليس مثل شيء يتحرّك. الروفر هو ما امتحنته لجنة. أعمل بـ Python وPyTorch افتراضيًا، وبـ C++ حين يكون هناك متحكّم دقيق، وأثق بخط أساس مقيس أكثر من لقطة من لوحة صدارة.</p>
       </div>
+      <div class="gallery gallery--two">
+        <figure>
+          <picture>
+            <source srcset="../assets/img/portrait.webp" type="image/webp">
+            <img src="../assets/img/portrait.jpg" width="720" height="1600" alt="صورة استوديو لأحمد مرزوق بالبدلة." decoding="async">
+          </picture>
+          <figcaption><span>شكل 14</span><span>طنطا، 2023.</span></figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="../assets/img/recording.webp" type="image/webp">
+            <img src="../assets/img/recording.jpg" width="1400" height="1866" alt="أحمد يسجّل محتوى على مكتب بإضاءة دائرية وحامل هاتف." decoding="async">
+          </picture>
+          <figcaption><span>شكل 15</span><span>تسجيل مقطع عن الذكاء الاصطناعي للطلاب.</span></figcaption>
+        </figure>
+      </div>
+
       <dl class="facts">
         <div><dt>المقر</dt><dd>طنطا، الغربية، مصر</dd></div>
         <div><dt>الدراسة</dt><dd>ذكاء اصطناعي وعلوم بيانات، جامعة المنوفية الأهلية، دفعة 2027</dd></div>
@@ -470,6 +546,12 @@
       <div>
         <p class="section__note" style="margin-bottom:0">متاح لتدريب في الذكاء الاصطناعي وتعلّم الآلة في مصر وعن بُعد. الكود عام، فابدأ من هناك، أو راسلني مباشرة.</p>
         <a class="contact__mail" href="mailto:ahmedgoucodj@gmail.com">ahmedgoucodj@gmail.com</a>
+        <figure class="contact__photo">
+          <picture>
+            <source srcset="../assets/img/desk.webp" type="image/webp">
+            <img src="../assets/img/desk.jpg" width="1400" height="1866" alt="أحمد على مكتب وحاسوب وميكروفون." decoding="async">
+          </picture>
+        </figure>
         <div class="qr">
           <img src="../assets/img/qr-site.svg" width="132" height="132" alt="رمز QR يفتح هذه الصفحة." decoding="async">
           <span class="label">امسح الرمز لفتح الصفحة</span>
