@@ -44,5 +44,12 @@
     "handle": "@ahmed_marzouk_100",
     "verified": true,
     "note": "Tracking parameters stripped. Public page returns 200 and carries the handle, with no 'page not available' response."
+  },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "url": "https://wa.me/201004920562",
+    "handle": "+20 100 492 0562",
+    "verified": true,
+    "note": "He asked for this publicly and was told it would be visible. Remove by deleting this one key; the contact block reads the file, not the markup."
   }
 }
