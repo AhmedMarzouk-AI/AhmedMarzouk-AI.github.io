@@ -1,0 +1,339 @@
+[
+  {
+    "slug": "cv-classical-pipelines-canny-harris-sift-ransac",
+    "repo": "cv-classical-pipelines-canny-harris-sift-ransac",
+    "name": "Classical CV pipelines",
+    "order": 1,
+    "image": "proj-cv.png",
+    "image_alt": {
+      "en": "Canny edge detection stages: the source photograph, gradients, non-maximum suppression and the final hysteresis edges.",
+      "ar": "مراحل كشف الحواف في Canny: الصورة الأصلية، والتدرّجات، وكبح القيم غير القصوى، والحواف النهائية."
+    },
+    "caption": {
+      "en": "The Canny stages from the notebook: gradient, suppression, hysteresis.",
+      "ar": "مراحل Canny من الدفتر: التدرّج، والكبح، والهستيريسيس."
+    },
+    "desc": {
+      "en": "Canny, Harris, SIFT and RANSAC written from scratch in NumPy, then wired into the pipeline that uses them, with every stage measured against OpenCV.",
+      "ar": "Canny وHarris وSIFT وRANSAC مكتوبة من الصفر بـ NumPy، ثم موصولة في خط المعالجة الذي يستخدمها، وكل مرحلة مقيسة أمام OpenCV."
+    },
+    "stack": "Python, NumPy, Jupyter",
+    "numbers": [
+      {
+        "v": "99.7%",
+        "k": {
+          "en": "Canny pixels within 1 px of OpenCV",
+          "ar": "بكسلات Canny داخل بكسل من OpenCV"
+        }
+      },
+      {
+        "v": "0.999907",
+        "k": {
+          "en": "Harris response correlation",
+          "ar": "ارتباط استجابة Harris"
+        }
+      },
+      {
+        "v": "99.2%",
+        "k": {
+          "en": "RANSAC inliers in 3 iterations",
+          "ar": "نقاط RANSAC الداخلية في 3 تكرارات"
+        }
+      }
+    ],
+    "shows": {
+      "en": "Four classic vision algorithms written from scratch, with the gap to OpenCV measured instead of hidden.",
+      "ar": "أربع خوارزميات رؤية كلاسيكية مكتوبة من الصفر، والفجوة إلى OpenCV مقيسة لا مخفيّة."
+    }
+  },
+  {
+    "slug": "arabic-dialect-id",
+    "repo": "arabic-dialect-id",
+    "name": "Arabic dialect identification",
+    "order": 2,
+    "image": "proj-dialect.png",
+    "image_alt": {
+      "en": "Confusion matrix of the five dialects on the held-out test set.",
+      "ar": "مصفوفة الالتباس للهجات الخمس على مجموعة الاختبار المحجوزة."
+    },
+    "caption": {
+      "en": "The committed confusion matrix: which dialects the model mixes up.",
+      "ar": "مصفوفة الالتباس المرفوعة مع المستودع: أي اللهجات يخلط بينها النموذج."
+    },
+    "desc": {
+      "en": "Given an Arabic tweet, say which country's dialect it is in, with a calibrated confidence and a confusion matrix that shows what it gets wrong.",
+      "ar": "يعطي تغريدة عربية، فيحدّد لهجة أي بلد كُتبت به، بثقة معايرة، ومصفوفة التباس تُظهر ما يخطئ فيه."
+    },
+    "stack": "Python, scikit-learn, TF-IDF, LinearSVC",
+    "numbers": [
+      {
+        "v": "86.6%",
+        "k": {
+          "en": "accuracy on 29,249 held-out tweets",
+          "ar": "دقة على 29,249 تغريدة محجوزة"
+        }
+      },
+      {
+        "v": "0.836",
+        "k": {
+          "en": "macro F1 across five dialects",
+          "ar": "F1 ماكرو على خمس لهجات"
+        }
+      },
+      {
+        "v": "0.903",
+        "k": {
+          "en": "F1 on the Egypt-vs-rest head",
+          "ar": "F1 في رأس مصر مقابل الباقي"
+        }
+      }
+    ],
+    "shows": {
+      "en": "Tells which Arab country a tweet's dialect is from, and shows the confusion it makes.",
+      "ar": "يحدّد لهجة التغريدة وأي بلد عربي، ويُظهر الالتباس الذي يقع فيه."
+    }
+  },
+  {
+    "slug": "arabic-document-ocr-bench",
+    "repo": "arabic-document-ocr-bench",
+    "name": "Arabic OCR benchmark",
+    "order": 3,
+    "image": null,
+    "desc": {
+      "en": "A reproducible comparison of open-source OCR on real Arabic documents, with CER, WER and runtime per page measured on one sample set and an error breakdown for what breaks in Arabic.",
+      "ar": "مقارنة قابلة للتكرار بين أنظمة OCR مفتوحة على مستندات عربية حقيقية، بـ CER وWER وزمن لكل صفحة على العيّنة نفسها، مع تحليل الأخطاء التي تخصّ العربية."
+    },
+    "stack": "Python, Tesseract, EasyOCR, PaddleOCR",
+    "numbers": [
+      {
+        "v": "600",
+        "k": {
+          "en": "transcriptions over 150 pages, 4 systems",
+          "ar": "تفريغ على 150 صفحة و4 أنظمة"
+        }
+      },
+      {
+        "v": "0.474",
+        "k": {
+          "en": "best CER on the KHATT forms",
+          "ar": "أفضل CER على نماذج KHATT"
+        }
+      },
+      {
+        "v": "0.24s",
+        "k": {
+          "en": "per page, fastest system",
+          "ar": "لكل صفحة، أسرع نظام"
+        }
+      }
+    ],
+    "shows": {
+      "en": "Puts four open-source OCR systems on the same 150 Arabic documents and measures all of them.",
+      "ar": "يضع أربعة أنظمة OCR مفتوحة على 150 مستندًا عربيًا واحدًا ويقيسها كلها."
+    }
+  },
+  {
+    "slug": "arabic-nlp-serving",
+    "repo": "arabic-nlp-serving",
+    "name": "Serving an Arabic model",
+    "order": 4,
+    "image": null,
+    "desc": {
+      "en": "An AraBERT sentiment classifier behind FastAPI, exported to ONNX, quantised to int8 and load-tested until it saturates, with what int8 actually costs in accuracy.",
+      "ar": "مصنّف مشاعر عربي على AraBERT خلف FastAPI، مُصدَّر إلى ONNX ومكمَّم إلى int8، ومُختبَر بالحمل حتى التشبّع، مع كلفة int8 الحقيقية في الدقة."
+    },
+    "stack": "FastAPI, ONNX Runtime, int8, Prometheus",
+    "numbers": [
+      {
+        "v": "44.0",
+        "k": {
+          "en": "requests per second on one vCPU",
+          "ar": "طلب في الثانية على نواة واحدة"
+        }
+      },
+      {
+        "v": "22/25",
+        "k": {
+          "en": "p50 / p95 latency, ms",
+          "ar": "زمن الاستجابة p50 / p95 بالمللي ثانية"
+        }
+      },
+      {
+        "v": "5.1",
+        "k": {
+          "en": "macro F1 points paid for int8",
+          "ar": "نقاط F1 ماكرو ثمنًا لـ int8"
+        }
+      }
+    ],
+    "shows": {
+      "en": "An Arabic sentiment model behind an API, load-tested until it saturates, with the cost of int8 stated.",
+      "ar": "نموذج مشاعر عربي خلف واجهة، مختبَر بالحمل حتى التشبّع، وكلفة int8 معلنة."
+    }
+  },
+  {
+    "slug": "egypt-power-transition",
+    "repo": "egypt-power-transition",
+    "name": "Egypt's power transition",
+    "order": 5,
+    "image": "proj-power.png",
+    "image_alt": {
+      "en": "Egypt's electricity generation mix by source, drawn from the pipeline's own tables.",
+      "ar": "مزيج توليد الكهرباء في مصر بحسب المصدر، مرسوم من جداول خط المعالجة نفسه."
+    },
+    "caption": {
+      "en": "Generation mix, produced by `make all`, not typed by hand.",
+      "ar": "مزيج التوليد، يخرجه make all ولا يُكتب بيد."
+    },
+    "desc": {
+      "en": "Where Egypt's electricity comes from, how far it is from its own renewable target, and what the next decade looks like if nothing changes, rebuilt from public data.",
+      "ar": "من أين تأتي كهرباء مصر، وكم تبعد عن هدفها المتجدّد، وكيف يبدو العقد القادم إن لم يتغيّر شيء، معاد بناؤه من بيانات عامة."
+    },
+    "stack": "Python, pandas, Ember, World Bank, OWID",
+    "numbers": [
+      {
+        "v": "241.6",
+        "k": {
+          "en": "TWh generated in 2025",
+          "ar": "تيراواط ساعة مولّدة في 2025"
+        }
+      },
+      {
+        "v": "13.8%",
+        "k": {
+          "en": "renewables share, up from 12.0%",
+          "ar": "نسبة المتجدّد، صعودًا من 12.0%"
+        }
+      },
+      {
+        "v": "2.82",
+        "k": {
+          "en": "points a year needed; 0.27 delivered",
+          "ar": "نقطة سنويًا مطلوبة؛ والمُنجَز 0.27"
+        }
+      }
+    ],
+    "shows": {
+      "en": "Egypt's electricity mix and its 42%-by-2035 target, rebuilt from public data with every figure generated.",
+      "ar": "مزيج الكهرباء في مصر وهدف 42% بحلول 2035، معاد من بيانات عامة وكل رقم فيه مولَّد."
+    }
+  },
+  {
+    "slug": "internship-radar",
+    "repo": "internship-radar",
+    "name": "Internship radar",
+    "order": 6,
+    "image": null,
+    "desc": {
+      "en": "Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.",
+      "ar": "يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويصفّيها، ويحذف الوظيفة المكرّرة، ويكتب خلاصة يومية مرتّبة."
+    },
+    "stack": "Python, GitHub Actions",
+    "numbers": [
+      {
+        "v": "5",
+        "k": {
+          "en": "job boards, four need no key",
+          "ar": "مواقع وظائف، أربعة بلا مفتاح"
+        }
+      },
+      {
+        "v": "1",
+        "k": {
+          "en": "digest a day, committed by cron",
+          "ar": "خلاصة يوميًا يرفعها cron"
+        }
+      }
+    ],
+    "shows": {
+      "en": "Watches five job boards for AI internships a student in Egypt could actually get, and ranks them daily.",
+      "ar": "يراقب خمسة مواقع وظائف لتدريب ذكاء اصطناعي يستطيع طالب في مصر الحصول عليه، ويرتّبها يوميًا."
+    }
+  },
+  {
+    "slug": "egyptian-text-corpus-eda",
+    "repo": "egyptian-text-corpus-eda",
+    "name": "Inside 1.9M Egyptian texts",
+    "order": 7,
+    "image": "proj-corpus.png",
+    "image_alt": {
+      "en": "Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents.",
+      "ar": "توزيع السجل في المدوّنة: مصري خالص، ومختلط، ويميل إلى الفصحى."
+    },
+    "caption": {
+      "en": "The register split, generated by the pipeline from the corpus itself.",
+      "ar": "توزيع السجل، يخرجه خط المعالجة من المدوّنة نفسها."
+    },
+    "desc": {
+      "en": "An exploratory analysis of a 1.9M-document Egyptian corpus: how much is dialect, how much is code-switched, how much was stripped before publication.",
+      "ar": "تحليل استكشافي لمدوّنة مصرية من 1.9 مليون مستند: كم فيها من اللهجة، وكم من التبديل اللغوي، وكم أُزيل قبل النشر."
+    },
+    "stack": "Python, pandas, Matplotlib",
+    "numbers": [
+      {
+        "v": "1.92M",
+        "k": {
+          "en": "documents, 130.1M tokens",
+          "ar": "مستند، و130.1 مليون كلمة"
+        }
+      },
+      {
+        "v": "97.16%",
+        "k": {
+          "en": "Egyptian-only, 0.06% MSA-leaning",
+          "ar": "مصري خالص، و0.06% يميل للفصحى"
+        }
+      },
+      {
+        "v": "0.02%",
+        "k": {
+          "en": "exact duplicate rate",
+          "ar": "نسبة التكرار الحرفي"
+        }
+      }
+    ],
+    "shows": {
+      "en": "Opens a 1.9M-document Egyptian corpus and reports what is actually inside it before anyone trains on it.",
+      "ar": "يفتح مدوّنة مصرية من 1.9 مليون مستند ويقول ما فيها فعلًا قبل أن يتدرّب عليها أحد."
+    }
+  },
+  {
+    "slug": "arxiv-arabic-digest",
+    "repo": "arxiv-arabic-digest",
+    "name": "Arabic arXiv digest",
+    "order": 8,
+    "image": null,
+    "desc": {
+      "en": "A daily digest, in Arabic, of the new arXiv papers that matter for Arabic NLP and computer vision. It remembers what it already showed you and writes one readable page a day.",
+      "ar": "خلاصة يومية بالعربية لأوراق arXiv الجديدة المهمة في معالجة العربية والرؤية الحاسوبية، تتذكّر ما عرضته سابقًا وتكتب صفحة واحدة مقروءة كل يوم."
+    },
+    "stack": "Python, arXiv API, GitHub Actions",
+    "numbers": [
+      {
+        "v": "257",
+        "k": {
+          "en": "papers fetched in a run",
+          "ar": "ورقة تُجلب في التشغيل"
+        }
+      },
+      {
+        "v": "233",
+        "k": {
+          "en": "past the relevance filter",
+          "ar": "تجاوزت فلتر الصلة"
+        }
+      },
+      {
+        "v": "12",
+        "k": {
+          "en": "in that day's digest",
+          "ar": "في خلاصة ذلك اليوم"
+        }
+      }
+    ],
+    "shows": {
+      "en": "A daily Arabic digest of new arXiv papers on Arabic NLP and vision, built to survive a reading pile.",
+      "ar": "خلاصة يومية بالعربية لأوراق arXiv الجديدة في العربية والرؤية، مبنية لتنجو من كومة القراءة."
+    }
+  }
+]
