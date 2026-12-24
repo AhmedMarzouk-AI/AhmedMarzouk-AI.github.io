@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Ahmed Marzouk">
-  <rect width="32" height="32" rx="4" fill="#16150f"/>
-  <path d="M9.5 23.5 16 8.5l6.5 15" fill="none" stroke="#f5f2ea" stroke-width="2.4" stroke-linecap="square"/>
-  <path d="M12.4 18.2h7.2" fill="none" stroke="#f5f2ea" stroke-width="2.4"/>
-  <circle cx="25.5" cy="7.5" r="2.6" fill="#a83a1c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ahmed Marzouk">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C5CFF"/>
+      <stop offset="0.55" stop-color="#4A7DFF"/>
+      <stop offset="1" stop-color="#FFB37B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0B0E14"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="url(#g)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M18 45 L27.5 19 L32.5 19 L42 45 L37.6 45 L35.4 38.6 L24.4 38.6 L22.4 45 Z M25.8 34.9 L34 34.9 L30 22.6 Z" fill="#E8E6E1"/>
+  <circle cx="47" cy="20" r="4" fill="url(#g)"/>
 </svg>

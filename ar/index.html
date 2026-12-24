@@ -6,8 +6,7 @@
 <title>أحمد مرزوق — رؤية حاسوبية ولغة عربية على أجهزة حقيقية</title>
 <meta name="description" content="أحمد مرزوق، طالب ذكاء اصطناعي وعلوم بيانات في جامعة المنوفية الأهلية. رؤية حاسوبية، معالجة لغة عربية، وروفر ذاتي القيادة بناه وعرضه في معرض كلية الهندسة.">
 <meta name="author" content="أحمد مرزوق">
-<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://ahmedmarzouk-ai.github.io/ar/">
 <link rel="alternate" hreflang="en" href="https://ahmedmarzouk-ai.github.io/">
 <link rel="alternate" hreflang="ar" href="https://ahmedmarzouk-ai.github.io/ar/">
@@ -16,24 +15,23 @@
 <meta property="og:title" content="أحمد مرزوق — ذكاء اصطناعي وعلوم بيانات">
 <meta property="og:description" content="رؤية حاسوبية، معالجة لغة عربية، وروفر يرسم المكان ويتجنّب العوائق دون اتصال بالسحابة.">
 <meta property="og:url" content="https://ahmedmarzouk-ai.github.io/ar/">
-<meta property="og:image" content="https://ahmedmarzouk-ai.github.io/assets/img/rover-demo.jpg">
+<meta property="og:image" content="https://ahmedmarzouk-ai.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar">
 <meta property="og:locale:alternate" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmedmarzouk-ai.github.io/assets/img/og.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/IBMPlexSansArabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css">
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem("theme");
-      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
-  })();
-</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="field" aria-hidden="true"></div>
 
 <header class="site-head">
   <div class="wrap site-head__in">
@@ -42,16 +40,13 @@
       <span class="brand__dot" aria-hidden="true"></span>
     </a>
     <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#work">العمل</a>
-      <a href="#index">الفهرس</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#rover">الروفر</a>
       <a href="#about">عني</a>
       <a href="#contact">تواصل</a>
     </nav>
     <div class="head-tools">
       <a class="lang-btn" href="../" hreflang="en" lang="en" aria-label="Read in English">English</a>
-      <button class="icon-btn" type="button" data-theme-toggle data-label-dark="الوضع الليلي" data-label-light="الوضع النهاري" aria-label="الوضع الليلي" aria-pressed="false">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.5Z"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -65,18 +60,19 @@
 
   <section class="wrap hero">
     <div class="hero__meta">
-      <span class="label label--ink">طنطا، مصر</span>
-      <span class="label">كلية الذكاء الاصطناعي · جامعة المنوفية الأهلية</span>
+      <span class="label">طنطا، مصر</span>
+      <span class="label">كلية الذكاء الاصطناعي &#183; جامعة المنوفية الأهلية</span>
       <span class="label">دفعة 2027</span>
       <a class="ghstat" href="https://github.com/AhmedMarzouk-AI" data-ghstat data-repos="{n} من المستودعات العامة" data-updated="آخر تحديث {date}"><i aria-hidden="true"></i><span data-ghstat-text>github.com/AhmedMarzouk-AI</span></a>
     </div>
 
     <div class="hero__grid">
       <div class="hero__copy">
-        <h1>أحمد <em>مرزوق</em></h1>
+        <h1>أحمد <em class="grad">مرزوق</em></h1>
+        <p class="hero__role">رؤية حاسوبية &#183; معالجة لغة عربية &#183; أنظمة مدمجة</p>
         <p class="hero__lede">أدرس الذكاء الاصطناعي وعلوم البيانات، وأبني أنظمة رؤية حاسوبية ومعالجة للغة العربية. وأهم جزء عندي هو ما يأتي بعد الدفتر: <strong>أن يصل النموذج إلى جهاز يعمل في مكان فيه ناس فعلاً.</strong></p>
         <div class="hero__actions">
-          <a class="btn" href="#work">شاهد الأعمال
+          <a class="btn" href="#projects">شاهد الأعمال
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
           </a>
           <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
@@ -88,24 +84,126 @@
       <figure class="hero__figure">
         <div class="frame">
           <picture>
-            <source srcset="../assets/img/hero.webp" type="image/webp">
-            <img src="../assets/img/hero.jpg" width="1400" height="1866" alt="أحمد واقفًا عند منصّة مشروعه في المعرض، وبجانبه بوستر الروفر والروفر وحاسوب على الطاولة." fetchpriority="high" decoding="async">
+            <source srcset="../assets/img/portrait-hero.webp" type="image/webp">
+            <img src="../assets/img/portrait-hero.jpg" width="1000" height="1333" alt="أحمد مرزوق جالسًا عند منصّة مشروعه بجاكيت أحمر، وبجانبه الروفر وبوستره على الطاولة." fetchpriority="high" decoding="async">
           </picture>
         </div>
-        <figcaption><span>شكل 1</span><span>عند المنصّة، معرض كلية الهندسة، ديسمبر 2026.</span></figcaption>
+        <figcaption><span>شكل 1</span><span>عند المنصّة مع الروفر، معرض كلية الهندسة، 2026.</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="wrap section" id="work">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>0.836</b><span>ماكرو F1 على خمس لهجات عربية، من 29,249 تغريدة</span></div>
+      <div class="stat"><b>44.0/s</b><span>نقطة خدمة لنموذج عربي، بوسيط زمن استجابة 22 مللي ثانية</span></div>
+      <div class="stat"><b>150</b><span>صفحة في معيار OCR العربي، و600 تفريغ نصي</span></div>
+      <div class="stat"><b>99.7%</b><span>من بكسلات Canny داخل بكسل واحد من OpenCV</span></div>
+    </div>
+  </div>
+
+  <!-- projects:start -->
+  <section class="wrap section" id="projects">
     <div class="section__head">
       <span class="num">01</span>
-      <h2>أعمال مختارة</h2>
+      <h2>المشاريع، بأرقامها</h2>
     </div>
+    <p class="section__note">كل مستودع عام، بأرقامه ومخرجاته. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة.</p>
+    <div class="pgrid">
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-cv.webp" type="image/webp"><img src="../assets/img/proj-cv.jpg" width="900" height="500" alt="مراحل كشف الحواف في Canny: الصورة الأصلية، والتدرّجات، وكبح القيم غير القصوى، والحواف النهائية." loading="lazy" decoding="async"></picture><figcaption>مراحل Canny من الدفتر: التدرّج، والكبح، والهستيريسيس.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac" rel="me">Classical CV pipelines</a></h3>
+          <p class="pcard__shows">أربع خوارزميات رؤية كلاسيكية مكتوبة من الصفر، والفجوة إلى OpenCV مقيسة لا مخفيّة.</p>
+          <p class="pcard__desc">Canny وHarris وSIFT وRANSAC مكتوبة من الصفر بـ NumPy، ثم موصولة في خط المعالجة الذي يستخدمها، وكل مرحلة مقيسة أمام OpenCV.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="99.7%">99.7%</b><span>بكسلات Canny داخل بكسل من OpenCV</span></div><div class="pcard__num"><b data-count="0.999907">0.999907</b><span>ارتباط استجابة Harris</span></div><div class="pcard__num"><b data-count="99.2%">99.2%</b><span>نقاط RANSAC الداخلية في 3 تكرارات</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, Jupyter</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-dialect.webp" type="image/webp"><img src="../assets/img/proj-dialect.jpg" width="900" height="500" alt="مصفوفة الالتباس للهجات الخمس على مجموعة الاختبار المحجوزة." loading="lazy" decoding="async"></picture><figcaption>مصفوفة الالتباس المرفوعة مع المستودع: أي اللهجات يخلط بينها النموذج.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id" rel="me">Arabic dialect identification</a></h3>
+          <p class="pcard__shows">يحدّد لهجة التغريدة وأي بلد عربي، ويُظهر الالتباس الذي يقع فيه.</p>
+          <p class="pcard__desc">يعطي تغريدة عربية، فيحدّد لهجة أي بلد كُتبت به، بثقة معايرة، ومصفوفة التباس تُظهر ما يخطئ فيه.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="86.6%">86.6%</b><span>دقة على 29,249 تغريدة محجوزة</span></div><div class="pcard__num"><b data-count="0.836">0.836</b><span>F1 ماكرو على خمس لهجات</span></div><div class="pcard__num"><b data-count="0.903">0.903</b><span>F1 في رأس مصر مقابل الباقي</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, TF-IDF, LinearSVC</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-document-ocr-bench" rel="me">Arabic OCR benchmark</a></h3>
+          <p class="pcard__shows">يضع أربعة أنظمة OCR مفتوحة على 150 مستندًا عربيًا واحدًا ويقيسها كلها.</p>
+          <p class="pcard__desc">مقارنة قابلة للتكرار بين أنظمة OCR مفتوحة على مستندات عربية حقيقية، بـ CER وWER وزمن لكل صفحة على العيّنة نفسها، مع تحليل الأخطاء التي تخصّ العربية.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="600">600</b><span>تفريغ على 150 صفحة و4 أنظمة</span></div><div class="pcard__num"><b data-count="0.474">0.474</b><span>أفضل CER على نماذج KHATT</span></div><div class="pcard__num"><b data-count="0.24s">0.24s</b><span>لكل صفحة، أسرع نظام</span></div></div>
+          <p class="pcard__foot"><span>Python, Tesseract, EasyOCR, PaddleOCR</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-document-ocr-bench">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-nlp-serving" rel="me">Serving an Arabic model</a></h3>
+          <p class="pcard__shows">نموذج مشاعر عربي خلف واجهة، مختبَر بالحمل حتى التشبّع، وكلفة int8 معلنة.</p>
+          <p class="pcard__desc">مصنّف مشاعر عربي على AraBERT خلف FastAPI، مُصدَّر إلى ONNX ومكمَّم إلى int8، ومُختبَر بالحمل حتى التشبّع، مع كلفة int8 الحقيقية في الدقة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="44.0">44.0</b><span>طلب في الثانية على نواة واحدة</span></div><div class="pcard__num"><b data-count="22/25">22/25</b><span>زمن الاستجابة p50 / p95 بالمللي ثانية</span></div><div class="pcard__num"><b data-count="5.1">5.1</b><span>نقاط F1 ماكرو ثمنًا لـ int8</span></div></div>
+          <p class="pcard__foot"><span>FastAPI, ONNX Runtime, int8, Prometheus</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-nlp-serving">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-power.webp" type="image/webp"><img src="../assets/img/proj-power.jpg" width="900" height="500" alt="مزيج توليد الكهرباء في مصر بحسب المصدر، مرسوم من جداول خط المعالجة نفسه." loading="lazy" decoding="async"></picture><figcaption>مزيج التوليد، يخرجه make all ولا يُكتب بيد.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/egypt-power-transition" rel="me">Egypt's power transition</a></h3>
+          <p class="pcard__shows">مزيج الكهرباء في مصر وهدف 42% بحلول 2035، معاد من بيانات عامة وكل رقم فيه مولَّد.</p>
+          <p class="pcard__desc">من أين تأتي كهرباء مصر، وكم تبعد عن هدفها المتجدّد، وكيف يبدو العقد القادم إن لم يتغيّر شيء، معاد بناؤه من بيانات عامة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="241.6">241.6</b><span>تيراواط ساعة مولّدة في 2025</span></div><div class="pcard__num"><b data-count="13.8%">13.8%</b><span>نسبة المتجدّد، صعودًا من 12.0%</span></div><div class="pcard__num"><b data-count="2.82">2.82</b><span>نقطة سنويًا مطلوبة؛ والمُنجَز 0.27</span></div></div>
+          <p class="pcard__foot"><span>Python, pandas, Ember, World Bank, OWID</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/egypt-power-transition">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar" rel="me">Internship radar</a></h3>
+          <p class="pcard__shows">يراقب خمسة مواقع وظائف لتدريب ذكاء اصطناعي يستطيع طالب في مصر الحصول عليه، ويرتّبها يوميًا.</p>
+          <p class="pcard__desc">يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويصفّيها، ويحذف الوظيفة المكرّرة، ويكتب خلاصة يومية مرتّبة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="5">5</b><span>مواقع وظائف، أربعة بلا مفتاح</span></div><div class="pcard__num"><b data-count="1">1</b><span>خلاصة يوميًا يرفعها cron</span></div></div>
+          <p class="pcard__foot"><span>Python, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/internship-radar">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-corpus.webp" type="image/webp"><img src="../assets/img/proj-corpus.jpg" width="900" height="500" alt="توزيع السجل في المدوّنة: مصري خالص، ومختلط، ويميل إلى الفصحى." loading="lazy" decoding="async"></picture><figcaption>توزيع السجل، يخرجه خط المعالجة من المدوّنة نفسها.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/egyptian-text-corpus-eda" rel="me">Inside 1.9M Egyptian texts</a></h3>
+          <p class="pcard__shows">يفتح مدوّنة مصرية من 1.9 مليون مستند ويقول ما فيها فعلًا قبل أن يتدرّب عليها أحد.</p>
+          <p class="pcard__desc">تحليل استكشافي لمدوّنة مصرية من 1.9 مليون مستند: كم فيها من اللهجة، وكم من التبديل اللغوي، وكم أُزيل قبل النشر.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="1.92M">1.92M</b><span>مستند، و130.1 مليون كلمة</span></div><div class="pcard__num"><b data-count="97.16%">97.16%</b><span>مصري خالص، و0.06% يميل للفصحى</span></div><div class="pcard__num"><b data-count="0.02%">0.02%</b><span>نسبة التكرار الحرفي</span></div></div>
+          <p class="pcard__foot"><span>Python, pandas, Matplotlib</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/egyptian-text-corpus-eda">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arxiv-arabic-digest" rel="me">Arabic arXiv digest</a></h3>
+          <p class="pcard__shows">خلاصة يومية بالعربية لأوراق arXiv الجديدة في العربية والرؤية، مبنية لتنجو من كومة القراءة.</p>
+          <p class="pcard__desc">خلاصة يومية بالعربية لأوراق arXiv الجديدة المهمة في معالجة العربية والرؤية الحاسوبية، تتذكّر ما عرضته سابقًا وتكتب صفحة واحدة مقروءة كل يوم.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="257">257</b><span>ورقة تُجلب في التشغيل</span></div><div class="pcard__num"><b data-count="233">233</b><span>تجاوزت فلتر الصلة</span></div><div class="pcard__num"><b data-count="12">12</b><span>في خلاصة ذلك اليوم</span></div></div>
+          <p class="pcard__foot"><span>Python, arXiv API, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arxiv-arabic-digest">المستودع &#8599;</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- projects:end -->
+
+  <section class="wrap section" id="rover">
+    <div class="section__head">
+      <span class="num">02</span>
+      <h2>الروفر بالتفصيل</h2>
+    </div>
+    <p class="section__note">المشروع الرئيسي: روبوت عليه أن يعمل في غرفة فيها ناس، دون أي اتصال بالسحابة.</p>
 
     <article class="case">
       <div class="case__kicker">
-        <span class="label label--ink">روبوتيكس · أنظمة مدمجة</span>
+        <span class="label label--ink">روبوتيكس &#183; أنظمة مدمجة</span>
         <span class="label">كلية الهندسة، جامعة المنوفية الأهلية</span>
         <span class="label">2026</span>
       </div>
@@ -114,8 +212,8 @@
       <div class="case__grid">
         <div>
           <div class="prose">
-            <p>بنيته مع زميل واحد في مقرر الروبوتيكس: سيارة بأربع عجلات على متحكّمين دقيقين، تستشعر ما حولها بحساسات مسافة، وتبني خريطة محلية، وتخطّط مسارها في نافذة متصفح، ثم تقود نفسها حول العوائق. الـ <strong>ESP32</strong> هو المتحكّم الرئيسي، و<strong>Arduino Uno</strong> يتولّى القيادة منخفضة المستوى، وبينهما رابط تسلسلي.</p>
-            <p>لا شيء يخرج من الطاولة: لا كاميرا، ولا اتصال بالإنترنت، ولا خدمة سحابية في أي جزء من المسار، وهذا هو مقصد التصميم كله، أن يعمل في ممر مخزن أو قبو بلا GPS. الملاحة بمخطّط <strong><bdi>Dynamic A*</bdi></strong> في واجهة متصفح، ومتحكّم <strong>MLP</strong> صغير ينعّم أوامر القيادة. توقيت المحركات PWM عتادي على المؤقّت Timer1، وعلى خط الطاقة 400 ميكروفاراد تنعيمًا حتى لا تُسقط المحركاتُ المنطقَ.</p>
+            <p>بنيته مع زميل واحد في مقرر الروبوتيكس: سيارة بأربع عجلات على متحكّمين دقيقين، تستشعر ما حولها بحساسات مسافة، وتبني خريطة محلية، وتخطّط مسارها في نافذة متصفح، ثم تقود نفسها حول العوائق. الـ <bdi>ESP32</bdi> هو المتحكّم الرئيسي، و<bdi>Arduino Uno</bdi> يتولّى القيادة منخفضة المستوى، وبينهما رابط تسلسلي.</p>
+            <p>لا شيء يخرج من الطاولة: لا كاميرا، ولا اتصال بالإنترنت، ولا خدمة سحابية في أي جزء من المسار، وهذا هو مقصد التصميم كله، أن يعمل في ممر مخزن أو قبو بلا GPS. الملاحة بمخطّط <strong><bdi>Dynamic A*</bdi></strong> في واجهة متصفح، ومتحكّم <strong><bdi>MLP</bdi></strong> صغير ينعّم أوامر القيادة. توقيت المحركات PWM عتادي على المؤقّت <bdi>Timer1</bdi>، وعلى خط الطاقة 400 ميكروفاراد تنعيمًا حتى لا تُسقط المحركاتُ المنطقَ.</p>
             <p>وعرضت كلية الهندسة المشروع في معرضها للمشاريع الهندسية، وأرسلت شهادة شكر وتقدير عنه.</p>
           </div>
 
@@ -142,15 +240,16 @@
         </div>
 
         <dl class="spec">
-          <div><dt>المعالجة</dt><dd>ESP32 رئيسي، وArduino Uno مساعد</dd></div>
+          <div><dt>المعالجة</dt><dd><bdi>ESP32</bdi> رئيسي، و<bdi>Arduino Uno</bdi> مساعد</dd></div>
           <div><dt>الاستشعار</dt><dd>حساسات مسافة، بلا كاميرا</dd></div>
           <div><dt>الرسم</dt><dd>شبكة محلية ثنائية الأبعاد، واستكشاف حجمي ثلاثي الأبعاد</dd></div>
-          <div><dt>التخطيط</dt><dd><bdi>Dynamic A*</bdi> في المتصفح، ومتحكّم MLP مدرَّب بـ UCI</dd></div>
-          <div><dt>الحركة</dt><dd>دفع رباعي، PWM بمؤقّت عتادي Timer1</dd></div>
+          <div><dt>التخطيط</dt><dd><bdi>Dynamic A*</bdi> في المتصفح، ومتحكّم <bdi>MLP</bdi></dd></div>
+          <div><dt>الحركة</dt><dd>دفع رباعي، <bdi>PWM</bdi> بمؤقّت عتادي <bdi>Timer1</bdi></dd></div>
           <div><dt>السحابة</dt><dd>لا يوجد. يعمل دون اتصال بالتصميم</dd></div>
           <div><dt>الفريق</dt><dd>شخصان، وكنت منسّق الفريق</dd></div>
           <div><dt>الإشراف</dt><dd>د. عماد الشيخ</dd></div>
           <div><dt>النتيجة</dt><dd>عُرض في معرض المشاريع الهندسية بكلية الهندسة، 2026</dd></div>
+          <div><dt>الشيفرة</dt><dd><a class="link" href="https://github.com/AhmedMarzouk-AI/autonomous-rover-3d-mapping">المستودع</a></dd></div>
         </dl>
       </div>
 
@@ -158,156 +257,33 @@
         <figure>
           <picture>
             <source srcset="../assets/img/rover-demo.webp" type="image/webp">
-            <img src="../assets/img/rover-demo.jpg" width="1280" height="720" alt="أحمد يعرض الروفر على لجنة التحكيم بينما يتحرك على الأرض." decoding="async">
+            <img src="../assets/img/rover-demo.jpg" width="1280" height="720" alt="أحمد يعرض الروفر على لجنة التحكيم بينما يتحرك على الأرض." decoding="async" loading="lazy">
           </picture>
           <figcaption><span>شكل 2</span><span>العرض على لجنة التحكيم. الروفر على الأرض ينفّذ حلقة القيادة.</span></figcaption>
         </figure>
         <figure>
           <picture>
-            <source srcset="../assets/img/ahmed-booth.webp" type="image/webp">
-            <img src="../assets/img/ahmed-booth.jpg" width="960" height="1200" alt="أحمد جالسًا بجانب بوستر المشروع، وعلى الطاولة الروفر ولابتوب تعرض شاشة الرسم." decoding="async">
-          </picture>
-          <figcaption><span>شكل 3</span><span>في الجناح، وشاشة الرسم مفتوحة على اللابتوب.</span></figcaption>
-        </figure>
-      </div>
-
-      <div class="gallery gallery--two">
-        <figure>
-          <picture>
             <source srcset="../assets/img/hardware.webp" type="image/webp">
-            <img src="../assets/img/hardware.jpg" width="1400" height="1866" alt="الروفر وسيارة ذكية صغيرة على مكتب، والأسلاك والحساسات ظاهرة." decoding="async">
+            <img src="../assets/img/hardware.jpg" width="1400" height="1866" alt="الروفر وسيارة ذكية صغيرة على مكتب، والأسلاك والحساسات ظاهرة." decoding="async" loading="lazy">
           </picture>
-          <figcaption><span>شكل 5</span><span>العتاد نفسه: متحكّمان، وبرج الحساسات، ودرايفر المحركات.</span></figcaption>
+          <figcaption><span>شكل 3</span><span>العتاد نفسه: متحكّمان، وبرج الحساسات، ودرايفر المحركات.</span></figcaption>
         </figure>
         <figure>
           <picture>
             <source srcset="../assets/img/stand.webp" type="image/webp">
-            <img src="../assets/img/stand.jpg" width="1400" height="1866" alt="منصّة المشروع من الأمام، والبوستر والروفر على الطاولة." decoding="async">
+            <img src="../assets/img/stand.jpg" width="1400" height="1866" alt="منصّة المشروع من الأمام، والبوستر والروفر على الطاولة." decoding="async" loading="lazy">
           </picture>
-          <figcaption><span>شكل 6</span><span>المنصّة من الأمام، البوستر والروفر معًا.</span></figcaption>
+          <figcaption><span>شكل 4</span><span>المنصّة من الأمام، البوستر والروفر معًا.</span></figcaption>
         </figure>
-      </div>
-
-      <div class="gallery gallery--poster">
         <figure>
           <picture>
             <source srcset="../assets/img/poster.webp" type="image/webp">
-            <img src="../assets/img/poster.jpg" width="1280" height="720" alt="بوستر المعرض: المشكلة، ومخطط النظام، والتطبيقات، والفريق." decoding="async">
+            <img src="../assets/img/poster.jpg" width="1280" height="720" alt="بوستر المعرض: المشكلة، ومخطط النظام، والتطبيقات، والفريق." decoding="async" loading="lazy">
           </picture>
-          <figcaption><span>شكل 7</span><span>بوستر المعرض. بيانات التواصل مطموسة عن قصد. <a href="../assets/img/poster.jpg">افتحه بالحجم الكامل</a>.</span></figcaption>
+          <figcaption><span>شكل 5</span><span>بوستر المعرض. <a class="link" href="../assets/img/poster.jpg">افتحه بالحجم الكامل</a>.</span></figcaption>
         </figure>
       </div>
     </article>
-  </section>
-
-    <article class="case" id="case-cv">
-      <div class="case__kicker">
-        <span class="label label--ink">رؤية حاسوبية · <bdi>NumPy</bdi></span>
-        <span class="label">عمل دراسي موسّع</span>
-        <span class="label">2026</span>
-      </div>
-      <h3 class="case__title">أربع خوارزميات كلاسيكية في الرؤية، مكتوبة من الصفر، ومقيسة أمام <bdi>OpenCV</bdi> بدلًا من الثقة بها.</h3>
-
-      <div class="case__grid">
-        <div>
-          <div class="prose">
-            <p><bdi>Canny</bdi> و<bdi>Harris</bdi> و<bdi>SIFT</bdi> و<bdi>RANSAC</bdi> بـ <bdi>NumPy</bdi>، من دون استدعاء دالة <bdi>OpenCV</bdi> التي أقارن بها، ثم موصولة في خط المعالجة الذي يستخدمها فعلًا: كشف الميزات، ومطابقتها، وملاءمة <bdi>homography</bdi>، وإعادة تشكيل الصورة. الهدف لم يكن التغلّب على <bdi>OpenCV</bdi>، بل التوقّف عن التعامل مع أربع خوارزميات أستخدمها كل يوم كصناديق سوداء.</p>
-            <p>كل رقم في الجدول يخرج من تشغيل نظيف واحد للدفتر ويُكتب في <strong>results/metrics.json</strong>. وحيث يخسر تطبيقي، يقول الجدول ذلك.</p>
-          </div>
-
-          <div class="measured">
-            <div>
-              <h3>حيث يتطابق</h3>
-              <p>99.7% من بكسلات <bdi>Canny</bdi> عندي تقع داخل بكسل واحد من حافة عند <bdi>OpenCV</bdi>. واستجابة <bdi>Harris</bdi> ترتبط بمعامل 0.999907 مع استجابته، وعند ميزانية 500 ركن تكون المجموعتان متطابقتين. والتحسين تحت البكسلي يستعيد 54 ركنًا من 54 في لوح الشطرنج بخطأ وسيط 0.007 بكسل.</p>
-            </div>
-            <div>
-              <h3>وحيث لا يتطابق</h3>
-              <p>تطبيقي لـ<bdi>Canny</bdi> أبطأ 32 مرة (134 مللي ثانية أمام 4.2) وأكثر تحفّظًا: 24.7% فقط من حواف <bdi>OpenCV</bdi> تقع داخل بكسل من حوافي. الفرق سببه التمهيد، والدفتر يقيسه بدلًا من إخفائه.</p>
-            </div>
-          </div>
-        </div>
-
-        <dl class="spec">
-          <div><dt><bdi>Canny</bdi></dt><dd>27,935 بكسل حافة، 99.7% داخل بكسل من <bdi>OpenCV</bdi></dd></div>
-          <div><dt><bdi>Harris</bdi></dt><dd>ارتباط 0.999907، ومجموعة 500 ركن متطابقة</dd></div>
-          <div><dt>تحت البكسلي</dt><dd>54 من 54 ركنًا، وخطأ وسيط 0.007 بكسل</dd></div>
-          <div><dt><bdi>SIFT</bdi></dt><dd>3,046 مطابقة بعد اختبار النسبة 0.75</dd></div>
-          <div><dt><bdi>RANSAC</bdi></dt><dd>99.2% نقاط داخلية في 3 تكرارات، و0.08 بكسل عن المرجع</dd></div>
-          <div><dt>إعادة التشكيل</dt><dd>ثنائي الخطية 45.6 dB، وتكعيبي 44.4 dB</dd></div>
-          <div><dt>الاستريو</dt><dd>التباين يطابق <bdi>f&#183;B/z</bdi> حتى 0.00 بكسل في المستوى البعيد</dd></div>
-          <div><dt>الكلفة</dt><dd>أبطأ 32 مرة من <bdi>OpenCV</bdi>، بالقياس لا بالتقدير</dd></div>
-          <div><dt>الشيفرة</dt><dd><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">المستودع والدفتر</a></dd></div>
-        </dl>
-      </div>
-    </article>
-
-  <section class="wrap section" id="index">
-    <div class="section__head">
-      <span class="num">02</span>
-      <h2>بقية القائمة</h2>
-    </div>
-    <p class="section__note">أربعة منها مكتملة، والاسم نفسه ينقلك إلى الشيفرة. والباقي ما أبنيه الآن أو بعده، والحالة مكتوبة كما هي. أفضّل قائمة قصيرة صادقة على قائمة طويلة غير صادقة.</p>
-
-    <div class="index">
-      <div class="index__row" data-project="autonomous-rover-3d-mapping">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/autonomous-rover-3d-mapping">autonomous-rover-3d-mapping</a></div>
-        <div class="index__what">روفر رباعي الدفع بمتحكّمين: رسم محلي للخريطة، وتخطيط <bdi>Dynamic A*</bdi>، وتجنّب عوائق، بلا سحابة.</div>
-        <div class="status"><i aria-hidden="true"></i>مكتمل</div>
-      </div>
-      <div class="index__row" data-project="cv-classical-pipelines-canny-harris-sift-ransac">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">cv-classical-pipelines-canny-harris-sift-ransac</a></div>
-        <div class="index__what">خوارزميات <bdi>Canny</bdi> و<bdi>Harris</bdi> و<bdi>SIFT</bdi> و<bdi>RANSAC</bdi> مكتوبة من الصفر بـ <bdi>NumPy</bdi>، والأرقام فيها مقيسة أمام <bdi>OpenCV</bdi> على صور حقيقية.</div>
-        <div class="status"><i aria-hidden="true"></i>مكتمل</div>
-      </div>
-      <div class="index__row" data-project="internship-radar">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar">internship-radar</a></div>
-        <div class="index__what">يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويُسقط ما لا يناسب، ويكتب خلاصة يومية مرتّبة.</div>
-        <div class="status"><i aria-hidden="true"></i>مكتمل</div>
-      </div>
-      <div class="index__row" data-project="egypt-power-transition">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/egypt-power-transition">egypt-power-transition</a></div>
-        <div class="index__what">مزيج الكهرباء في مصر وهدفها 42% بحلول 2035، معاد بناؤه من بيانات عامة بحيث يخرج كل رقم من خط المعالجة.</div>
-        <div class="status"><i aria-hidden="true"></i>مكتمل</div>
-      </div>
-      <div class="index__row" data-project="egyptian-plate-ocr">
-        <div class="index__name">egyptian-plate-ocr</div>
-        <div class="index__what">لوحات السيارات المصرية من البداية إلى النهاية: كشف، ثم تعرّف على الحروف العربية واللاتينية، خلف واجهة API صغيرة.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
-      </div>
-      <div class="index__row" data-project="arabic-document-ocr-bench">
-        <div class="index__name">arabic-document-ocr-bench</div>
-        <div class="index__what">مقارنة عادلة قابلة للتكرار بين أنظمة OCR على العربية المطبوعة والمكتوبة بخط اليد ومتعددة المجالات، مع تحليل الأخطاء الذي يُتجاهل عادة.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
-      </div>
-      <div class="index__row" data-project="arabic-dialect-id">
-        <div class="index__name">arabic-dialect-id</div>
-        <div class="index__what">تحديد لهجة نص عربي قصير، وهي أول خطوة يخطئ فيها كل منتج عربي.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
-      </div>
-      <div class="index__row" data-project="arabic-doc-intake-platform">
-        <div class="index__name">arabic-doc-intake-platform</div>
-        <div class="index__what">ارفع مستندًا عربيًا واستخرج منه حقولًا منظّمة: حسابات، ورفع ملفات، وقاعدة بيانات، وواجهة حقيقية حول النموذج.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
-      </div>
-    </div>
-
-      <div class="index__row" data-project="arabic-nlp-serving">
-        <div class="index__name">arabic-nlp-serving</div>
-        <div class="index__what">إخراج نموذج عربي من الدفتر إلى نقطة خدمة تبقى قائمة، مع الأجزاء المملّة مصنوعة كما يجب.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
-      </div>
-      <div class="index__row" data-project="arxiv-arabic-digest">
-        <div class="index__name">arxiv-arabic-digest</div>
-        <div class="index__what">خلاصة يومية لأوراق تعلّم الآلة الجديدة، ملخّصة بالعربية، لأن كومة القراءة هي أول ما ينهار.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
-      </div>
-
-    <div class="index__foot">
-      <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">كل شيء على GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <span class="label">الكود وملفات README والنتائج هناك، لا هنا.</span>
-    </div>
   </section>
 
   <section class="wrap section" id="education">
@@ -315,33 +291,33 @@
       <span class="num">03</span>
       <h2>التعلّم والشهادات</h2>
     </div>
-    <p class="section__note">الدرجة، والشهادة التي وراءها، والتدريب الذي حولها.</p>
+    <p class="section__note">الدرجة، والتدريب الذي حولها، وما درسته وحدي.</p>
     <div class="about">
       <div class="prose">
         <p>أنا في كلية الذكاء الاصطناعي بجامعة المنوفية الأهلية، قسم علوم البيانات، والتخرّج المتوقّع 2027. أهم ما شكّل طريقتي في العمل: تعلّم الآلة، والرؤية الحاسوبية، والإحصاء الذي يقف خلف الاثنين.</p>
-        <p>وخارج الدراسة أكملت <strong>مسار هواوي المتقدّم في الذكاء الاصطناعي</strong> وحصلت على شهادته، والتدريب في <bdi>Creative Tanta</bdi>. وقبله تدريب على الواجهة الأمامية والخلفية عبر مهارتك و<bdi>Coursera</bdi> وأكاديمية <bdi>Black</bdi>، وتدريب برمجة في خطوتك الأولى. أما مادة هارفارد في الذكاء الاصطناعي فدرستها وحدي، فلا شهادة أدّعيها فيها ولا أدّعيها.</p>
+        <p>وقبلها تدريب على الواجهة الأمامية والخلفية عبر مهارتك و<bdi>Coursera</bdi> وأكاديمية <bdi>Black</bdi>، وتدريب برمجة في خطوتك الأولى. أما مادة هارفارد في الذكاء الاصطناعي فدرستها وحدي، فلا شهادة أدّعيها فيها ولا أدّعيها.</p>
       </div>
       <dl class="facts">
         <div><dt>الجامعة</dt><dd>جامعة المنوفية الأهلية</dd></div>
         <div><dt>الكلية</dt><dd>الذكاء الاصطناعي، قسم علوم البيانات</dd></div>
         <div><dt>التخرّج</dt><dd>2027</dd></div>
-        <div><dt>الشهادة</dt><dd>مسار هواوي المتقدّم في الذكاء الاصطناعي، مكتمل في <bdi>Creative Tanta</bdi></dd></div>
         <div><dt>تدريب أيضًا</dt><dd>مهارتك، <bdi>Coursera</bdi>، أكاديمية <bdi>Black</bdi>، خطوتك الأولى</dd></div>
         <div><dt>دراسة ذاتية</dt><dd>مادة هارفارد في الذكاء الاصطناعي، بلا شهادة</dd></div>
+        <div><dt>اللغات</dt><dd>العربية (اللغة الأم)، الإنجليزية (متوسط)</dd></div>
       </dl>
     </div>
     <div class="award">
       <div class="award__copy">
-        <span class="label label--ink">جائزة</span>
+        <span class="label">تقدير</span>
         <h3>تقدير في معرض المشاريع الهندسية</h3>
-        <p>عرضت كلية الهندسة الروفر في معرضها للمشاريع الهندسية 2026، وأرسلت شهادة شكر وتقدير عنه. أُنجز المشروع لمقرر الروبوتيك بإشراف د. عماد الشيخ، والشهادة موقّعة من د. طارق حسنين، ود. طه شريف، ود. أماني إبراهيم. والشهادة هي المستند، فتُعرض كما وصلت.</p>
+        <p>عرضت كلية الهندسة الروفر في معرضها للمشاريع الهندسية 2026، وأرسلت شهادة شكر وتقدير عنه. أُنجز المشروع لمقرر الروبوتيك بإشراف د. عماد الشيخ. والشهادة هي المستند، فتُعرض كما وصلت.</p>
       </div>
       <figure class="award__figure">
         <picture>
           <source srcset="../assets/img/certificate-box.webp" type="image/webp">
-          <img src="../assets/img/certificate-box.jpg" width="1400" height="1866" alt="شهادة شكر وتقدير من كلية الهندسة داخل علبة التقديم." decoding="async">
+          <img src="../assets/img/certificate-box.jpg" width="1400" height="1866" alt="شهادة شكر وتقدير من كلية الهندسة داخل علبة التقديم." decoding="async" loading="lazy">
         </picture>
-        <figcaption><span>شكل 8</span><span>الشهادة داخل علبة التقديم.</span></figcaption>
+        <figcaption><span>شكل 6</span><span>الشهادة داخل علبة التقديم.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -376,34 +352,20 @@
     </div>
 
     <div class="gallery gallery--two">
-        <figure>
-          <picture>
-            <source srcset="../assets/img/teaching-class.webp" type="image/webp">
-            <img src="../assets/img/teaching-class.jpg" width="1400" height="1050" alt="أحمد يشرح أمام صفّ، وشاشة خلفه." decoding="async">
-          </picture>
-          <figcaption><span>شكل 9</span><span>جلسة تعليم أمام صفّ.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="../assets/img/teaching-deck.webp" type="image/webp">
-            <img src="../assets/img/teaching-deck.jpg" width="1200" height="1600" alt="أحمد يقدّم عرضًا والعرض على الشاشة خلفه." decoding="async">
-          </picture>
-          <figcaption><span>شكل 10</span><span>تقديم بعرض شرائح خلفي.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="../assets/img/creativa-session.webp" type="image/webp">
-            <img src="../assets/img/creativa-session.jpg" width="1400" height="1864" alt="أحمد يتحدّث في كريتيفا طنطا." decoding="async">
-          </picture>
-          <figcaption><span>شكل 11</span><span>جلسة في كريتيفا طنطا.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="../assets/img/creativa-talk.webp" type="image/webp">
-            <img src="../assets/img/creativa-talk.jpg" width="1400" height="1864" alt="أحمد أثناء حديثه في كريتيفا طنطا." decoding="async">
-          </picture>
-          <figcaption><span>شكل 12</span><span>أثناء الحديث في كريتيفا طنطا.</span></figcaption>
-        </figure>
+      <figure>
+        <picture>
+          <source srcset="../assets/img/teaching-class.webp" type="image/webp">
+          <img src="../assets/img/teaching-class.jpg" width="1400" height="1050" alt="أحمد يشرح أمام صفّ، وشاشة خلفه." decoding="async" loading="lazy">
+        </picture>
+        <figcaption><span>شكل 7</span><span>جلسة تعليم أمام صفّ.</span></figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="../assets/img/creativa-session.webp" type="image/webp">
+          <img src="../assets/img/creativa-session.jpg" width="1400" height="1864" alt="أحمد يتحدّث في كريتيفا طنطا." decoding="async" loading="lazy">
+        </picture>
+        <figcaption><span>شكل 8</span><span>جلسة في كريتيفا طنطا.</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -415,7 +377,7 @@
     <p class="section__note">عمل تنسيقي، أغلبه مع الناس لا مع الشيفرة. أكبر ما نسّقته وصل إلى 400 مشارك.</p>
 
     <div class="leadership__group">
-      <p class="label label--ink">الحالي &#183; مؤسسة شباب مستدام</p>
+      <p class="label">الحالي &#183; مؤسسة شباب مستدام</p>
       <div class="index">
         <div class="index__row">
           <div class="index__name">نائب رئيس لجنة التحول الرقمي</div>
@@ -428,19 +390,19 @@
           <div class="status">منسق عام</div>
         </div>
       </div>
-          <div class="gallery gallery--one">
-      <figure>
-        <picture>
-          <source srcset="../assets/img/coordinator-card.webp" type="image/webp">
-          <img src="../assets/img/coordinator-card.jpg" width="1254" height="1254" alt="بطاقة إعلان مؤسسة شباب مستدام التي تسمّي أحمد مرزوق منسقًا عامًا لمحافظة الغربية." decoding="async">
-        </picture>
-        <figcaption><span>شكل 13</span><span>إعلان المؤسسة نفسه عن دور المحافظة.</span></figcaption>
-      </figure>
-    </div>
+      <div class="gallery gallery--one">
+        <figure>
+          <picture>
+            <source srcset="../assets/img/coordinator-card.webp" type="image/webp">
+            <img src="../assets/img/coordinator-card.jpg" width="1254" height="1254" alt="بطاقة إعلان مؤسسة شباب مستدام التي تسمّي أحمد مرزوق منسقًا عامًا لمحافظة الغربية." decoding="async" loading="lazy">
+          </picture>
+          <figcaption><span>شكل 9</span><span>إعلان المؤسسة نفسه عن دور المحافظة.</span></figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="leadership__group">
-      <p class="label label--ink">السابق &#183; اتحاد شباب لدعم مصر</p>
+      <p class="label">السابق &#183; اتحاد شباب لدعم مصر</p>
       <div class="index">
         <div class="index__row">
           <div class="index__name">المنسق العام لمحافظة الغربية</div>
@@ -448,12 +410,12 @@
           <div class="status">منسق عام</div>
         </div>
         <div class="index__row">
-          <div class="index__name">هيد بي آر للمركزية، على مستوى المحافظات</div>
+          <div class="index__name">رئيس العلاقات العامة على المستوى المركزي</div>
           <div class="index__what">العلاقات العامة للجنة المركزية، على مستوى المحافظات.</div>
-          <div class="status">هيد بي آر</div>
+          <div class="status">رئيس علاقات عامة</div>
         </div>
         <div class="index__row">
-          <div class="index__name">رئيس لجنة الذكاء الاصطناعي على مستوى المحافظات</div>
+          <div class="index__name">رئيس لجنة الذكاء الاصطناعي</div>
           <div class="index__what">قيادة لجنة الذكاء الاصطناعي في الاتحاد على مستوى المحافظات.</div>
           <div class="status">رئيس لجنة</div>
         </div>
@@ -461,7 +423,7 @@
     </div>
 
     <div class="leadership__group">
-      <p class="label label--ink">أيضًا</p>
+      <p class="label">أيضًا</p>
       <div class="index">
         <div class="index__row">
           <div class="index__name">جامعة المنوفية الأهلية</div>
@@ -494,13 +456,14 @@
     </div>
     <p class="section__note">أدوات استخدمتها لإنجاز شيء فعلي، لا قائمة منسوخة من مقرر.</p>
     <dl class="facts facts--wide">
-      <div><dt>اللغات</dt><dd><bdi>Python</bdi>، <bdi>C/C++</bdi>، <bdi>JavaScript</bdi>، <bdi>HTML</bdi>، <bdi>CSS</bdi></dd></div>
-      <div><dt>تعلّم الآلة</dt><dd><bdi>PyTorch</bdi>، <bdi>TensorFlow</bdi>، <bdi>scikit-learn</bdi>، <bdi>NumPy</bdi></dd></div>
+      <div><dt>اللغات</dt><dd><bdi>Python</bdi>، <bdi>C/C++</bdi>، <bdi>SQL</bdi>، <bdi>JavaScript</bdi>، <bdi>HTML</bdi>، <bdi>CSS</bdi></dd></div>
+      <div><dt>تعلّم الآلة</dt><dd><bdi>PyTorch</bdi>، <bdi>TensorFlow</bdi>، <bdi>scikit-learn</bdi>، <bdi>NumPy</bdi>، وتقييم النماذج</dd></div>
       <div><dt>الرؤية الحاسوبية</dt><dd><bdi>OpenCV</bdi>، معالجة الصور، كشف الميزات ومطابقتها</dd></div>
+      <div><dt>معالجة العربية</dt><dd>تطبيع النص، وتحديد اللهجة، وتنظيف المدوّنات</dd></div>
       <div><dt>البيانات</dt><dd><bdi>pandas</bdi>، <bdi>NumPy</bdi>، <bdi>Matplotlib</bdi>، التهيئة والتحليل الاستكشافي</dd></div>
-      <div><dt>الويب</dt><dd>أساسيات الواجهة الأمامية والخلفية، و<bdi>Git</bdi> و<bdi>GitHub</bdi></dd></div>
+      <div><dt>الخدمة</dt><dd>نقاط خدمة على نمط <bdi>FastAPI</bdi>، وقياس زمن الاستجابة والإنتاجية، وأساسيات <bdi>Docker</bdi></dd></div>
       <div><dt>العتاد</dt><dd><bdi>ESP32</bdi>، <bdi>Arduino</bdi>، <bdi>PWM</bdi>، روابط تسلسلية</dd></div>
-      <div><dt>أيضًا</dt><dd><bdi>Excel</bdi>، <bdi>PowerPoint</bdi>، <bdi>Word</bdi> (<bdi>ICDL</bdi>)</dd></div>
+      <div><dt>أيضًا</dt><dd><bdi>Git</bdi> و<bdi>GitHub</bdi>، <bdi>Excel</bdi>، <bdi>PowerPoint</bdi>، <bdi>Word</bdi> (<bdi>ICDL</bdi>)</dd></div>
     </dl>
   </section>
 
@@ -542,30 +505,12 @@
     <div class="about">
       <div class="prose">
         <p>أدرس الذكاء الاصطناعي وعلوم البيانات في جامعة المنوفية الأهلية، وأتخرّج في 2027. معظم ما أبنيه يقع عند تقاطع النص العربي مع الرؤية الحاسوبية: تعرّف على الحروف العربية، وتحديد اللهجة، وعمل التقييم غير اللافت الذي يخبرك هل تحسّن النموذج فعلًا أم لا.</p>
-        <p>خارج الدراسة أبني أجهزة، لأن رقمًا على شاشة ليس مثل شيء يتحرّك. الروفر هو ما امتحنته لجنة. أعمل بـ Python وPyTorch افتراضيًا، وبـ C++ حين يكون هناك متحكّم دقيق، وأثق بخط أساس مقيس أكثر من لقطة من لوحة صدارة.</p>
+        <p>خارج الدراسة أبني أجهزة، لأن رقمًا على شاشة ليس مثل شيء يتحرّك. الروفر هو ما امتحنته لجنة. أعمل بـ <bdi>Python</bdi> و<bdi>PyTorch</bdi> افتراضيًا، وبـ <bdi>C++</bdi> حين يكون هناك متحكّم دقيق، وأثق بخط أساس مقيس أكثر من لقطة من لوحة صدارة.</p>
       </div>
-      <div class="gallery gallery--two">
-        <figure>
-          <picture>
-            <source srcset="../assets/img/portrait.webp" type="image/webp">
-            <img src="../assets/img/portrait.jpg" width="720" height="1600" alt="صورة استوديو لأحمد مرزوق بالبدلة." decoding="async">
-          </picture>
-          <figcaption><span>شكل 14</span><span>طنطا، 2023.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="../assets/img/recording.webp" type="image/webp">
-            <img src="../assets/img/recording.jpg" width="1400" height="1866" alt="أحمد يسجّل محتوى على مكتب بإضاءة دائرية وحامل هاتف." decoding="async">
-          </picture>
-          <figcaption><span>شكل 15</span><span>تسجيل مقطع عن الذكاء الاصطناعي للطلاب.</span></figcaption>
-        </figure>
-      </div>
-
       <dl class="facts">
         <div><dt>المقر</dt><dd>طنطا، الغربية، مصر</dd></div>
         <div><dt>الدراسة</dt><dd>ذكاء اصطناعي وعلوم بيانات، جامعة المنوفية الأهلية، دفعة 2027</dd></div>
         <div><dt>التركيز</dt><dd>رؤية حاسوبية، معالجة لغة عربية، أنظمة مدمجة</dd></div>
-        <div><dt>الأدوات</dt><dd>Python، PyTorch، OpenCV، NumPy، scikit-learn، C/C++، ESP32، Arduino، Git</dd></div>
         <div><dt>متاح لـ</dt><dd>تدريب في الذكاء الاصطناعي وتعلّم الآلة، في مصر وعن بُعد</dd></div>
       </dl>
     </div>
@@ -580,27 +525,20 @@
       <div>
         <p class="section__note" style="margin-bottom:0">متاح لتدريب في الذكاء الاصطناعي وتعلّم الآلة في مصر وعن بُعد. الكود عام، فابدأ من هناك، أو راسلني مباشرة.</p>
         <a class="contact__mail" href="mailto:ahmedgoucodj@gmail.com">ahmedgoucodj@gmail.com</a>
-        <figure class="contact__photo">
-          <picture>
-            <source srcset="../assets/img/desk.webp" type="image/webp">
-            <img src="../assets/img/desk.jpg" width="1400" height="1866" alt="أحمد على مكتب وحاسوب وميكروفون." decoding="async">
-          </picture>
-        </figure>
         <div class="qr">
-          <img src="../assets/img/qr-site.svg" width="132" height="132" alt="رمز QR يفتح هذه الصفحة." decoding="async">
+          <img src="../assets/img/qr-site.svg" width="88" height="88" alt="رمز QR يفتح هذه الصفحة." decoding="async" loading="lazy">
           <span class="label">امسح الرمز لفتح الصفحة</span>
         </div>
       </div>
-      <div class="contact__links">
-        <a href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/ahmed-marzouk-5ab797406" rel="me">LinkedIn
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a href="../" hreflang="en" lang="en">English version
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
+      <div>
+        <p class="label" style="margin-bottom:6px">في أماكن أخرى</p>
+        <div class="accounts" style="grid-template-columns:1fr;margin-top:0">
+          <a class="account" href="https://github.com/AhmedMarzouk-AI" rel="me"><span class="mono-tile" aria-hidden="true">GH</span><span class="account__label"><b>GitHub</b><span dir="ltr">AhmedMarzouk-AI</span></span></a>
+          <a class="account" href="https://www.linkedin.com/in/ahmed-marzouk-5ab797406" rel="me"><span class="mono-tile" aria-hidden="true">in</span><span class="account__label"><b>LinkedIn</b><span dir="ltr">ahmed-marzouk</span></span></a>
+          <a class="account" href="https://www.facebook.com/share/1CJcHq7ZmG/" rel="me"><span class="mono-tile" aria-hidden="true">FB</span><span class="account__label"><b>فيسبوك</b><span>الصفحة الشخصية</span></span></a>
+          <a class="account" href="https://www.instagram.com/ahmedmarzouk.ai" rel="me"><span class="mono-tile" aria-hidden="true">IG</span><span class="account__label"><b>إنستجرام</b><span dir="ltr">ahmedmarzouk.ai</span></span></a>
+          <a class="account" href="https://wa.me/201004920562" rel="me"><span class="mono-tile" aria-hidden="true">WA</span><span class="account__label"><b>واتساب</b><span dir="ltr">+20 100 492 0562</span></span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -609,11 +547,12 @@
 
 <footer class="site-foot">
   <div class="wrap site-foot__in">
-    <p>© 2026 أحمد مرزوق · طنطا، مصر</p>
-    <p>مبني باليد، بلا قالب جاهز · <a href="https://github.com/AhmedMarzouk-AI/portfolio-site">الكود</a></p>
+    <p>&#169; 2026 أحمد مرزوق &#183; طنطا، مصر</p>
+    <p class="foot__meta">مبني باليد، بلا قالب جاهز &#183; <a href="https://github.com/AhmedMarzouk-AI/AhmedMarzouk-AI.github.io">الكود</a> &#183; <a href="../" hreflang="en" lang="en">English</a></p>
   </div>
 </footer>
 
 <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/v2.js" defer></script>
 </body>
 </html>

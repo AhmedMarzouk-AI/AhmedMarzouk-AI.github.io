@@ -10,6 +10,10 @@
   /* ---------- reveals ---------- */
 
   var revealables = document.querySelectorAll(".reveal");
+  /* a safety net: if the observer never fires, the content shows anyway */
+  setTimeout(function () {
+    revealables.forEach(function (el) { el.classList.add("is-in"); });
+  }, 2500);
   if (reduce || !("IntersectionObserver" in window)) {
     revealables.forEach(function (el) { el.classList.add("is-in"); });
   } else {
@@ -56,6 +60,8 @@
     if (reduce) { el.textContent = finalText; return; }
     var duration = 1400;
     var start = null;
+    /* whatever the frame timing does, the number ends up right */
+    setTimeout(function () { el.textContent = finalText; }, duration + 700);
     function step(now) {
       if (start === null) start = now;
       var t = Math.min((now - start) / duration, 1);
@@ -67,9 +73,10 @@
   }
 
   var counters = document.querySelectorAll("[data-count]");
-  if (reduce || !("IntersectionObserver" in window)) {
-    counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
-  } else {
+  /* the final number is written first, so the page is right even if the
+     animation never runs; the animation only replaces it when it can */
+  counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+  if (!reduce && "IntersectionObserver" in window && !document.documentElement.hasAttribute("data-static")) {
     var counter = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -77,10 +84,7 @@
         counter.unobserve(entry.target);
       });
     }, { threshold: 0.5 });
-    counters.forEach(function (el) {
-      el.textContent = format(0, parseValue(el.getAttribute("data-count")) || { decimals: 0, suffix: "", grouped: false });
-      counter.observe(el);
-    });
+    counters.forEach(function (el) { counter.observe(el); });
   }
 
   /* ---------- the field drifts, slowly, on transform only ---------- */

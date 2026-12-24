@@ -45,7 +45,7 @@ def card(entry, lang):
         media = (
             f'<figure class="pcard__media">'
             f'<picture>'
-            f'<source srcset="{{pre}}assets/img/{entry["image"].replace(".png", ".webp")}" type="image/webp">'
+            f'<source srcset="{{pre}}assets/img/{entry["image"].rsplit(".", 1)[0]}.webp" type="image/webp">'
             f'<img src="{{pre}}assets/img/{entry["image"]}" width="900" height="500" '
             f'alt="{e(entry.get("image_alt", {}).get(lang, ""))}" loading="lazy" decoding="async">'
             f"</picture>"
@@ -69,17 +69,17 @@ def card(entry, lang):
 
 def section(entries, lang):
     pre = "" if lang == "en" else "../"
-    head = "Projects" if lang == "en" else "المشاريع"
+    head = "Projects, with their numbers" if lang == "en" else "المشاريع، بأرقامها"
     note = (
-        "Every public repository, with its own numbers and its own output. The figures come from each repository, not from a résumé."
+        "Every public repository, with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down."
         if lang == "en"
-        else "كل مستودع عام، بأرقامه ومخرجاته. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية."
+        else "كل مستودع عام، بأرقامه ومخرجاته. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة."
     )
     cards = "".join(card(e_, lang).replace("{pre}", pre) for e_ in entries)
     return f'''{START}
   <section class="wrap section" id="projects">
     <div class="section__head">
-      <span class="num">02</span>
+      <span class="num">01</span>
       <h2>{head}</h2>
     </div>
     <p class="section__note">{note}</p>

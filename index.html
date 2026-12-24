@@ -6,8 +6,7 @@
 <title>Ahmed Marzouk — computer vision, Arabic NLP, and the hardware to run them on</title>
 <meta name="description" content="Ahmed Marzouk is an AI and Data Science student at Menoufia National University, Egypt. Computer vision, Arabic NLP, and an autonomous 4WD rover he built and demonstrated.">
 <meta name="author" content="Ahmed Marzouk">
-<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://ahmedmarzouk-ai.github.io/">
 <link rel="alternate" hreflang="en" href="https://ahmedmarzouk-ai.github.io/">
 <link rel="alternate" hreflang="ar" href="https://ahmedmarzouk-ai.github.io/ar/">
@@ -16,22 +15,18 @@
 <meta property="og:title" content="Ahmed Marzouk — AI &amp; Data Science">
 <meta property="og:description" content="Computer vision, Arabic NLP, and an autonomous rover that maps a room and drives around it offline.">
 <meta property="og:url" content="https://ahmedmarzouk-ai.github.io/">
-<meta property="og:image" content="https://ahmedmarzouk-ai.github.io/assets/img/rover-demo.jpg">
+<meta property="og:image" content="https://ahmedmarzouk-ai.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en">
 <meta property="og:locale:alternate" content="ar">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmedmarzouk-ai.github.io/assets/img/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexMono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css">
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem("theme");
-      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
-  })();
-</script>
+<link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,14 +39,18 @@
   "url": "https://ahmedmarzouk-ai.github.io/",
   "sameAs": [
     "https://github.com/AhmedMarzouk-AI",
-    "https://www.linkedin.com/in/ahmed-marzouk-5ab797406"
+    "https://www.linkedin.com/in/ahmed-marzouk-5ab797406",
+    "https://www.facebook.com/share/1CJcHq7ZmG/",
+    "https://www.instagram.com/ahmedmarzouk.ai"
   ],
   "knowsAbout": ["Computer vision", "Arabic NLP", "Machine learning", "Embedded systems"]
 }
 </script>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="field" aria-hidden="true"></div>
 
 <header class="site-head">
   <div class="wrap site-head__in">
@@ -60,16 +59,13 @@
       <span class="brand__dot" aria-hidden="true"></span>
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#index">Index</a>
+      <a href="#projects">Projects</a>
+      <a href="#rover">Rover</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="head-tools">
       <a class="lang-btn" href="ar/" hreflang="ar" lang="ar" aria-label="اقرأ بالعربية">العربية</a>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.5Z"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -83,18 +79,19 @@
 
   <section class="wrap hero">
     <div class="hero__meta">
-      <span class="label label--ink">Tanta, Egypt</span>
-      <span class="label">Faculty of AI · Menoufia National University</span>
+      <span class="label">Tanta, Egypt</span>
+      <span class="label">Faculty of AI &#183; Menoufia National University</span>
       <span class="label">Class of 2027</span>
       <a class="ghstat" href="https://github.com/AhmedMarzouk-AI" data-ghstat><i aria-hidden="true"></i><span data-ghstat-text>github.com/AhmedMarzouk-AI</span></a>
     </div>
 
     <div class="hero__grid">
       <div class="hero__copy">
-        <h1>Ahmed <em>Marzouk</em></h1>
+        <h1>Ahmed <em class="grad">Marzouk</em></h1>
+        <p class="hero__role">Computer vision &#183; Arabic NLP &#183; embedded systems</p>
         <p class="hero__lede">I study AI and data science, and I build computer vision and Arabic-language systems. I care most about the part after the notebook: <strong>getting a model onto hardware that has to work in a room with people in it.</strong></p>
         <div class="hero__actions">
-          <a class="btn" href="#work">See the work
+          <a class="btn" href="#projects">See the work
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
           </a>
           <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
@@ -106,24 +103,126 @@
       <figure class="hero__figure">
         <div class="frame">
           <picture>
-            <source srcset="assets/img/hero.webp" type="image/webp">
-            <img src="assets/img/hero.jpg" width="1400" height="1866" alt="Ahmed standing at his exhibition stand beside the rover project poster, the rover and a laptop on the table." fetchpriority="high" decoding="async">
+            <source srcset="assets/img/portrait-hero.webp" type="image/webp">
+            <img src="assets/img/portrait-hero.jpg" width="1000" height="1333" alt="Ahmed Marzouk sitting at his exhibition stand in a red hoodie, the rover and its poster on the table beside him." fetchpriority="high" decoding="async">
           </picture>
         </div>
-        <figcaption><span>Fig. 1</span><span>At the stand, Faculty of Engineering exhibition, December 2026.</span></figcaption>
+        <figcaption><span>Fig. 1</span><span>At the stand with the rover, Faculty of Engineering exhibition, 2026.</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="wrap section" id="work">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>0.836</b><span>Macro F1, five Arabic dialects, 29,249 tweets</span></div>
+      <div class="stat"><b>44.0/s</b><span>Arabic NLP endpoint, 22 ms median latency</span></div>
+      <div class="stat"><b>150</b><span>Pages in the Arabic OCR benchmark, 600 transcriptions</span></div>
+      <div class="stat"><b>99.7%</b><span>Canny edge pixels within 1 px of OpenCV</span></div>
+    </div>
+  </div>
+
+  <!-- projects:start -->
+  <section class="wrap section" id="projects">
     <div class="section__head">
       <span class="num">01</span>
-      <h2>Selected work</h2>
+      <h2>Projects, with their numbers</h2>
     </div>
+    <p class="section__note">Every public repository, with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down.</p>
+    <div class="pgrid">
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-cv.webp" type="image/webp"><img src="assets/img/proj-cv.jpg" width="900" height="500" alt="Canny edge detection stages: the source photograph, gradients, non-maximum suppression and the final hysteresis edges." loading="lazy" decoding="async"></picture><figcaption>The Canny stages from the notebook: gradient, suppression, hysteresis.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac" rel="me">Classical CV pipelines</a></h3>
+          <p class="pcard__shows">Four classic vision algorithms written from scratch, with the gap to OpenCV measured instead of hidden.</p>
+          <p class="pcard__desc">Canny, Harris, SIFT and RANSAC written from scratch in NumPy, then wired into the pipeline that uses them, with every stage measured against OpenCV.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="99.7%">99.7%</b><span>Canny pixels within 1 px of OpenCV</span></div><div class="pcard__num"><b data-count="0.999907">0.999907</b><span>Harris response correlation</span></div><div class="pcard__num"><b data-count="99.2%">99.2%</b><span>RANSAC inliers in 3 iterations</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, Jupyter</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-dialect.webp" type="image/webp"><img src="assets/img/proj-dialect.jpg" width="900" height="500" alt="Confusion matrix of the five dialects on the held-out test set." loading="lazy" decoding="async"></picture><figcaption>The committed confusion matrix: which dialects the model mixes up.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id" rel="me">Arabic dialect identification</a></h3>
+          <p class="pcard__shows">Tells which Arab country a tweet's dialect is from, and shows the confusion it makes.</p>
+          <p class="pcard__desc">Given an Arabic tweet, say which country's dialect it is in, with a calibrated confidence and a confusion matrix that shows what it gets wrong.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="86.6%">86.6%</b><span>accuracy on 29,249 held-out tweets</span></div><div class="pcard__num"><b data-count="0.836">0.836</b><span>macro F1 across five dialects</span></div><div class="pcard__num"><b data-count="0.903">0.903</b><span>F1 on the Egypt-vs-rest head</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, TF-IDF, LinearSVC</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-document-ocr-bench" rel="me">Arabic OCR benchmark</a></h3>
+          <p class="pcard__shows">Puts four open-source OCR systems on the same 150 Arabic documents and measures all of them.</p>
+          <p class="pcard__desc">A reproducible comparison of open-source OCR on real Arabic documents, with CER, WER and runtime per page measured on one sample set and an error breakdown for what breaks in Arabic.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="600">600</b><span>transcriptions over 150 pages, 4 systems</span></div><div class="pcard__num"><b data-count="0.474">0.474</b><span>best CER on the KHATT forms</span></div><div class="pcard__num"><b data-count="0.24s">0.24s</b><span>per page, fastest system</span></div></div>
+          <p class="pcard__foot"><span>Python, Tesseract, EasyOCR, PaddleOCR</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-document-ocr-bench">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-nlp-serving" rel="me">Serving an Arabic model</a></h3>
+          <p class="pcard__shows">An Arabic sentiment model behind an API, load-tested until it saturates, with the cost of int8 stated.</p>
+          <p class="pcard__desc">An AraBERT sentiment classifier behind FastAPI, exported to ONNX, quantised to int8 and load-tested until it saturates, with what int8 actually costs in accuracy.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="44.0">44.0</b><span>requests per second on one vCPU</span></div><div class="pcard__num"><b data-count="22/25">22/25</b><span>p50 / p95 latency, ms</span></div><div class="pcard__num"><b data-count="5.1">5.1</b><span>macro F1 points paid for int8</span></div></div>
+          <p class="pcard__foot"><span>FastAPI, ONNX Runtime, int8, Prometheus</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-nlp-serving">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-power.webp" type="image/webp"><img src="assets/img/proj-power.jpg" width="900" height="500" alt="Egypt's electricity generation mix by source, drawn from the pipeline's own tables." loading="lazy" decoding="async"></picture><figcaption>Generation mix, produced by `make all`, not typed by hand.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/egypt-power-transition" rel="me">Egypt's power transition</a></h3>
+          <p class="pcard__shows">Egypt's electricity mix and its 42%-by-2035 target, rebuilt from public data with every figure generated.</p>
+          <p class="pcard__desc">Where Egypt's electricity comes from, how far it is from its own renewable target, and what the next decade looks like if nothing changes, rebuilt from public data.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="241.6">241.6</b><span>TWh generated in 2025</span></div><div class="pcard__num"><b data-count="13.8%">13.8%</b><span>renewables share, up from 12.0%</span></div><div class="pcard__num"><b data-count="2.82">2.82</b><span>points a year needed; 0.27 delivered</span></div></div>
+          <p class="pcard__foot"><span>Python, pandas, Ember, World Bank, OWID</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/egypt-power-transition">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar" rel="me">Internship radar</a></h3>
+          <p class="pcard__shows">Watches five job boards for AI internships a student in Egypt could actually get, and ranks them daily.</p>
+          <p class="pcard__desc">Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="5">5</b><span>job boards, four need no key</span></div><div class="pcard__num"><b data-count="1">1</b><span>digest a day, committed by cron</span></div></div>
+          <p class="pcard__foot"><span>Python, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/internship-radar">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-corpus.webp" type="image/webp"><img src="assets/img/proj-corpus.jpg" width="900" height="500" alt="Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents." loading="lazy" decoding="async"></picture><figcaption>The register split, generated by the pipeline from the corpus itself.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/egyptian-text-corpus-eda" rel="me">Inside 1.9M Egyptian texts</a></h3>
+          <p class="pcard__shows">Opens a 1.9M-document Egyptian corpus and reports what is actually inside it before anyone trains on it.</p>
+          <p class="pcard__desc">An exploratory analysis of a 1.9M-document Egyptian corpus: how much is dialect, how much is code-switched, how much was stripped before publication.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="1.92M">1.92M</b><span>documents, 130.1M tokens</span></div><div class="pcard__num"><b data-count="97.16%">97.16%</b><span>Egyptian-only, 0.06% MSA-leaning</span></div><div class="pcard__num"><b data-count="0.02%">0.02%</b><span>exact duplicate rate</span></div></div>
+          <p class="pcard__foot"><span>Python, pandas, Matplotlib</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/egyptian-text-corpus-eda">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arxiv-arabic-digest" rel="me">Arabic arXiv digest</a></h3>
+          <p class="pcard__shows">A daily Arabic digest of new arXiv papers on Arabic NLP and vision, built to survive a reading pile.</p>
+          <p class="pcard__desc">A daily digest, in Arabic, of the new arXiv papers that matter for Arabic NLP and computer vision. It remembers what it already showed you and writes one readable page a day.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b data-count="257">257</b><span>papers fetched in a run</span></div><div class="pcard__num"><b data-count="233">233</b><span>past the relevance filter</span></div><div class="pcard__num"><b data-count="12">12</b><span>in that day's digest</span></div></div>
+          <p class="pcard__foot"><span>Python, arXiv API, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arxiv-arabic-digest">Repository &#8599;</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- projects:end -->
+
+  <section class="wrap section" id="rover">
+    <div class="section__head">
+      <span class="num">02</span>
+      <h2>The rover, in detail</h2>
+    </div>
+    <p class="section__note">The headline case study: a robot that has to work in a room with people in it, with no cloud anywhere in the loop.</p>
 
     <article class="case">
       <div class="case__kicker">
-        <span class="label label--ink">Robotics · Embedded</span>
+        <span class="label label--ink">Robotics &#183; Embedded</span>
         <span class="label">Faculty of Engineering, Menoufia National University</span>
         <span class="label">2026</span>
       </div>
@@ -163,12 +262,13 @@
           <div><dt>Compute</dt><dd>ESP32 master, Arduino Uno slave</dd></div>
           <div><dt>Sensing</dt><dd>Range sensors, no camera</dd></div>
           <div><dt>Mapping</dt><dd>Local 2D grid, 3D voxel exploration</dd></div>
-          <div><dt>Planning</dt><dd>Dynamic A* in the browser, UCI-trained MLP controller</dd></div>
+          <div><dt>Planning</dt><dd>Dynamic A* in the browser, MLP controller</dd></div>
           <div><dt>Drive</dt><dd>4WD, hardware Timer1 PWM</dd></div>
           <div><dt>Cloud</dt><dd>None. Fully offline by design</dd></div>
           <div><dt>Team</dt><dd>Two people. I was the coordinator</dd></div>
           <div><dt>Supervisor</dt><dd>Dr. Emad El-Sheikh</dd></div>
           <div><dt>Result</dt><dd>Exhibited at the Faculty of Engineering&#8217;s Engineering Projects Exhibition, 2026</dd></div>
+          <div><dt>Code</dt><dd><a class="link" href="https://github.com/AhmedMarzouk-AI/autonomous-rover-3d-mapping">Repository</a></dd></div>
         </dl>
       </div>
 
@@ -176,156 +276,33 @@
         <figure>
           <picture>
             <source srcset="assets/img/rover-demo.webp" type="image/webp">
-            <img src="assets/img/rover-demo.jpg" width="1280" height="720" alt="Ahmed demonstrating the rover to a panel of examiners while it drives on the floor." decoding="async">
+            <img src="assets/img/rover-demo.jpg" width="1280" height="720" alt="Ahmed demonstrating the rover to a panel of examiners while it drives on the floor." decoding="async" loading="lazy">
           </picture>
           <figcaption><span>Fig. 2</span><span>Demonstrating to the examining panel. The rover is on the floor, doing the drive loop.</span></figcaption>
         </figure>
         <figure>
           <picture>
-            <source srcset="assets/img/ahmed-booth.webp" type="image/webp">
-            <img src="assets/img/ahmed-booth.jpg" width="960" height="1200" alt="Ahmed sitting beside the project poster with the rover and a laptop showing the mapping view on the table." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 3</span><span>At the booth, with the mapping view open on the laptop.</span></figcaption>
-        </figure>
-      </div>
-
-      <div class="gallery gallery--two">
-        <figure>
-          <picture>
             <source srcset="assets/img/hardware.webp" type="image/webp">
-            <img src="assets/img/hardware.jpg" width="1400" height="1866" alt="The rover and a small smart car on a desk, wiring and sensors visible." decoding="async">
+            <img src="assets/img/hardware.jpg" width="1400" height="1866" alt="The rover and a small smart car on a desk, wiring and sensors visible." decoding="async" loading="lazy">
           </picture>
-          <figcaption><span>Fig. 5</span><span>The hardware itself: dual microcontrollers, sensor turret, motor driver.</span></figcaption>
+          <figcaption><span>Fig. 3</span><span>The hardware itself: dual microcontrollers, sensor turret, motor driver.</span></figcaption>
         </figure>
         <figure>
           <picture>
             <source srcset="assets/img/stand.webp" type="image/webp">
-            <img src="assets/img/stand.jpg" width="1400" height="1866" alt="The project stand seen from the front, with the poster and the rover on the table." decoding="async">
+            <img src="assets/img/stand.jpg" width="1400" height="1866" alt="The project stand seen from the front, with the poster and the rover on the table." decoding="async" loading="lazy">
           </picture>
-          <figcaption><span>Fig. 6</span><span>The stand from the front, poster and rover together.</span></figcaption>
+          <figcaption><span>Fig. 4</span><span>The stand from the front, poster and rover together.</span></figcaption>
         </figure>
-      </div>
-
-      <div class="gallery gallery--poster">
         <figure>
           <picture>
             <source srcset="assets/img/poster.webp" type="image/webp">
-            <img src="assets/img/poster.jpg" width="1280" height="720" alt="The exhibition poster: problem, block diagram, applications and team." decoding="async">
+            <img src="assets/img/poster.jpg" width="1280" height="720" alt="The exhibition poster: problem, block diagram, applications and team." decoding="async" loading="lazy">
           </picture>
-          <figcaption><span>Fig. 7</span><span>The exhibition poster. Contact details are blurred on purpose. <a href="assets/img/poster.jpg">Open it full size</a>.</span></figcaption>
+          <figcaption><span>Fig. 5</span><span>The exhibition poster. <a class="link" href="assets/img/poster.jpg">Open it full size</a>.</span></figcaption>
         </figure>
       </div>
     </article>
-  </section>
-
-    <article class="case" id="case-cv">
-      <div class="case__kicker">
-        <span class="label label--ink">Computer vision · NumPy</span>
-        <span class="label">Coursework, extended</span>
-        <span class="label">2026</span>
-      </div>
-      <h3 class="case__title">Four classical vision algorithms, written from scratch, and measured against OpenCV instead of trusted.</h3>
-
-      <div class="case__grid">
-        <div>
-          <div class="prose">
-            <p>Canny, Harris, SIFT and RANSAC in NumPy, without calling the OpenCV function I was comparing against, then wired into the pipeline that actually uses them: detect features, match them, fit a homography, resample the image. The point was never to beat OpenCV. It was to stop treating four algorithms I used every day as black boxes.</p>
-            <p>Every number below comes out of a single clean notebook run and is written to <strong>results/metrics.json</strong>. Where my implementation loses, the table says so.</p>
-          </div>
-
-          <div class="measured">
-            <div>
-              <h3>Where it matches</h3>
-              <p>99.7% of my Canny edge pixels sit within 1 px of an OpenCV edge. The Harris response correlates 0.999907 with OpenCV&#8217;s, and at a budget of 500 corners the two sets are identical. Sub-pixel refinement recovers 54 of 54 checkerboard corners at a median error of 0.007 px.</p>
-            </div>
-            <div>
-              <h3>Where it does not</h3>
-              <p>My Canny is 32&#215; slower (134 ms against 4.2 ms) and strictly more conservative: only 24.7% of OpenCV&#8217;s edges fall within 1 px of one of mine. The gap is a smoothing difference, and the notebook measures it rather than hiding it.</p>
-            </div>
-          </div>
-        </div>
-
-        <dl class="spec">
-          <div><dt>Canny</dt><dd>27,935 edge pixels, 99.7% within 1 px of OpenCV</dd></div>
-          <div><dt>Harris</dt><dd>0.999907 response correlation, identical 500-corner set</dd></div>
-          <div><dt>Sub-pixel</dt><dd>54/54 checkerboard corners, 0.007 px median error</dd></div>
-          <div><dt>SIFT</dt><dd>3,046 matches surviving the 0.75 ratio test</dd></div>
-          <div><dt>RANSAC</dt><dd>99.2% inliers in 3 iterations, 0.08 px from ground truth</dd></div>
-          <div><dt>Warping</dt><dd>bilinear 45.6 dB, bicubic 44.4 dB</dd></div>
-          <div><dt>Stereo</dt><dd>disparity matches f&#183;B/z to 0.00 px on the far plane</dd></div>
-          <div><dt>Cost</dt><dd>32&#215; slower than OpenCV, measured not estimated</dd></div>
-          <div><dt>Code</dt><dd><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">Repository and notebook</a></dd></div>
-        </dl>
-      </div>
-    </article>
-
-  <section class="wrap section" id="index">
-    <div class="section__head">
-      <span class="num">02</span>
-      <h2>The rest of the list</h2>
-    </div>
-    <p class="section__note">Four of these are finished, and the name links to the code. The rest is what I am building now or next, and the status is the honest one. I would rather show a short list that is true than a long one that is not.</p>
-
-    <div class="index">
-      <div class="index__row" data-project="autonomous-rover-3d-mapping">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/autonomous-rover-3d-mapping">autonomous-rover-3d-mapping</a></div>
-        <div class="index__what">Dual-MCU 4WD rover: local mapping, Dynamic A* planning, obstacle avoidance, no cloud.</div>
-        <div class="status"><i aria-hidden="true"></i>Shipped</div>
-      </div>
-      <div class="index__row" data-project="cv-classical-pipelines-canny-harris-sift-ransac">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">cv-classical-pipelines-canny-harris-sift-ransac</a></div>
-        <div class="index__what">Canny, Harris, SIFT and RANSAC written from scratch in NumPy, with the numbers measured against OpenCV on real images.</div>
-        <div class="status"><i aria-hidden="true"></i>Shipped</div>
-      </div>
-      <div class="index__row" data-project="internship-radar">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar">internship-radar</a></div>
-        <div class="index__what">Watches five public job boards for AI/ML internships in Egypt and remote, drops what does not fit, and writes a ranked daily digest.</div>
-        <div class="status"><i aria-hidden="true"></i>Shipped</div>
-      </div>
-      <div class="index__row" data-project="egypt-power-transition">
-        <div class="index__name"><a href="https://github.com/AhmedMarzouk-AI/egypt-power-transition">egypt-power-transition</a></div>
-        <div class="index__what">Egypt&#8217;s electricity mix and its 42%-by-2035 renewable target, rebuilt from public data so every number comes out of the pipeline.</div>
-        <div class="status"><i aria-hidden="true"></i>Shipped</div>
-      </div>
-      <div class="index__row" data-project="egyptian-plate-ocr">
-        <div class="index__name">egyptian-plate-ocr</div>
-        <div class="index__what">Egyptian licence plates end to end: detection, then Arabic and Latin character recognition, served behind a small API.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
-      </div>
-      <div class="index__row" data-project="arabic-document-ocr-bench">
-        <div class="index__name">arabic-document-ocr-bench</div>
-        <div class="index__what">A fair, reproducible comparison of OCR systems on printed, handwritten and multi-domain Arabic, with the error analysis that usually gets skipped.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
-      </div>
-      <div class="index__row" data-project="arabic-dialect-id">
-        <div class="index__name">arabic-dialect-id</div>
-        <div class="index__what">Identifying the dialect of a short piece of Arabic text, because that is the first thing every Arabic product gets wrong.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
-      </div>
-      <div class="index__row" data-project="arabic-doc-intake-platform">
-        <div class="index__name">arabic-doc-intake-platform</div>
-        <div class="index__what">Upload an Arabic document, get structured fields out of it: accounts, uploads, a database and a real interface around the model.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
-      </div>
-    </div>
-
-      <div class="index__row" data-project="arabic-nlp-serving">
-        <div class="index__name">arabic-nlp-serving</div>
-        <div class="index__what">Getting an Arabic model off a notebook and behind an endpoint that stays up, with the boring parts done properly.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
-      </div>
-      <div class="index__row" data-project="arxiv-arabic-digest">
-        <div class="index__name">arxiv-arabic-digest</div>
-        <div class="index__what">A daily digest of new machine learning papers, summarised in Arabic, because the reading pile is the part that breaks first.</div>
-        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
-      </div>
-
-    <div class="index__foot">
-      <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">Everything on GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <span class="label">Code, READMEs and results live there, not here.</span>
-    </div>
   </section>
 
   <section class="wrap section" id="education">
@@ -337,29 +314,29 @@
     <div class="about">
       <div class="prose">
         <p>I am in the Faculty of Artificial Intelligence at Menoufia National University, in the Data Science department, expected to graduate in 2027. The coursework that shaped how I work is machine learning, computer vision, and the statistics underneath both.</p>
-        <p>Outside the degree I finished the <strong>Huawei Advanced AI Track</strong> and hold the certificate, trained at Creative Tanta. Before that came front-end and back-end training through Maharatak, Coursera and Black Academy, and programming training at Khatwetak El-Oula. The Harvard AI material I went through on my own, so there is no certificate to claim for it and I do not claim one.</p>
+        <p>Before that came front-end and back-end training through MaharaTech, Coursera and Black Academy, and programming training at Khatwetak El-Oula. The Harvard AI material I went through on my own, so there is no certificate to claim for it and I do not claim one.</p>
       </div>
       <dl class="facts">
         <div><dt>University</dt><dd>Menoufia National University</dd></div>
         <div><dt>Faculty</dt><dd>Artificial Intelligence, Data Science department</dd></div>
         <div><dt>Expected</dt><dd>Graduating 2027</dd></div>
-        <div><dt>Certificate</dt><dd>Huawei Advanced AI Track, completed at Creative Tanta</dd></div>
-        <div><dt>Also trained</dt><dd>Maharatak, Coursera, Black Academy, Khatwetak El-Oula</dd></div>
+        <div><dt>Also trained</dt><dd>MaharaTech, Coursera, Black Academy, Khatwetak El-Oula</dd></div>
         <div><dt>Self-study</dt><dd>Harvard online AI material, no certificate claimed</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native), English (intermediate)</dd></div>
       </dl>
     </div>
     <div class="award">
       <div class="award__copy">
-        <span class="label label--ink">Award</span>
+        <span class="label">Award</span>
         <h3>Recognised at the Engineering Projects Exhibition</h3>
-        <p>The Faculty of Engineering exhibited the rover at its Engineering Projects Exhibition in 2026 and sent a certificate of appreciation for it. It was built for the Robotics course under Dr. Emad El-Sheikh, and the certificate is signed by Dr. Tareq Hassanein, Dr. Taha Sherif and Dr. Amani Ibrahim. The certificate is the document, so it is shown as it arrived.</p>
+        <p>The Faculty of Engineering exhibited the rover at its Engineering Projects Exhibition in 2026 and sent a certificate of appreciation for it. It was built for the Robotics course under Dr. Emad El-Sheikh. The certificate is the document, so it is shown as it arrived.</p>
       </div>
       <figure class="award__figure">
         <picture>
           <source srcset="assets/img/certificate-box.webp" type="image/webp">
-          <img src="assets/img/certificate-box.jpg" width="1400" height="1866" alt="The Faculty of Engineering certificate of appreciation in its presentation box." decoding="async">
+          <img src="assets/img/certificate-box.jpg" width="1400" height="1866" alt="The Faculty of Engineering certificate of appreciation in its presentation box." decoding="async" loading="lazy">
         </picture>
-        <figcaption><span>Fig. 8</span><span>The certificate, in its presentation box.</span></figcaption>
+        <figcaption><span>Fig. 6</span><span>The certificate, in its presentation box.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -394,34 +371,20 @@
     </div>
 
     <div class="gallery gallery--two">
-        <figure>
-          <picture>
-            <source srcset="assets/img/teaching-class.webp" type="image/webp">
-            <img src="assets/img/teaching-class.jpg" width="1400" height="1050" alt="Ahmed presenting to a classroom with a screen behind him." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 9</span><span>Teaching a class session.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/img/teaching-deck.webp" type="image/webp">
-            <img src="assets/img/teaching-deck.jpg" width="1200" height="1600" alt="Ahmed presenting with a slide deck on the screen behind him." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 10</span><span>Presenting with slides behind me.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/img/creativa-session.webp" type="image/webp">
-            <img src="assets/img/creativa-session.jpg" width="1400" height="1864" alt="Ahmed speaking at Creativa Tanta." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 11</span><span>A session at Creativa Tanta.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/img/creativa-talk.webp" type="image/webp">
-            <img src="assets/img/creativa-talk.jpg" width="1400" height="1864" alt="Ahmed mid-talk at Creativa Tanta, gesturing to the room." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 12</span><span>Mid-talk at Creativa Tanta.</span></figcaption>
-        </figure>
+      <figure>
+        <picture>
+          <source srcset="assets/img/teaching-class.webp" type="image/webp">
+          <img src="assets/img/teaching-class.jpg" width="1400" height="1050" alt="Ahmed presenting to a classroom with a screen behind him." decoding="async" loading="lazy">
+        </picture>
+        <figcaption><span>Fig. 7</span><span>Teaching a class session.</span></figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="assets/img/creativa-session.webp" type="image/webp">
+          <img src="assets/img/creativa-session.jpg" width="1400" height="1864" alt="Ahmed speaking at Creativa Tanta." decoding="async" loading="lazy">
+        </picture>
+        <figcaption><span>Fig. 8</span><span>A session at Creativa Tanta.</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -433,7 +396,7 @@
     <p class="section__note">Coordination work, mostly with people rather than code. The largest thing I have run involved up to 400 participants.</p>
 
     <div class="leadership__group">
-      <p class="label label--ink">Current &#183; Shabab Mostadam Foundation</p>
+      <p class="label">Current &#183; Shabab Mostadam Foundation</p>
       <div class="index">
         <div class="index__row">
           <div class="index__name">Deputy Chair, Digital Transformation Committee</div>
@@ -446,19 +409,19 @@
           <div class="status">General coordinator</div>
         </div>
       </div>
-          <div class="gallery gallery--one">
-      <figure>
-        <picture>
-          <source srcset="assets/img/coordinator-card.webp" type="image/webp">
-          <img src="assets/img/coordinator-card.jpg" width="1254" height="1254" alt="Shabab Mostadam announcement card naming Ahmed Marzouk as General Coordinator for Gharbia Governorate." decoding="async">
-        </picture>
-        <figcaption><span>Fig. 13</span><span>The foundation&#8217;s own announcement of the governorate role.</span></figcaption>
-      </figure>
-    </div>
+      <div class="gallery gallery--one">
+        <figure>
+          <picture>
+            <source srcset="assets/img/coordinator-card.webp" type="image/webp">
+            <img src="assets/img/coordinator-card.jpg" width="1254" height="1254" alt="Shabab Mostadam announcement card naming Ahmed Marzouk as General Coordinator for Gharbia Governorate." decoding="async" loading="lazy">
+          </picture>
+          <figcaption><span>Fig. 9</span><span>The foundation&#8217;s own announcement of the governorate role.</span></figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="leadership__group">
-      <p class="label label--ink">Previous &#183; Youth Union to Support Egypt</p>
+      <p class="label">Previous &#183; Youth Union to Support Egypt</p>
       <div class="index">
         <div class="index__row">
           <div class="index__name">General Coordinator, Gharbia Governorate</div>
@@ -479,7 +442,7 @@
     </div>
 
     <div class="leadership__group">
-      <p class="label label--ink">Also</p>
+      <p class="label">Also</p>
       <div class="index">
         <div class="index__row">
           <div class="index__name">Menoufia National University</div>
@@ -512,13 +475,14 @@
     </div>
     <p class="section__note">Tools I have used to finish something, not a list copied from a syllabus.</p>
     <dl class="facts facts--wide">
-      <div><dt>Languages</dt><dd>Python, C/C++, JavaScript, HTML, CSS</dd></div>
-      <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy</dd></div>
+      <div><dt>Languages</dt><dd>Python, C/C++, SQL, JavaScript, HTML, CSS</dd></div>
+      <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy, model evaluation</dd></div>
       <div><dt>Computer vision</dt><dd>OpenCV, image processing, feature detection and matching</dd></div>
+      <div><dt>Arabic NLP</dt><dd>Text normalisation, dialect identification, corpus cleaning</dd></div>
       <div><dt>Data</dt><dd>pandas, NumPy, Matplotlib, preprocessing and exploratory analysis</dd></div>
-      <div><dt>Web</dt><dd>Front-end and back-end fundamentals, Git and GitHub</dd></div>
+      <div><dt>Serving</dt><dd>FastAPI-style endpoints, latency and throughput measurement, Docker basics</dd></div>
       <div><dt>Hardware</dt><dd>ESP32, Arduino, PWM, serial links</dd></div>
-      <div><dt>Also</dt><dd>Excel, PowerPoint, Word (ICDL)</dd></div>
+      <div><dt>Also</dt><dd>Git and GitHub, Excel, PowerPoint, Word (ICDL)</dd></div>
     </dl>
   </section>
 
@@ -562,28 +526,10 @@
         <p>I am studying AI and Data Science at Menoufia National University in Egypt, graduating in 2027. Most of what I build sits where Arabic text meets computer vision: OCR for Arabic script, dialect identification, and the unglamorous evaluation work that tells you whether a model actually improved.</p>
         <p>Outside coursework I build hardware, because a number on a screen is not the same as something that moves. The rover is the one that got examined by a panel. I work in Python and PyTorch by default, C++ when a microcontroller is involved, and I trust a measured baseline over a leaderboard screenshot.</p>
       </div>
-      <div class="gallery gallery--two">
-        <figure>
-          <picture>
-            <source srcset="assets/img/portrait.webp" type="image/webp">
-            <img src="assets/img/portrait.jpg" width="720" height="1600" alt="Studio portrait of Ahmed Marzouk in a suit." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 14</span><span>Tanta, 2023.</span></figcaption>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/img/recording.webp" type="image/webp">
-            <img src="assets/img/recording.jpg" width="1400" height="1866" alt="Ahmed recording content at a desk with a ring light and a phone rig." decoding="async">
-          </picture>
-          <figcaption><span>Fig. 15</span><span>Recording a piece on AI for students.</span></figcaption>
-        </figure>
-      </div>
-
       <dl class="facts">
         <div><dt>Based</dt><dd>Tanta, Gharbia, Egypt</dd></div>
         <div><dt>Studying</dt><dd>AI &amp; Data Science, Menoufia National University, class of 2027</dd></div>
         <div><dt>Focus</dt><dd>Computer vision, Arabic NLP, embedded systems</dd></div>
-        <div><dt>Tools</dt><dd>Python, PyTorch, OpenCV, NumPy, scikit-learn, C/C++, ESP32, Arduino, Git</dd></div>
         <div><dt>Open to</dt><dd>AI and ML internships, Egypt and remote</dd></div>
       </dl>
     </div>
@@ -598,27 +544,20 @@
       <div>
         <p class="section__note" style="margin-bottom:0">Open to AI and ML internships in Egypt and remote. The code is public, so start there, or write to me directly.</p>
         <a class="contact__mail" href="mailto:ahmedgoucodj@gmail.com">ahmedgoucodj@gmail.com</a>
-        <figure class="contact__photo">
-          <picture>
-            <source srcset="assets/img/desk.webp" type="image/webp">
-            <img src="assets/img/desk.jpg" width="1400" height="1866" alt="Ahmed at a desk with a laptop and a microphone." decoding="async">
-          </picture>
-        </figure>
         <div class="qr">
-          <img src="assets/img/qr-site.svg" width="132" height="132" alt="QR code that opens this portfolio site." decoding="async">
+          <img src="assets/img/qr-site.svg" width="88" height="88" alt="QR code that opens this portfolio site." decoding="async" loading="lazy">
           <span class="label">Scan to open this page</span>
         </div>
       </div>
-      <div class="contact__links">
-        <a href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/ahmed-marzouk-5ab797406" rel="me">LinkedIn
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a href="ar/" hreflang="ar" lang="ar">النسخة العربية
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
+      <div>
+        <p class="label" style="margin-bottom:6px">Elsewhere</p>
+        <div class="accounts" style="grid-template-columns:1fr;margin-top:0">
+          <a class="account" href="https://github.com/AhmedMarzouk-AI" rel="me"><span class="mono-tile" aria-hidden="true">GH</span><span class="account__label"><b>GitHub</b><span>AhmedMarzouk-AI</span></span></a>
+          <a class="account" href="https://www.linkedin.com/in/ahmed-marzouk-5ab797406" rel="me"><span class="mono-tile" aria-hidden="true">in</span><span class="account__label"><b>LinkedIn</b><span>ahmed-marzouk</span></span></a>
+          <a class="account" href="https://www.facebook.com/share/1CJcHq7ZmG/" rel="me"><span class="mono-tile" aria-hidden="true">FB</span><span class="account__label"><b>Facebook</b><span>Profile</span></span></a>
+          <a class="account" href="https://www.instagram.com/ahmedmarzouk.ai" rel="me"><span class="mono-tile" aria-hidden="true">IG</span><span class="account__label"><b>Instagram</b><span>ahmedmarzouk.ai</span></span></a>
+          <a class="account" href="https://wa.me/201004920562" rel="me"><span class="mono-tile" aria-hidden="true">WA</span><span class="account__label"><b>WhatsApp</b><span>+20 100 492 0562</span></span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -627,11 +566,12 @@
 
 <footer class="site-foot">
   <div class="wrap site-foot__in">
-    <p>© 2026 Ahmed Marzouk · Tanta, Egypt</p>
-    <p>Built by hand, no template · <a href="https://github.com/AhmedMarzouk-AI/portfolio-site">Source</a></p>
+    <p>&#169; 2026 Ahmed Marzouk &#183; Tanta, Egypt</p>
+    <p class="foot__meta">Built by hand, no template &#183; <a href="https://github.com/AhmedMarzouk-AI/AhmedMarzouk-AI.github.io">Source</a> &#183; <a href="ar/" hreflang="ar" lang="ar">العربية</a></p>
   </div>
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/v2.js" defer></script>
 </body>
 </html>

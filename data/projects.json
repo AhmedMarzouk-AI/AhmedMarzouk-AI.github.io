@@ -4,7 +4,7 @@
     "repo": "cv-classical-pipelines-canny-harris-sift-ransac",
     "name": "Classical CV pipelines",
     "order": 1,
-    "image": "proj-cv.png",
+    "image": "proj-cv.jpg",
     "image_alt": {
       "en": "Canny edge detection stages: the source photograph, gradients, non-maximum suppression and the final hysteresis edges.",
       "ar": "مراحل كشف الحواف في Canny: الصورة الأصلية، والتدرّجات، وكبح القيم غير القصوى، والحواف النهائية."
@@ -51,7 +51,7 @@
     "repo": "arabic-dialect-id",
     "name": "Arabic dialect identification",
     "order": 2,
-    "image": "proj-dialect.png",
+    "image": "proj-dialect.jpg",
     "image_alt": {
       "en": "Confusion matrix of the five dialects on the held-out test set.",
       "ar": "مصفوفة الالتباس للهجات الخمس على مجموعة الاختبار المحجوزة."
@@ -176,7 +176,7 @@
     "repo": "egypt-power-transition",
     "name": "Egypt's power transition",
     "order": 5,
-    "image": "proj-power.png",
+    "image": "proj-power.jpg",
     "image_alt": {
       "en": "Egypt's electricity generation mix by source, drawn from the pipeline's own tables.",
       "ar": "مزيج توليد الكهرباء في مصر بحسب المصدر، مرسوم من جداول خط المعالجة نفسه."
@@ -255,7 +255,7 @@
     "repo": "egyptian-text-corpus-eda",
     "name": "Inside 1.9M Egyptian texts",
     "order": 7,
-    "image": "proj-corpus.png",
+    "image": "proj-corpus.jpg",
     "image_alt": {
       "en": "Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents.",
       "ar": "توزيع السجل في المدوّنة: مصري خالص، ومختلط، ويميل إلى الفصحى."
