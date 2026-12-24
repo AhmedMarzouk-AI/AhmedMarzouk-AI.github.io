@@ -1824,7 +1824,7 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
 
 /* ---------- galleries ---------- */
 
-.gallery { display: grid; gap: var(--s2); margin-block: var(--s3); }
+.gallery { display: grid; row-gap: 30px; column-gap: var(--s2); margin-block: var(--s3); align-items: start; }
 .gallery--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery--one { grid-template-columns: minmax(0, 320px); }
 .gallery figure { margin: 0; }
