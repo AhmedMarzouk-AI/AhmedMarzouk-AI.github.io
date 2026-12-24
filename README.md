@@ -2,8 +2,8 @@
 
 The personal site of **Ahmed Marzouk** — AI & Data Science student at Menoufia National University, Egypt. One page, in English and Arabic, that a recruiter can read in two minutes and understand what he builds and what he has actually finished.
 
-**Live:** https://ahmedmarzouk-ai.github.io/portfolio-site/
-**Arabic:** https://ahmedmarzouk-ai.github.io/portfolio-site/ar/
+**Live:** https://ahmedmarzouk-ai.github.io/
+**Arabic:** https://ahmedmarzouk-ai.github.io/ar/
 
 ## Why it exists
 
