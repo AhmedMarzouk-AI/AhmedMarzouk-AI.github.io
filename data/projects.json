@@ -272,8 +272,8 @@
    "ar": "يعرض الاسترجاع مقيسًا كما يجب، لا عرضًا تجريبيًا لمحادثة: الاستدعاء عند 1 و5 و10، وMRR، ونسبة الأسئلة التي يصل جوابها الذهبي فعلًا إلى المولّد."
   },
   "desc": {
-   "en": "Arabic questions over 5,545 Arabic Wikipedia passages, answered only from what is retrieved: sentence-aligned chunking, Arabic normalisation, a conservative stemmer, Okapi BM25, and a static-embedding dense arm fused by reciprocal rank fusion. 6,037 held-out questions, one vCPU, no GPU. Fusion wins when the reader gets ten passages and loses when it gets one: the tuned lexical retriever still beats it at rank 1, 44.4% against 43.5%, and the README says so.",
-   "ar": "أسئلة عربية على 5,545 مقطعًا من ويكيبيديا العربية، يُجاب عنها من المقاطع المسترجعة فقط: تقطيع عند حدود الجمل، وتطبيع عربي، ومجذّر محافظ، وOkapi BM25، وذراع كثيف بتضمين ساكن يُدمج بالدمج بترتيب الرتب. 6,037 سؤالًا محجوزًا، على نواة واحدة بلا GPU. الدمج يفوز حين يتلقى القارئ عشرة مقاطع ويخسر حين يتلقى مقطعًا واحدًا: المسترجع المعجمي المضبوط يتقدم عليه في الرتبة الأولى، 44.4% مقابل 43.5%، والـREADME يقول ذلك."
+   "en": "Arabic questions over 5,545 Arabic Wikipedia passages, answered only from what is retrieved: sentence-aligned chunking, Arabic normalisation, a conservative stemmer, Okapi BM25, and a static-embedding dense arm fused by reciprocal rank fusion. 6,037 held-out questions, one vCPU, no GPU. Fusion wins when the reader gets ten passages and loses when it gets one: the tuned lexical retriever still beats it at rank 1, 44.4% for the lexical retriever against 43.5% for the hybrid, and the README says so.",
+   "ar": "أسئلة عربية على 5,545 مقطعًا من ويكيبيديا العربية، يُجاب عنها من المقاطع المسترجعة فقط: تقطيع عند حدود الجمل، وتطبيع عربي، ومجذّر محافظ، وOkapi BM25، وذراع كثيف بتضمين ساكن يُدمج بالدمج بترتيب الرتب. 6,037 سؤالًا محجوزًا، على نواة واحدة بلا GPU. الدمج يفوز حين يتلقى القارئ عشرة مقاطع ويخسر حين يتلقى مقطعًا واحدًا: المسترجع المعجمي المضبوط يتقدم عليه في الرتبة الأولى: 44.4% للمعجمي مقابل 43.5% للهجين، والـREADME يقول ذلك."
   },
   "stack": "Python, NumPy, SciPy, BM25, reciprocal rank fusion",
   "numbers": [
