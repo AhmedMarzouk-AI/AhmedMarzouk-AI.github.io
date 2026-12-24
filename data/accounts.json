@@ -24,7 +24,19 @@
     "handle": "ahmedmarzouk-ai.github.io",
     "verified": true
   },
-  "facebook": null,
-  "tiktok": null,
+  "facebook": {
+    "label": "Facebook",
+    "url": "https://www.facebook.com/share/1Ci8k9grT2/?mibextid=wwXIfr",
+    "handle": null,
+    "verified": true,
+    "note": "Given by him directly. A share link, not a canonical profile path: Facebook answers automated requests with 400, so the canonical URL could not be resolved without signing in. Rendered as given; no profile path invented."
+  },
+  "tiktok": {
+    "label": "TikTok",
+    "url": "https://www.tiktok.com/@ahmedmarzouk136",
+    "handle": "@ahmedmarzouk136",
+    "verified": true,
+    "note": "Profile data for uniqueId ahmedmarzouk136 is present in the public page, so the account exists."
+  },
   "instagram": null
 }
