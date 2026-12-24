@@ -2073,3 +2073,7 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
 [dir="rtl"] .pcard__num b {
   direction: ltr;
 }
+
+/* the award has no certificate to show, so the block runs full width */
+.award--solo { grid-template-columns: 1fr; }
+.award--solo .award__copy { max-width: 62ch; }

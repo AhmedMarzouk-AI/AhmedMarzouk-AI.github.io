@@ -13,13 +13,13 @@
    "ar": "الصفحة الرئيسية: عشرة أرفف، وبحث مرتّب، ولا خطوة دفع في أي مكان."
   },
   "desc": {
-   "en": "A complete storefront on FastAPI and SQLite: fourteen departments with filters and six sort orders, ranked FTS5 search that survives typos, product pages with per-variant stock, a server-side basket, guest checkout and a login-gated admin. 895 products, all invented by a seeded script, and a generated SVG for every SKU.",
-   "ar": "متجر كامل على FastAPI وSQLite: أربعة عشر قسمًا بمرشّحات وستّة ترتيبات، وبحث FTS5 مرتّب يتجاوز الأخطاء المطبعية، وصفحات منتجات بمخزون لكل خيار، وسلّة على الخادم، وشراء كزائر، ولوحة إدارة محميّة بكلمة مرور. 895 منتجًا كلها مولّدة بسكربت ثابت البذرة، ورسم SVG لكل منتج."
+   "en": "A complete storefront on FastAPI and SQLite: fourteen departments with filters and six sort orders, ranked FTS5 search that survives typos, product pages with per-variant stock, a server-side basket, guest checkout and a login-gated admin. 2,890 products, all invented by a seeded script, and a generated SVG for every SKU.",
+   "ar": "متجر كامل على FastAPI وSQLite: أربعة عشر قسمًا بمرشّحات وستّة ترتيبات، وبحث FTS5 مرتّب يتجاوز الأخطاء المطبعية، وصفحات منتجات بمخزون لكل خيار، وسلّة على الخادم، وشراء كزائر، ولوحة إدارة محميّة بكلمة مرور. 2,890 منتجًا كلها مولّدة بسكربت ثابت البذرة، ورسم SVG لكل منتج."
   },
   "stack": "Python, FastAPI, SQLite FTS5, Jinja",
   "numbers": [
    {
-    "v": "895",
+    "v": "2,890",
     "k": {
      "en": "invented products across 14 departments",
      "ar": "منتجًا مولّدًا في 14 قسمًا"
