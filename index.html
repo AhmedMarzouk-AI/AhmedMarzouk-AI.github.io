@@ -130,6 +130,26 @@
     <p class="section__note">Every public repository, with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down.</p>
     <div class="pgrid">
       <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-marzouk.webp" type="image/webp"><img src="assets/img/proj-marzouk.jpg" width="900" height="500" alt="The Marzouk storefront home page: the search field, the department bar, the headline and three featured product cards." loading="lazy" decoding="async"></picture><figcaption>The home page: ten rails, a ranked search and no payment step anywhere.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/marzouk" rel="me">Marzouk storefront</a></h3>
+          <p class="pcard__shows">Shows the whole product, not a model: a database, search, sessions, a basket and an admin, with latency measured on one core.</p>
+          <p class="pcard__desc">A complete storefront on FastAPI and SQLite: fourteen departments with filters and six sort orders, ranked FTS5 search that survives typos, product pages with per-variant stock, a server-side basket, guest checkout and a login-gated admin. 895 products, all invented by a seeded script, and a generated SVG for every SKU.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>895</b><span>invented products across 14 departments</span></div><div class="pcard__num"><b>6.0 ms</b><span>p50 for the home page, one vCPU</span></div><div class="pcard__num"><b>39</b><span>tests, all passing in 2 s</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, SQLite FTS5, Jinja</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/marzouk">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-intake.webp" type="image/webp"><img src="assets/img/proj-intake.jpg" width="900" height="500" alt="The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each." loading="lazy" decoding="async"></picture><figcaption>The review screen: word boxes on the page, six fields with confidence beside them.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform" rel="me">Arabic document intake</a></h3>
+          <p class="pcard__shows">Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.</p>
+          <p class="pcard__desc">A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.92</b><span>F1 on documents with Western digits</span></div><div class="pcard__num"><b>0.09</b><span>F1 on Arabic-Indic digits, the honest gap</span></div><div class="pcard__num"><b>0.541</b><span>F1 over 180 field slots, up from 0.480</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, Tesseract, SQLite, Docker</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="assets/img/proj-cv.webp" type="image/webp"><img src="assets/img/proj-cv.jpg" width="900" height="500" alt="Canny edge detection stages: the source photograph, gradients, non-maximum suppression and the final hysteresis edges." loading="lazy" decoding="async"></picture><figcaption>The Canny stages from the notebook: gradient, suppression, hysteresis.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac" rel="me">Classical CV pipelines</a></h3>
@@ -147,6 +167,26 @@
           <p class="pcard__desc">Given an Arabic tweet, say which country's dialect it is in, with a calibrated confidence and a confusion matrix that shows what it gets wrong.</p>
           <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>86.6%</b><span>accuracy on the held-out split</span></div><div class="pcard__num"><b>0.836</b><span>macro F1 across five dialects</span></div><div class="pcard__num"><b>0.903</b><span>F1 on the Egypt-vs-rest head</span></div></div>
           <p class="pcard__foot"><span>Python, scikit-learn, TF-IDF, LinearSVC</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/nested-arabic-ner" rel="me">Nested Arabic NER</a></h3>
+          <p class="pcard__shows">Shows a limitation of the standard approach measured on the exact mentions it fails on, not an average that hides it.</p>
+          <p class="pcard__desc">Two taggers on the same features over Wojood: a flat BIO CRF and a three-layer CRF that tags each mention level separately. The layered model is not a better model, it is the same features with somewhere to put a name that sits inside an organisation.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.871</b><span>F1 on nested mentions, against 0.142 flat</span></div><div class="pcard__num"><b>0.717</b><span>overall F1, five-fold mean</span></div><div class="pcard__num"><b>18.7%</b><span>of the mentions in the corpus are nested</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, sklearn-crfsuite, Wojood</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/nested-arabic-ner">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-diacritization" rel="me">Arabic diacritisation</a></h3>
+          <p class="pcard__shows">Shows a strong result from a model that trains in 70 seconds on one core, with the baselines beside it so the gain is visible.</p>
+          <p class="pcard__desc">Diacritisation as character classification: every letter, predict the mark that follows it from a window of surrounding letters. Hashing features into a linear model, no transformer and no pretrained language model, to see exactly how far that gets.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>9.75%</b><span>diacritic error rate on 295,636 held-out characters</span></div><div class="pcard__num"><b>35.9%</b><span>error rate of the per-letter baseline</span></div><div class="pcard__num"><b>26,359</b><span>characters per second at prediction</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, FeatureHasher, SGD</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-diacritization">Repository &#8599;</a></p>
         </div>
       </article>
       <article class="pcard pcard--wide">
@@ -179,16 +219,6 @@
           <p class="pcard__foot"><span>Python, pandas, Ember, World Bank, OWID</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/egypt-power-transition">Repository &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard pcard--wide">
-        
-        <div class="pcard__body">
-          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar" rel="me">Internship radar</a></h3>
-          <p class="pcard__shows">Watches five job boards for AI internships a student in Egypt could actually get, and ranks them daily.</p>
-          <p class="pcard__desc">Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.</p>
-          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>5</b><span>job boards, four need no key</span></div><div class="pcard__num"><b>1</b><span>digest a day, committed by cron</span></div></div>
-          <p class="pcard__foot"><span>Python, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/internship-radar">Repository &#8599;</a></p>
-        </div>
-      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="assets/img/proj-corpus.webp" type="image/webp"><img src="assets/img/proj-corpus.jpg" width="900" height="500" alt="Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents." loading="lazy" decoding="async"></picture><figcaption>The register split, generated by the pipeline from the corpus itself.</figcaption></figure>
         <div class="pcard__body">
@@ -207,6 +237,16 @@
           <p class="pcard__desc">A daily digest, in Arabic, of the new arXiv papers that matter for Arabic NLP and computer vision. It remembers what it already showed you and writes one readable page a day.</p>
           <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>257</b><span>papers fetched in a run</span></div><div class="pcard__num"><b>233</b><span>past the relevance filter</span></div><div class="pcard__num"><b>12</b><span>in that day's digest</span></div></div>
           <p class="pcard__foot"><span>Python, arXiv API, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arxiv-arabic-digest">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar" rel="me">Internship radar</a></h3>
+          <p class="pcard__shows">Watches five job boards for AI internships a student in Egypt could actually get, and ranks them daily.</p>
+          <p class="pcard__desc">Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>5</b><span>job boards, four need no key</span></div><div class="pcard__num"><b>1</b><span>digest a day, committed by cron</span></div></div>
+          <p class="pcard__foot"><span>Python, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/internship-radar">Repository &#8599;</a></p>
         </div>
       </article>
     </div>

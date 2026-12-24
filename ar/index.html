@@ -111,6 +111,26 @@
     <p class="section__note">كل مستودع عام، بأرقامه ومخرجاته. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة.</p>
     <div class="pgrid">
       <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-marzouk.webp" type="image/webp"><img src="../assets/img/proj-marzouk.jpg" width="900" height="500" alt="الصفحة الرئيسية لمتجر مرزوق: حقل البحث، وشريط الأقسام، والعنوان، وثلاثة منتجات مميّزة." loading="lazy" decoding="async"></picture><figcaption>الصفحة الرئيسية: عشرة أرفف، وبحث مرتّب، ولا خطوة دفع في أي مكان.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/marzouk" rel="me">Marzouk storefront</a></h3>
+          <p class="pcard__shows">يعرض المنتج كاملًا لا نموذجًا: قاعدة بيانات، وبحث، وجلسات، وسلّة، ولوحة إدارة، مع قياس زمن الاستجابة على نواة واحدة.</p>
+          <p class="pcard__desc">متجر كامل على FastAPI وSQLite: أربعة عشر قسمًا بمرشّحات وستّة ترتيبات، وبحث FTS5 مرتّب يتجاوز الأخطاء المطبعية، وصفحات منتجات بمخزون لكل خيار، وسلّة على الخادم، وشراء كزائر، ولوحة إدارة محميّة بكلمة مرور. 895 منتجًا كلها مولّدة بسكربت ثابت البذرة، ورسم SVG لكل منتج.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>895</b><span>منتجًا مولّدًا في 14 قسمًا</span></div><div class="pcard__num"><b>6.0 ms</b><span>p50 للصفحة الرئيسية على نواة واحدة</span></div><div class="pcard__num"><b>39</b><span>اختبارًا تنجح كلها في ثانيتين</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, SQLite FTS5, Jinja</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/marzouk">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-intake.webp" type="image/webp"><img src="../assets/img/proj-intake.jpg" width="900" height="500" alt="شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل." loading="lazy" decoding="async"></picture><figcaption>شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform" rel="me">Arabic document intake</a></h3>
+          <p class="pcard__shows">يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا.</p>
+          <p class="pcard__desc">خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.92</b><span>F1 على المستندات بأرقام غربية</span></div><div class="pcard__num"><b>0.09</b><span>F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة</span></div><div class="pcard__num"><b>0.541</b><span>F1 على 180 حقلًا، مقابل 0.480</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, Tesseract, SQLite, Docker</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="../assets/img/proj-cv.webp" type="image/webp"><img src="../assets/img/proj-cv.jpg" width="900" height="500" alt="مراحل كشف الحواف في Canny: الصورة الأصلية، والتدرّجات، وكبح القيم غير القصوى، والحواف النهائية." loading="lazy" decoding="async"></picture><figcaption>مراحل Canny من الدفتر: التدرّج، والكبح، والهستيريسيس.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac" rel="me">Classical CV pipelines</a></h3>
@@ -128,6 +148,26 @@
           <p class="pcard__desc">يعطي تغريدة عربية، فيحدّد لهجة أي بلد كُتبت به، بثقة معايرة، ومصفوفة التباس تُظهر ما يخطئ فيه.</p>
           <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>86.6%</b><span>دقة على القسم المحجوز للاختبار</span></div><div class="pcard__num"><b>0.836</b><span>F1 ماكرو على خمس لهجات</span></div><div class="pcard__num"><b>0.903</b><span>F1 في رأس مصر مقابل الباقي</span></div></div>
           <p class="pcard__foot"><span>Python, scikit-learn, TF-IDF, LinearSVC</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/nested-arabic-ner" rel="me">Nested Arabic NER</a></h3>
+          <p class="pcard__shows">يعرض قصور الطريقة الشائعة مقيسًا على الإشارات التي تفشل فيها بالضبط، لا متوسطًا يخفيها.</p>
+          <p class="pcard__desc">وسمتان على الميزات نفسها فوق Wojood: CRF مسطّح بترميز BIO، وCRF بثلاث طبقات يوسم كل مستوى من الإشارات على حدة. النموذج الطبقي ليس أفضل تدريبًا، بل الميزات نفسها مع مكان يضع فيه اسمًا داخل اسم مؤسسة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.871</b><span>F1 على الإشارات المتداخلة، مقابل 0.142 للمسطّح</span></div><div class="pcard__num"><b>0.717</b><span>F1 الكلي، متوسط خمس طيّات</span></div><div class="pcard__num"><b>18.7%</b><span>من إشارات المدونة متداخلة</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, sklearn-crfsuite, Wojood</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/nested-arabic-ner">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-diacritization" rel="me">Arabic diacritisation</a></h3>
+          <p class="pcard__shows">يعرض نتيجة قوية من نموذج يتدرّب في 70 ثانية على نواة واحدة، وبجانبها خطوط الأساس ليظهر الفرق.</p>
+          <p class="pcard__desc">التشكيل كتصنيف حروف: لكل حرف، توقّع الحركة التي تليه من نافذة من الحروف المحيطة. ميزات مُجزّأة بتجزئة عشوائية في نموذج خطّي، بلا محوّل وبلا نموذج لغوي مدرب مسبقًا، لنرى إلى أين يصل ذلك بالضبط.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>9.75%</b><span>نسبة خطأ التشكيل على 295,636 حرفًا محجوزًا</span></div><div class="pcard__num"><b>35.9%</b><span>نسبة خطأ الأساس لكل حرف</span></div><div class="pcard__num"><b>26,359</b><span>حرفًا في الثانية عند التنبؤ</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, FeatureHasher, SGD</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-diacritization">المستودع &#8599;</a></p>
         </div>
       </article>
       <article class="pcard pcard--wide">
@@ -160,16 +200,6 @@
           <p class="pcard__foot"><span>Python, pandas, Ember, World Bank, OWID</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/egypt-power-transition">المستودع &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard pcard--wide">
-        
-        <div class="pcard__body">
-          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar" rel="me">Internship radar</a></h3>
-          <p class="pcard__shows">يراقب خمسة مواقع وظائف لتدريب ذكاء اصطناعي يستطيع طالب في مصر الحصول عليه، ويرتّبها يوميًا.</p>
-          <p class="pcard__desc">يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويصفّيها، ويحذف الوظيفة المكرّرة، ويكتب خلاصة يومية مرتّبة.</p>
-          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>5</b><span>مواقع وظائف، أربعة بلا مفتاح</span></div><div class="pcard__num"><b>1</b><span>خلاصة يوميًا يرفعها cron</span></div></div>
-          <p class="pcard__foot"><span>Python, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/internship-radar">المستودع &#8599;</a></p>
-        </div>
-      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="../assets/img/proj-corpus.webp" type="image/webp"><img src="../assets/img/proj-corpus.jpg" width="900" height="500" alt="توزيع السجل في المدوّنة: مصري خالص، ومختلط، ويميل إلى الفصحى." loading="lazy" decoding="async"></picture><figcaption>توزيع السجل، يخرجه خط المعالجة من المدوّنة نفسها.</figcaption></figure>
         <div class="pcard__body">
@@ -188,6 +218,16 @@
           <p class="pcard__desc">خلاصة يومية بالعربية لأوراق arXiv الجديدة المهمة في معالجة العربية والرؤية الحاسوبية، تتذكّر ما عرضته سابقًا وتكتب صفحة واحدة مقروءة كل يوم.</p>
           <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>257</b><span>ورقة تُجلب في التشغيل</span></div><div class="pcard__num"><b>233</b><span>تجاوزت فلتر الصلة</span></div><div class="pcard__num"><b>12</b><span>في خلاصة ذلك اليوم</span></div></div>
           <p class="pcard__foot"><span>Python, arXiv API, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arxiv-arabic-digest">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/internship-radar" rel="me">Internship radar</a></h3>
+          <p class="pcard__shows">يراقب خمسة مواقع وظائف لتدريب ذكاء اصطناعي يستطيع طالب في مصر الحصول عليه، ويرتّبها يوميًا.</p>
+          <p class="pcard__desc">يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويصفّيها، ويحذف الوظيفة المكرّرة، ويكتب خلاصة يومية مرتّبة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>5</b><span>مواقع وظائف، أربعة بلا مفتاح</span></div><div class="pcard__num"><b>1</b><span>خلاصة يوميًا يرفعها cron</span></div></div>
+          <p class="pcard__foot"><span>Python, GitHub Actions</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/internship-radar">المستودع &#8599;</a></p>
         </div>
       </article>
     </div>
