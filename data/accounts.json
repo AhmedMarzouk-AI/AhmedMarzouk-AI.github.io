@@ -38,5 +38,11 @@
     "verified": true,
     "note": "Profile data for uniqueId ahmedmarzouk136 is present in the public page, so the account exists."
   },
-  "instagram": null
+  "instagram": {
+    "label": "Instagram",
+    "url": "https://www.instagram.com/ahmed_marzouk_100/",
+    "handle": "@ahmed_marzouk_100",
+    "verified": true,
+    "note": "Tracking parameters stripped. Public page returns 200 and carries the handle, with no 'page not available' response."
+  }
 }
