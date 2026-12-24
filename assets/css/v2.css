@@ -47,6 +47,7 @@
   --gutter: clamp(20px, 5vw, 56px);
   --measure: 66ch;
   --radius: 2px;
+  --radius-img: 4px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-1: 220ms;
@@ -282,7 +283,7 @@ a.link:hover::after, a.link:focus-visible::after { transform: scaleX(1); }
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
-  border-radius: var(--radius);
+  border-radius: var(--radius-img);
   border: 1px solid var(--rule);
   box-shadow: inset 0 0 0 1px rgba(11, 14, 20, 0.6);
   background: #fff;
