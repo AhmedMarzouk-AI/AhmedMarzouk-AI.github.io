@@ -47,30 +47,30 @@
   --font-ar: "IBM Plex Sans Arabic", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
   /* surface */
-  --paper: #0B0E14;
+  --paper: #070C1B;
   --paper-2: #12161F;
   --paper-3: #171C27;
-  --ink: #E8E6E1;
-  --ink-2: #9AA3B2;
-  --ink-3: #6B7484;
-  --rule: rgba(232, 230, 225, 0.10);
-  --rule-strong: rgba(232, 230, 225, 0.18);
-  --accent: #FFB37B;
-  --accent-ink: #0B0E14;
-  --mark: rgba(255, 179, 123, 0.14);
+  --ink: #F2EFE9;
+  --ink-2: #8E99B3;
+  --ink-3: #6C7896;
+  --rule: rgba(242, 239, 233, 0.10);
+  --rule-strong: rgba(242, 239, 233, 0.18);
+  --accent: #E3B44B;
+  --accent-ink: #070C1B;
+  --mark: rgba(227, 180, 75, 0.14);
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
 
   /* the four colours */
-  --violet: #7C5CFF;
-  --azure: #4A7DFF;
-  --apricot: #FFB37B;
-  --teal: #2E6F6A;
+  --violet: #2E6BE6;
+  --azure: #2E6BE6;
+  --apricot: #E3B44B;
+  --teal: #152043;
 
   /* one soft field, never a button */
-  --field: radial-gradient(58% 78% at 16% 6%, rgba(124, 92, 255, 0.30) 0%, rgba(124, 92, 255, 0) 62%),
-           radial-gradient(50% 68% at 80% 18%, rgba(74, 125, 255, 0.22) 0%, rgba(74, 125, 255, 0) 60%),
-           radial-gradient(44% 60% at 64% 88%, rgba(255, 179, 123, 0.13) 0%, rgba(255, 179, 123, 0) 58%);
-  --headline-gradient: linear-gradient(96deg, #E8E6E1 0%, #C9C2FF 36%, #9FB8FF 64%, #FFB37B 100%);
+  --field: radial-gradient(58% 78% at 16% 6%, rgba(46, 107, 230, 0.30) 0%, rgba(46, 107, 230, 0) 62%),
+           radial-gradient(50% 68% at 80% 18%, rgba(46, 107, 230, 0.22) 0%, rgba(46, 107, 230, 0) 60%),
+           radial-gradient(44% 60% at 64% 88%, rgba(227, 180, 75, 0.13) 0%, rgba(227, 180, 75, 0) 58%);
+  --headline-gradient: linear-gradient(96deg, #F2EFE9 0%, #F3D28A 36%, #E3B44B 64%, #E3B44B 100%);
 
   --maxw: 1180px;
   --gut: clamp(20px, 5vw, 56px);
@@ -1621,7 +1621,7 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
 }
 .btn:hover { transform: translateY(-1px); background: #fff; border-color: #fff; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
-.btn--ghost:hover { background: rgba(232, 230, 225, 0.06); border-color: var(--apricot); color: var(--ink); }
+.btn--ghost:hover { background: rgba(242, 239, 233, 0.06); border-color: var(--apricot); color: var(--ink); }
 .btn svg { width: 15px; height: 15px; }
 [dir="rtl"] .btn svg { transform: scaleX(-1); }
 
@@ -1859,7 +1859,7 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
   align-items: baseline;
   transition: background var(--dur-1) var(--ease);
 }
-.index__row:hover { background: rgba(232, 230, 225, 0.02); }
+.index__row:hover { background: rgba(242, 239, 233, 0.02); }
 .index__name { font-weight: 500; color: var(--ink); font-size: 1rem; }
 .index__name a { border-bottom: 1px solid transparent; }
 .index__name a:hover { border-bottom-color: var(--apricot); }
@@ -1923,7 +1923,7 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
   display: grid; place-items: center;
   border-radius: var(--radius);
   border: 1px solid var(--rule-strong);
-  background: rgba(232, 230, 225, 0.03);
+  background: rgba(242, 239, 233, 0.03);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
@@ -1931,7 +1931,7 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
   transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
 }
 .mono-tile svg { display: block; width: 16px; height: 16px; fill: currentColor; }
-.account:hover .mono-tile { color: var(--apricot); border-color: rgba(255, 179, 123, 0.45); }
+.account:hover .mono-tile { color: var(--apricot); border-color: rgba(227, 180, 75, 0.45); }
 .account__label { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .account__label b { font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
 .account__label span {
