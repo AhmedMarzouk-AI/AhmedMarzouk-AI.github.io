@@ -7,7 +7,8 @@ No dependencies beyond the standard library.
 1. every local href/src in the HTML resolves to a file in the repo
 2. both language pages declare lang and dir, and the Arabic page is rtl
 3. every image is referenced through a <picture> with a webp source
-4. no runtime third-party origins beyond the GitHub API
+4. no runtime third-party origins beyond the GitHub API (outbound links to his
+   own profiles are allowed: the page loads nothing from them)
 """
 
 from __future__ import annotations
@@ -21,6 +22,16 @@ from urllib.parse import urlparse, unquote
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "index.html", ROOT / "ar" / "index.html"]
 ALLOWED_REMOTE_HOSTS = {"github.com", "www.linkedin.com", "ahmedmarzouk-ai.github.io"}
+# Profile links are navigation, not runtime third-party origins: nothing is
+# fetched from these hosts, the reader is only sent to them. They are allowed
+# for <a href> only, never for src/srcset or a stylesheet.
+ALLOWED_PROFILE_LINK_HOSTS = {
+    "facebook.com",
+    "www.facebook.com",
+    "instagram.com",
+    "www.instagram.com",
+    "wa.me",
+}
 ALLOWED_FETCH_HOSTS = {"api.github.com"}
 
 errors: list[str] = []
@@ -29,7 +40,7 @@ errors: list[str] = []
 class Collector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.refs: list[tuple[str, str]] = []
+        self.refs: list[tuple[str, str, str]] = []
         self.imgs: list[dict[str, str]] = []
         self.pictures = 0
         self.html_attrs: dict[str, str] = {}
@@ -47,7 +58,7 @@ class Collector(HTMLParser):
         for key in ("href", "src", "srcset"):
             value = a.get(key)
             if value:
-                self.refs.append((key, value))
+                self.refs.append((tag, key, value))
 
     def handle_endtag(self, tag):
         if tag == "picture":
@@ -71,15 +82,19 @@ def check_page(page: Path) -> None:
     if str(rel) == "index.html" and direction != "ltr":
         errors.append(f"{rel}: English page must be dir=ltr")
 
-    for attr, value in c.refs:
+    for tag, attr, value in c.refs:
         for part in re.split(r",\s*", value):
             url = part.strip().split(" ")[0]
             if not url or url.startswith(("#", "mailto:", "tel:", "data:")):
                 continue
             parsed = urlparse(url)
             if parsed.scheme in {"http", "https"}:
-                if parsed.hostname not in ALLOWED_REMOTE_HOSTS:
-                    errors.append(f"{rel}: unexpected remote {attr}: {url}")
+                host = parsed.hostname or ""
+                if host in ALLOWED_REMOTE_HOSTS:
+                    continue
+                if tag == "a" and attr == "href" and host in ALLOWED_PROFILE_LINK_HOSTS:
+                    continue
+                errors.append(f"{rel}: unexpected remote {attr}: {url}")
                 continue
             if parsed.scheme:
                 continue
