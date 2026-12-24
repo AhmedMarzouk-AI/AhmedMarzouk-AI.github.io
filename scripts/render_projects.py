@@ -37,7 +37,7 @@ def card(entry, lang):
     slug = entry["slug"]
     numbers = "".join(
         f'<div class="pcard__num{" pcard__num--lead" if i == 0 else ""}">'
-        f'<b data-count="{e(n["v"])}">{e(n["v"])}</b>'
+        f'<b>{e(n["v"])}</b>'
         f'<span>{e(n["k"][lang])}</span></div>'
         for i, n in enumerate(entry["numbers"])
     )

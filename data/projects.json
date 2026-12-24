@@ -69,8 +69,8 @@
       {
         "v": "86.6%",
         "k": {
-          "en": "accuracy on 29,249 held-out tweets",
-          "ar": "دقة على 29,249 تغريدة محجوزة"
+          "en": "accuracy on the held-out split",
+          "ar": "دقة على القسم المحجوز للاختبار"
         }
       },
       {
