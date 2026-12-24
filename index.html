@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Marzouk — computer vision, Arabic NLP, and the hardware to run them on</title>
+<meta name="description" content="Ahmed Marzouk is an AI and Data Science student at Menoufia National University, Egypt. Computer vision, Arabic NLP, and an autonomous 4WD rover he built and demonstrated.">
+<meta name="author" content="Ahmed Marzouk">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ahmedmarzouk-ai.github.io/portfolio-site/">
+<link rel="alternate" hreflang="en" href="https://ahmedmarzouk-ai.github.io/portfolio-site/">
+<link rel="alternate" hreflang="ar" href="https://ahmedmarzouk-ai.github.io/portfolio-site/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ahmedmarzouk-ai.github.io/portfolio-site/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ahmed Marzouk — AI &amp; Data Science">
+<meta property="og:description" content="Computer vision, Arabic NLP, and an autonomous rover that maps a room and drives around it offline.">
+<meta property="og:url" content="https://ahmedmarzouk-ai.github.io/portfolio-site/">
+<meta property="og:image" content="https://ahmedmarzouk-ai.github.io/portfolio-site/assets/img/rover-demo.jpg">
+<meta property="og:locale" content="en">
+<meta property="og:locale:alternate" content="ar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexMono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ahmed Marzouk",
+  "jobTitle": "AI & Data Science student",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Menoufia National University" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Tanta", "addressCountry": "EG" },
+  "email": "mailto:ahmedgoucodj@gmail.com",
+  "url": "https://ahmedmarzouk-ai.github.io/portfolio-site/",
+  "sameAs": [
+    "https://github.com/AhmedMarzouk-AI",
+    "https://www.linkedin.com/in/ahmed-marzouk-5ab797406"
+  ],
+  "knowsAbout": ["Computer vision", "Arabic NLP", "Machine learning", "Embedded systems"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="./" aria-label="Ahmed Marzouk, home">
+      <span class="brand__name">Ahmed Marzouk</span>
+      <span class="brand__dot" aria-hidden="true"></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#index">Index</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-tools">
+      <a class="lang-btn" href="ar/" hreflang="ar" lang="ar" aria-label="اقرأ بالعربية">العربية</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="wrap hero">
+    <div class="hero__meta">
+      <span class="label label--ink">Tanta, Egypt</span>
+      <span class="label">Faculty of AI · Menoufia National University</span>
+      <span class="label">Class of 2027</span>
+      <a class="ghstat" href="https://github.com/AhmedMarzouk-AI" data-ghstat><i aria-hidden="true"></i><span data-ghstat-text>github.com/AhmedMarzouk-AI</span></a>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <h1>Ahmed <em>Marzouk</em></h1>
+        <p class="hero__lede">I study AI and data science, and I build computer vision and Arabic-language systems. I care most about the part after the notebook: <strong>getting a model onto hardware that has to work in a room with people in it.</strong></p>
+        <div class="hero__actions">
+          <a class="btn" href="#work">See the work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__figure">
+        <div class="frame">
+          <picture>
+            <source srcset="assets/img/rover-bench.webp" type="image/webp">
+            <img src="assets/img/rover-bench.jpg" width="960" height="1200" alt="A four-wheeled rover with an ESP32, a breadboard and yellow wheels, on a table at the engineering exhibition." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption><span>Fig. 1</span><span>The rover on the exhibition bench, Faculty of Engineering, December 2026.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="work">
+    <div class="section__head">
+      <span class="num">01</span>
+      <h2>Selected work</h2>
+    </div>
+
+    <article class="case">
+      <div class="case__kicker">
+        <span class="label label--ink">Robotics · Embedded</span>
+        <span class="label">Faculty of Engineering, Menoufia National University</span>
+        <span class="label">2026</span>
+      </div>
+      <h3 class="case__title">A rover that maps the room it is in and drives around what is in its way, with no cloud in the loop.</h3>
+
+      <div class="case__grid">
+        <div>
+          <div class="prose">
+            <p>I built this with one teammate for the Robotics course: a four-wheeled car on two microcontrollers that senses its surroundings with range sensors, builds a local map, plans a route in a browser window, and drives itself around obstacles. An <strong>ESP32</strong> is the master, an <strong>Arduino Uno</strong> handles the low-level drive, and the two talk over a serial link.</p>
+            <p>Nothing leaves the table. There is no camera, no internet connection and no cloud service anywhere in the pipeline, which is the whole point of the design: it has to work in a warehouse aisle or a GPS-denied basement. Navigation runs a <strong>Dynamic A*</strong> planner in a browser UI, and a small <strong>MLP controller</strong> smooths the drive commands. Motor timing is hardware PWM on Timer1, and the power rail carries 400 µF of decoupling so the motors cannot brown out the logic.</p>
+          </div>
+
+          <div class="flow" role="img" aria-label="Pipeline: sense, map, plan, drive.">
+            <div class="flow__node"><b>Sense</b><span>range sensors</span></div>
+            <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            <div class="flow__node"><b>Map</b><span>local grid</span></div>
+            <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            <div class="flow__node"><b>Plan</b><span>Dynamic A*</span></div>
+            <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            <div class="flow__node"><b>Drive</b><span>motor driver</span></div>
+          </div>
+
+          <div class="measured">
+            <div>
+              <h3>Measured</h3>
+              <p>It runs, it builds a local map, and it avoids obstacles in front of an examining panel at the faculty exhibition. The design, the firmware and the planner were all demonstrated live.</p>
+            </div>
+            <div>
+              <h3>Not measured yet</h3>
+              <p>Avoidance success rate over a fixed course, path efficiency against the planned route, control-loop jitter, odometry drift. Those need a bench day, and I would rather publish them when they exist than put a number on a poster.</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div><dt>Compute</dt><dd>ESP32 master, Arduino Uno slave</dd></div>
+          <div><dt>Sensing</dt><dd>Range sensors, no camera</dd></div>
+          <div><dt>Mapping</dt><dd>Local 2D grid, 3D voxel exploration</dd></div>
+          <div><dt>Planning</dt><dd>Dynamic A* in the browser, UCI-trained MLP controller</dd></div>
+          <div><dt>Drive</dt><dd>4WD, hardware Timer1 PWM</dd></div>
+          <div><dt>Cloud</dt><dd>None. Fully offline by design</dd></div>
+          <div><dt>Team</dt><dd>Two people. I was the coordinator</dd></div>
+          <div><dt>Supervisor</dt><dd>Dr. Emad El-Sheikh</dd></div>
+        </dl>
+      </div>
+
+      <div class="gallery gallery--two">
+        <figure>
+          <picture>
+            <source srcset="assets/img/rover-demo.webp" type="image/webp">
+            <img src="assets/img/rover-demo.jpg" width="1280" height="720" alt="Ahmed demonstrating the rover to a panel of examiners while it drives on the floor." loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span>Fig. 2</span><span>Demonstrating to the examining panel. The rover is on the floor, doing the drive loop.</span></figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="assets/img/ahmed-booth.webp" type="image/webp">
+            <img src="assets/img/ahmed-booth.jpg" width="960" height="1200" alt="Ahmed sitting beside the project poster with the rover and a laptop showing the mapping view on the table." loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span>Fig. 3</span><span>At the booth, with the mapping view open on the laptop.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery gallery--poster">
+        <figure>
+          <picture>
+            <source srcset="assets/img/poster.webp" type="image/webp">
+            <img src="assets/img/poster.jpg" width="1280" height="720" alt="The exhibition poster: problem, block diagram, applications and team." loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span>Fig. 4</span><span>The exhibition poster. Contact details are blurred on purpose. <a href="assets/img/poster.jpg">Open it full size</a>.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap section" id="index">
+    <div class="section__head">
+      <span class="num">02</span>
+      <h2>The rest of the list</h2>
+    </div>
+    <p class="section__note">The rover is the one that is finished. Everything below is what I am building now or next, and the status is the honest one. I would rather show a short list that is true than a long one that is not.</p>
+
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name">autonomous-rover-3d-mapping</div>
+        <div class="index__what">Dual-MCU 4WD rover: local mapping, Dynamic A* planning, obstacle avoidance, no cloud.</div>
+        <div class="status"><i aria-hidden="true"></i>Shipped</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">egyptian-plate-ocr</div>
+        <div class="index__what">Egyptian licence plates end to end: detection, then Arabic and Latin character recognition, served behind a small API.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">arabic-document-ocr-bench</div>
+        <div class="index__what">A fair, reproducible comparison of OCR systems on printed, handwritten and multi-domain Arabic, with the error analysis that usually gets skipped.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">arabic-dialect-id</div>
+        <div class="index__what">Identifying the dialect of a short piece of Arabic text, because that is the first thing every Arabic product gets wrong.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">arabic-doc-intake-platform</div>
+        <div class="index__what">Upload an Arabic document, get structured fields out of it: accounts, uploads, a database and a real interface around the model.</div>
+        <div class="status status--next"><i aria-hidden="true"></i>Planned</div>
+      </div>
+    </div>
+
+    <div class="index__foot">
+      <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">Everything on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <span class="label">Code, READMEs and results live there, not here.</span>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section__head">
+      <span class="num">03</span>
+      <h2>About</h2>
+    </div>
+    <div class="about">
+      <div class="prose">
+        <p>I am studying AI and Data Science at Menoufia National University in Egypt, graduating in 2027. Most of what I build sits where Arabic text meets computer vision: OCR for Arabic script, dialect identification, and the unglamorous evaluation work that tells you whether a model actually improved.</p>
+        <p>Outside coursework I build hardware, because a number on a screen is not the same as something that moves. The rover is the one that got examined by a panel. I work in Python and PyTorch by default, C++ when a microcontroller is involved, and I trust a measured baseline over a leaderboard screenshot.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Based</dt><dd>Tanta, Gharbia, Egypt</dd></div>
+        <div><dt>Studying</dt><dd>AI &amp; Data Science, Menoufia National University, class of 2027</dd></div>
+        <div><dt>Focus</dt><dd>Computer vision, Arabic NLP, embedded systems</dd></div>
+        <div><dt>Tools</dt><dd>Python, PyTorch, OpenCV, NumPy, scikit-learn, C/C++, ESP32, Arduino, Git</dd></div>
+        <div><dt>Open to</dt><dd>AI and ML internships, Egypt and remote</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section" id="contact">
+    <div class="section__head">
+      <span class="num">04</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact">
+      <div>
+        <p class="section__note" style="margin-bottom:0">Open to AI and ML internships in Egypt and remote. The code is public, so start there, or write to me directly.</p>
+        <a class="contact__mail" href="mailto:ahmedgoucodj@gmail.com">ahmedgoucodj@gmail.com</a>
+      </div>
+      <div class="contact__links">
+        <a href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ahmed-marzouk-5ab797406" rel="me">LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a href="ar/" hreflang="ar" lang="ar">النسخة العربية
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>© 2026 Ahmed Marzouk · Tanta, Egypt</p>
+    <p>Built by hand, no template · <a href="https://github.com/AhmedMarzouk-AI/portfolio-site">Source</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
