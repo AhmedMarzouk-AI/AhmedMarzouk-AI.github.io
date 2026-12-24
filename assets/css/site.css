@@ -2059,3 +2059,17 @@ main, .site-head, .site-foot { position: relative; z-index: 1; }
   a { color: #000; text-decoration: none; }
   figure, .index__row, .pcard, .flow, .spec div { break-inside: avoid; }
 }
+
+/* ---------- numeric values stay left-to-right inside Arabic text ---------- */
+/* A figure like 44.0/s or 22/25 reorders under bidi when it sits in RTL text:
+   the unit jumps to the front. Isolate every numeral so it reads as written. */
+[dir="rtl"] .stat b,
+[dir="rtl"] .pcard__num b,
+[dir="rtl"] .stat span,
+[dir="rtl"] .pcard__num span {
+  unicode-bidi: isolate;
+}
+[dir="rtl"] .stat b,
+[dir="rtl"] .pcard__num b {
+  direction: ltr;
+}
