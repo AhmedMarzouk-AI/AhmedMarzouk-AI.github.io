@@ -74,6 +74,11 @@
   </div>
 </header>
 
+<div class="print-only print-head">
+  <strong>Ahmed Marzouk</strong>
+  <span>Tanta, Gharbia, Egypt &#183; ahmedgoucodj@gmail.com &#183; linkedin.com/in/ahmed-marzouk-5ab797406 &#183; github.com/AhmedMarzouk-AI</span>
+</div>
+
 <main id="main">
 
   <section class="wrap hero">
@@ -129,6 +134,7 @@
           <div class="prose">
             <p>I built this with one teammate for the Robotics course: a four-wheeled car on two microcontrollers that senses its surroundings with range sensors, builds a local map, plans a route in a browser window, and drives itself around obstacles. An <strong>ESP32</strong> is the master, an <strong>Arduino Uno</strong> handles the low-level drive, and the two talk over a serial link.</p>
             <p>Nothing leaves the table. There is no camera, no internet connection and no cloud service anywhere in the pipeline, which is the whole point of the design: it has to work in a warehouse aisle or a GPS-denied basement. Navigation runs a <strong>Dynamic A*</strong> planner in a browser UI, and a small <strong>MLP controller</strong> smooths the drive commands. Motor timing is hardware PWM on Timer1, and the power rail carries 400 µF of decoupling so the motors cannot brown out the logic.</p>
+            <p>It placed <strong>third</strong> in the Faculty of Engineering&#8217;s Engineering Projects Exhibition, against a field of engineering projects, and the faculty sent a certificate for it.</p>
           </div>
 
           <div class="flow" role="img" aria-label="Pipeline: sense, map, plan, drive.">
@@ -162,6 +168,7 @@
           <div><dt>Cloud</dt><dd>None. Fully offline by design</dd></div>
           <div><dt>Team</dt><dd>Two people. I was the coordinator</dd></div>
           <div><dt>Supervisor</dt><dd>Dr. Emad El-Sheikh</dd></div>
+          <div><dt>Result</dt><dd>Third place, Engineering Projects Exhibition, 2026</dd></div>
         </dl>
       </div>
 
@@ -169,14 +176,14 @@
         <figure>
           <picture>
             <source srcset="assets/img/rover-demo.webp" type="image/webp">
-            <img src="assets/img/rover-demo.jpg" width="1280" height="720" alt="Ahmed demonstrating the rover to a panel of examiners while it drives on the floor." loading="lazy" decoding="async">
+            <img src="assets/img/rover-demo.jpg" width="1280" height="720" alt="Ahmed demonstrating the rover to a panel of examiners while it drives on the floor." decoding="async">
           </picture>
           <figcaption><span>Fig. 2</span><span>Demonstrating to the examining panel. The rover is on the floor, doing the drive loop.</span></figcaption>
         </figure>
         <figure>
           <picture>
             <source srcset="assets/img/ahmed-booth.webp" type="image/webp">
-            <img src="assets/img/ahmed-booth.jpg" width="960" height="1200" alt="Ahmed sitting beside the project poster with the rover and a laptop showing the mapping view on the table." loading="lazy" decoding="async">
+            <img src="assets/img/ahmed-booth.jpg" width="960" height="1200" alt="Ahmed sitting beside the project poster with the rover and a laptop showing the mapping view on the table." decoding="async">
           </picture>
           <figcaption><span>Fig. 3</span><span>At the booth, with the mapping view open on the laptop.</span></figcaption>
         </figure>
@@ -186,13 +193,54 @@
         <figure>
           <picture>
             <source srcset="assets/img/poster.webp" type="image/webp">
-            <img src="assets/img/poster.jpg" width="1280" height="720" alt="The exhibition poster: problem, block diagram, applications and team." loading="lazy" decoding="async">
+            <img src="assets/img/poster.jpg" width="1280" height="720" alt="The exhibition poster: problem, block diagram, applications and team." decoding="async">
           </picture>
           <figcaption><span>Fig. 4</span><span>The exhibition poster. Contact details are blurred on purpose. <a href="assets/img/poster.jpg">Open it full size</a>.</span></figcaption>
         </figure>
       </div>
     </article>
   </section>
+
+    <article class="case" id="case-cv">
+      <div class="case__kicker">
+        <span class="label label--ink">Computer vision · NumPy</span>
+        <span class="label">Coursework, extended</span>
+        <span class="label">2026</span>
+      </div>
+      <h3 class="case__title">Four classical vision algorithms, written from scratch, and measured against OpenCV instead of trusted.</h3>
+
+      <div class="case__grid">
+        <div>
+          <div class="prose">
+            <p>Canny, Harris, SIFT and RANSAC in NumPy, without calling the OpenCV function I was comparing against, then wired into the pipeline that actually uses them: detect features, match them, fit a homography, resample the image. The point was never to beat OpenCV. It was to stop treating four algorithms I used every day as black boxes.</p>
+            <p>Every number below comes out of a single clean notebook run and is written to <strong>results/metrics.json</strong>. Where my implementation loses, the table says so.</p>
+          </div>
+
+          <div class="measured">
+            <div>
+              <h3>Where it matches</h3>
+              <p>99.7% of my Canny edge pixels sit within 1 px of an OpenCV edge. The Harris response correlates 0.999907 with OpenCV&#8217;s, and at a budget of 500 corners the two sets are identical. Sub-pixel refinement recovers 54 of 54 checkerboard corners at a median error of 0.007 px.</p>
+            </div>
+            <div>
+              <h3>Where it does not</h3>
+              <p>My Canny is 32&#215; slower (134 ms against 4.2 ms) and strictly more conservative: only 24.7% of OpenCV&#8217;s edges fall within 1 px of one of mine. The gap is a smoothing difference, and the notebook measures it rather than hiding it.</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div><dt>Canny</dt><dd>27,935 edge pixels, 99.7% within 1 px of OpenCV</dd></div>
+          <div><dt>Harris</dt><dd>0.999907 response correlation, identical 500-corner set</dd></div>
+          <div><dt>Sub-pixel</dt><dd>54/54 checkerboard corners, 0.007 px median error</dd></div>
+          <div><dt>SIFT</dt><dd>3,046 matches surviving the 0.75 ratio test</dd></div>
+          <div><dt>RANSAC</dt><dd>99.2% inliers in 3 iterations, 0.08 px from ground truth</dd></div>
+          <div><dt>Warping</dt><dd>bilinear 45.6 dB, bicubic 44.4 dB</dd></div>
+          <div><dt>Stereo</dt><dd>disparity matches f&#183;B/z to 0.00 px on the far plane</dd></div>
+          <div><dt>Cost</dt><dd>32&#215; slower than OpenCV, measured not estimated</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">Repository and notebook</a></dd></div>
+        </dl>
+      </div>
+    </article>
 
   <section class="wrap section" id="index">
     <div class="section__head">
@@ -244,6 +292,17 @@
       </div>
     </div>
 
+      <div class="index__row" data-project="arabic-nlp-serving">
+        <div class="index__name">arabic-nlp-serving</div>
+        <div class="index__what">Getting an Arabic model off a notebook and behind an endpoint that stays up, with the boring parts done properly.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
+      </div>
+      <div class="index__row" data-project="arxiv-arabic-digest">
+        <div class="index__name">arxiv-arabic-digest</div>
+        <div class="index__what">A daily digest of new machine learning papers, summarised in Arabic, because the reading pile is the part that breaks first.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>Building</div>
+      </div>
+
     <div class="index__foot">
       <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">Everything on GitHub
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -252,9 +311,157 @@
     </div>
   </section>
 
-  <section class="wrap section" id="about">
+  <section class="wrap section" id="education">
     <div class="section__head">
       <span class="num">03</span>
+      <h2>Education and credentials</h2>
+    </div>
+    <p class="section__note">The degree, the certificate behind it, and the training I did around it.</p>
+    <div class="about">
+      <div class="prose">
+        <p>I am in the Faculty of Artificial Intelligence at Menoufia National University, in the Data Science department, expected to graduate in 2027. The coursework that shaped how I work is machine learning, computer vision, and the statistics underneath both.</p>
+        <p>Outside the degree I finished the <strong>Huawei Advanced AI Track</strong> and hold the certificate, trained at Creative Tanta. Before that came front-end and back-end training through Maharatak, Coursera and Black Academy, and programming training at Khatwetak El-Oula. The Harvard AI material I went through on my own, so there is no certificate to claim for it and I do not claim one.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>University</dt><dd>Menoufia National University</dd></div>
+        <div><dt>Faculty</dt><dd>Artificial Intelligence, Data Science department</dd></div>
+        <div><dt>Expected</dt><dd>Graduating 2027</dd></div>
+        <div><dt>Certificate</dt><dd>Huawei Advanced AI Track, completed at Creative Tanta</dd></div>
+        <div><dt>Also trained</dt><dd>Maharatak, Coursera, Black Academy, Khatwetak El-Oula</dd></div>
+        <div><dt>Self-study</dt><dd>Harvard online AI material, no certificate claimed</dd></div>
+      </dl>
+    </div>
+    <div class="award">
+      <div class="award__copy">
+        <span class="label label--ink">Award</span>
+        <h3>Third place, Engineering Projects Exhibition</h3>
+        <p>Menoufia National University, Faculty of Engineering, 2026. Awarded for the rover, built for the Robotics course under Dr. Emad El-Sheikh, and signed by Dr. Tareq Hassanein, Dr. Taha Sherif and Dr. Amani Ibrahim. The level field on the certificate reads &#171;الثالث&#187;: third.</p>
+      </div>
+      <figure class="award__figure">
+        <picture>
+          <source srcset="assets/img/award-exhibition.webp" type="image/webp">
+          <img src="assets/img/award-exhibition.jpg" width="591" height="420" alt="Certificate of appreciation from the Faculty of Engineering for the rover project, level: third." decoding="async">
+        </picture>
+        <figcaption><span>Fig. 5</span><span>The certificate from the Faculty of Engineering.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="speaking">
+    <div class="section__head">
+      <span class="num">04</span>
+      <h2>Speaking</h2>
+    </div>
+    <p class="section__note">Explaining a model to a room is the fastest way to find out whether I understand it. I have done it at four kinds of event so far.</p>
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name">Khatwetak El-Oula Fel-Barmaga</div>
+        <div class="index__what">Speaker on the AI track: a session for people starting from zero, on the concepts and on the paths that lead somewhere.</div>
+        <div class="status">AI track</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Google Developer Groups</div>
+        <div class="index__what">Technical sessions at GDG community events, to developer and student audiences.</div>
+        <div class="status">Speaker</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Future Eyes Conference</div>
+        <div class="index__what">Spoke at the conference on AI and technology topics.</div>
+        <div class="status">Speaker</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">AI conferences and technology events</div>
+        <div class="index__what">Multiple AI conferences and university technology events, mostly on where the field is going and how a student gets into it.</div>
+        <div class="status">Speaker</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="leadership">
+    <div class="section__head">
+      <span class="num">05</span>
+      <h2>Leadership</h2>
+    </div>
+    <p class="section__note">Coordination work, mostly with people rather than code. The largest thing I have run involved up to 400 participants.</p>
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name">Shabab Mostadam</div>
+        <div class="index__what">Leadership and coordination at governorate level in Gharbia, then central-level responsibilities in technology and digital transformation. Teams and initiatives involving up to 400 participants.</div>
+        <div class="status">Up to 400</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Menoufia National University</div>
+        <div class="index__what">Head of the Media Committee and Public Relations team leader.</div>
+        <div class="status">Committee head</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Osret Masr</div>
+        <div class="index__what">Head of the Public Relations Committee.</div>
+        <div class="status">Committee head</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">ICBC, Menoufia National University</div>
+        <div class="index__what">Co-leader of the student activity.</div>
+        <div class="status">Co-leader</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Community and volunteering</div>
+        <div class="index__what">NASA Space Apps activities, GDG activities and university technology events.</div>
+        <div class="status">Volunteer</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="skills">
+    <div class="section__head">
+      <span class="num">06</span>
+      <h2>What I work with</h2>
+    </div>
+    <p class="section__note">Tools I have used to finish something, not a list copied from a syllabus.</p>
+    <dl class="facts facts--wide">
+      <div><dt>Languages</dt><dd>Python, C/C++, JavaScript, HTML, CSS</dd></div>
+      <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy</dd></div>
+      <div><dt>Computer vision</dt><dd>OpenCV, image processing, feature detection and matching</dd></div>
+      <div><dt>Data</dt><dd>pandas, NumPy, Matplotlib, preprocessing and exploratory analysis</dd></div>
+      <div><dt>Web</dt><dd>Front-end and back-end fundamentals, Git and GitHub</dd></div>
+      <div><dt>Hardware</dt><dd>ESP32, Arduino, PWM, serial links</dd></div>
+      <div><dt>Also</dt><dd>Excel, PowerPoint, Word (ICDL)</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" id="earlier">
+    <div class="section__head">
+      <span class="num">07</span>
+      <h2>Earlier work</h2>
+    </div>
+    <p class="section__note">Coursework and exploratory projects from before the rover. I keep them because they are where the habits came from, and I label them for what they are.</p>
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name">ViralVision AI</div>
+        <div class="index__what">A team project on what correlates with viral growth: content hooks, publishing time, audience engagement, and how video performance moves. I contributed to the analysis, not the whole project.</div>
+        <div class="status status--next">Team project</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Supermarket sales analysis</div>
+        <div class="index__what">A year of supermarket sales in Python: patterns first, then Random Forest and Decision Tree models for prediction.</div>
+        <div class="status status--next">Coursework</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Customer segmentation</div>
+        <div class="index__what">Grouping customers by shared characteristics, and learning what segmentation actually buys you before it buys you anything.</div>
+        <div class="status status--next">Coursework</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">Vision and web exercises</div>
+        <div class="index__what">OpenCV exercises and small front-end and back-end builds from training, kept because they are where the practice came from.</div>
+        <div class="status status--next">Coursework</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section__head">
+      <span class="num">08</span>
       <h2>About</h2>
     </div>
     <div class="about">
@@ -274,13 +481,17 @@
 
   <section class="wrap section" id="contact">
     <div class="section__head">
-      <span class="num">04</span>
+      <span class="num">09</span>
       <h2>Contact</h2>
     </div>
     <div class="contact">
       <div>
         <p class="section__note" style="margin-bottom:0">Open to AI and ML internships in Egypt and remote. The code is public, so start there, or write to me directly.</p>
         <a class="contact__mail" href="mailto:ahmedgoucodj@gmail.com">ahmedgoucodj@gmail.com</a>
+        <div class="qr">
+          <img src="assets/img/qr-site.svg" width="132" height="132" alt="QR code that opens this portfolio site." decoding="async">
+          <span class="label">Scan to open this page</span>
+        </div>
       </div>
       <div class="contact__links">
         <a href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub

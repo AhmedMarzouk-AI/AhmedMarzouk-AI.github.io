@@ -982,15 +982,242 @@ dl {
   letter-spacing: 0;
 }
 
-/* print */
+/* ---------- QR ---------- */
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+.qr img {
+  width: 132px;
+  height: 132px;
+  display: block;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+/* ---------- wide facts (skills) ---------- */
+.facts--wide div {
+  grid-template-columns: minmax(8rem, 0.28fr) minmax(0, 1fr);
+}
+.facts--wide dd {
+  font-size: 1rem;
+}
+
+/* ---------- award ---------- */
+.award {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+.award__copy h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+  margin: 0.6rem 0 0.5rem;
+}
+.award__copy p {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.award__figure {
+  margin: 0;
+}
+.award__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+.award__figure figcaption {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+@media (max-width: 720px) {
+  .award {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- print ---------- */
+.print-only {
+  display: none;
+}
+
 @media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
   .site-head,
   .site-foot,
-  .hero__actions {
-    display: none;
+  .hero__actions,
+  .skip,
+  .icon-btn,
+  .lang-btn {
+    display: none !important;
   }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4pt 12pt;
+    align-items: baseline;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    border-bottom: 1pt solid #000;
+    padding-bottom: 5pt;
+    margin-bottom: 12pt;
+  }
+  .print-head strong {
+    font-size: 11pt;
+    letter-spacing: 0.02em;
+  }
+
   body {
     background: #fff;
     color: #000;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .hero {
+    padding-block: 0 8pt;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 10pt;
+  }
+  .hero__figure {
+    display: none;
+  }
+  h1 {
+    font-size: 24pt;
+    line-height: 1.05;
+  }
+  .hero__lede {
+    font-size: 11pt;
+  }
+
+  .section {
+    padding-block: 12pt;
+    border-top: 0.5pt solid #999;
+  }
+  .section__head {
+    margin-bottom: 6pt;
+    break-after: avoid;
+  }
+  .section__note {
+    max-width: none;
+  }
+  .num {
+    color: #000;
+  }
+
+  .index__row,
+  .facts div,
+  .spec div,
+  figure,
+  .flow {
+    break-inside: avoid;
+  }
+
+  .case__grid,
+  .about {
+    grid-template-columns: 1fr;
+    gap: 10pt;
+  }
+  .measured {
+    display: block;
+  }
+  .measured > div {
+    margin-bottom: 8pt;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0;
+  }
+  .spec {
+    display: block;
+  }
+  .spec div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 8pt;
+  }
+  .flow {
+    display: flex;
+  }
+  .case__title {
+    font-size: 15pt;
+    line-height: 1.2;
+  }
+  .prose p {
+    font-size: 10pt;
+  }
+
+  .gallery,
+  .gallery--two {
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+  }
+  .gallery--poster {
+    grid-template-columns: 1fr;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+  }
+  .hero__figure,
+  .gallery--poster {
+    break-inside: avoid;
+  }
+
+  .qr img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .award {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 10pt;
+    break-inside: avoid;
+  }
+  .award__figure img {
+    max-width: 100%;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  #index,
+  #education,
+  #speaking,
+  #leadership,
+  #skills,
+  #earlier {
+    break-before: auto;
   }
 }

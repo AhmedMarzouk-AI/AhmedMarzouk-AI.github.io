@@ -56,6 +56,11 @@
   </div>
 </header>
 
+<div class="print-only print-head">
+  <strong>أحمد مرزوق</strong>
+  <span>طنطا، الغربية، مصر &#183; ahmedgoucodj@gmail.com &#183; linkedin.com/in/ahmed-marzouk-5ab797406 &#183; github.com/AhmedMarzouk-AI</span>
+</div>
+
 <main id="main">
 
   <section class="wrap hero">
@@ -111,6 +116,7 @@
           <div class="prose">
             <p>بنيته مع زميل واحد في مقرر الروبوتيكس: سيارة بأربع عجلات على متحكّمين دقيقين، تستشعر ما حولها بحساسات مسافة، وتبني خريطة محلية، وتخطّط مسارها في نافذة متصفح، ثم تقود نفسها حول العوائق. الـ <strong>ESP32</strong> هو المتحكّم الرئيسي، و<strong>Arduino Uno</strong> يتولّى القيادة منخفضة المستوى، وبينهما رابط تسلسلي.</p>
             <p>لا شيء يخرج من الطاولة: لا كاميرا، ولا اتصال بالإنترنت، ولا خدمة سحابية في أي جزء من المسار، وهذا هو مقصد التصميم كله، أن يعمل في ممر مخزن أو قبو بلا GPS. الملاحة بمخطّط <strong><bdi>Dynamic A*</bdi></strong> في واجهة متصفح، ومتحكّم <strong>MLP</strong> صغير ينعّم أوامر القيادة. توقيت المحركات PWM عتادي على المؤقّت Timer1، وعلى خط الطاقة 400 ميكروفاراد تنعيمًا حتى لا تُسقط المحركاتُ المنطقَ.</p>
+            <p>وحصل على <strong>المركز الثالث</strong> في معرض المشاريع الهندسية بكلية الهندسة، بين مشاريع هندسية، وأرسلت الكلية شهادة بذلك.</p>
           </div>
 
           <div class="flow" role="img" aria-label="المسار: استشعار، ثم خريطة، ثم تخطيط، ثم قيادة.">
@@ -144,6 +150,7 @@
           <div><dt>السحابة</dt><dd>لا يوجد. يعمل دون اتصال بالتصميم</dd></div>
           <div><dt>الفريق</dt><dd>شخصان، وكنت منسّق الفريق</dd></div>
           <div><dt>الإشراف</dt><dd>د. عماد الشيخ</dd></div>
+          <div><dt>النتيجة</dt><dd>المركز الثالث، معرض المشاريع الهندسية، 2026</dd></div>
         </dl>
       </div>
 
@@ -151,14 +158,14 @@
         <figure>
           <picture>
             <source srcset="../assets/img/rover-demo.webp" type="image/webp">
-            <img src="../assets/img/rover-demo.jpg" width="1280" height="720" alt="أحمد يعرض الروفر على لجنة التحكيم بينما يتحرك على الأرض." loading="lazy" decoding="async">
+            <img src="../assets/img/rover-demo.jpg" width="1280" height="720" alt="أحمد يعرض الروفر على لجنة التحكيم بينما يتحرك على الأرض." decoding="async">
           </picture>
           <figcaption><span>شكل 2</span><span>العرض على لجنة التحكيم. الروفر على الأرض ينفّذ حلقة القيادة.</span></figcaption>
         </figure>
         <figure>
           <picture>
             <source srcset="../assets/img/ahmed-booth.webp" type="image/webp">
-            <img src="../assets/img/ahmed-booth.jpg" width="960" height="1200" alt="أحمد جالسًا بجانب بوستر المشروع، وعلى الطاولة الروفر ولابتوب تعرض شاشة الرسم." loading="lazy" decoding="async">
+            <img src="../assets/img/ahmed-booth.jpg" width="960" height="1200" alt="أحمد جالسًا بجانب بوستر المشروع، وعلى الطاولة الروفر ولابتوب تعرض شاشة الرسم." decoding="async">
           </picture>
           <figcaption><span>شكل 3</span><span>في الجناح، وشاشة الرسم مفتوحة على اللابتوب.</span></figcaption>
         </figure>
@@ -168,13 +175,54 @@
         <figure>
           <picture>
             <source srcset="../assets/img/poster.webp" type="image/webp">
-            <img src="../assets/img/poster.jpg" width="1280" height="720" alt="بوستر المعرض: المشكلة، ومخطط النظام، والتطبيقات، والفريق." loading="lazy" decoding="async">
+            <img src="../assets/img/poster.jpg" width="1280" height="720" alt="بوستر المعرض: المشكلة، ومخطط النظام، والتطبيقات، والفريق." decoding="async">
           </picture>
           <figcaption><span>شكل 4</span><span>بوستر المعرض. بيانات التواصل مطموسة عن قصد. <a href="../assets/img/poster.jpg">افتحه بالحجم الكامل</a>.</span></figcaption>
         </figure>
       </div>
     </article>
   </section>
+
+    <article class="case" id="case-cv">
+      <div class="case__kicker">
+        <span class="label label--ink">رؤية حاسوبية · <bdi>NumPy</bdi></span>
+        <span class="label">عمل دراسي موسّع</span>
+        <span class="label">2026</span>
+      </div>
+      <h3 class="case__title">أربع خوارزميات كلاسيكية في الرؤية، مكتوبة من الصفر، ومقيسة أمام <bdi>OpenCV</bdi> بدلًا من الثقة بها.</h3>
+
+      <div class="case__grid">
+        <div>
+          <div class="prose">
+            <p><bdi>Canny</bdi> و<bdi>Harris</bdi> و<bdi>SIFT</bdi> و<bdi>RANSAC</bdi> بـ <bdi>NumPy</bdi>، من دون استدعاء دالة <bdi>OpenCV</bdi> التي أقارن بها، ثم موصولة في خط المعالجة الذي يستخدمها فعلًا: كشف الميزات، ومطابقتها، وملاءمة <bdi>homography</bdi>، وإعادة تشكيل الصورة. الهدف لم يكن التغلّب على <bdi>OpenCV</bdi>، بل التوقّف عن التعامل مع أربع خوارزميات أستخدمها كل يوم كصناديق سوداء.</p>
+            <p>كل رقم في الجدول يخرج من تشغيل نظيف واحد للدفتر ويُكتب في <strong>results/metrics.json</strong>. وحيث يخسر تطبيقي، يقول الجدول ذلك.</p>
+          </div>
+
+          <div class="measured">
+            <div>
+              <h3>حيث يتطابق</h3>
+              <p>99.7% من بكسلات <bdi>Canny</bdi> عندي تقع داخل بكسل واحد من حافة عند <bdi>OpenCV</bdi>. واستجابة <bdi>Harris</bdi> ترتبط بمعامل 0.999907 مع استجابته، وعند ميزانية 500 ركن تكون المجموعتان متطابقتين. والتحسين تحت البكسلي يستعيد 54 ركنًا من 54 في لوح الشطرنج بخطأ وسيط 0.007 بكسل.</p>
+            </div>
+            <div>
+              <h3>وحيث لا يتطابق</h3>
+              <p>تطبيقي لـ<bdi>Canny</bdi> أبطأ 32 مرة (134 مللي ثانية أمام 4.2) وأكثر تحفّظًا: 24.7% فقط من حواف <bdi>OpenCV</bdi> تقع داخل بكسل من حوافي. الفرق سببه التمهيد، والدفتر يقيسه بدلًا من إخفائه.</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div><dt><bdi>Canny</bdi></dt><dd>27,935 بكسل حافة، 99.7% داخل بكسل من <bdi>OpenCV</bdi></dd></div>
+          <div><dt><bdi>Harris</bdi></dt><dd>ارتباط 0.999907، ومجموعة 500 ركن متطابقة</dd></div>
+          <div><dt>تحت البكسلي</dt><dd>54 من 54 ركنًا، وخطأ وسيط 0.007 بكسل</dd></div>
+          <div><dt><bdi>SIFT</bdi></dt><dd>3,046 مطابقة بعد اختبار النسبة 0.75</dd></div>
+          <div><dt><bdi>RANSAC</bdi></dt><dd>99.2% نقاط داخلية في 3 تكرارات، و0.08 بكسل عن المرجع</dd></div>
+          <div><dt>إعادة التشكيل</dt><dd>ثنائي الخطية 45.6 dB، وتكعيبي 44.4 dB</dd></div>
+          <div><dt>الاستريو</dt><dd>التباين يطابق <bdi>f&#183;B/z</bdi> حتى 0.00 بكسل في المستوى البعيد</dd></div>
+          <div><dt>الكلفة</dt><dd>أبطأ 32 مرة من <bdi>OpenCV</bdi>، بالقياس لا بالتقدير</dd></div>
+          <div><dt>الشيفرة</dt><dd><a href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">المستودع والدفتر</a></dd></div>
+        </dl>
+      </div>
+    </article>
 
   <section class="wrap section" id="index">
     <div class="section__head">
@@ -226,6 +274,17 @@
       </div>
     </div>
 
+      <div class="index__row" data-project="arabic-nlp-serving">
+        <div class="index__name">arabic-nlp-serving</div>
+        <div class="index__what">إخراج نموذج عربي من الدفتر إلى نقطة خدمة تبقى قائمة، مع الأجزاء المملّة مصنوعة كما يجب.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
+      </div>
+      <div class="index__row" data-project="arxiv-arabic-digest">
+        <div class="index__name">arxiv-arabic-digest</div>
+        <div class="index__what">خلاصة يومية لأوراق تعلّم الآلة الجديدة، ملخّصة بالعربية، لأن كومة القراءة هي أول ما ينهار.</div>
+        <div class="status status--now"><i aria-hidden="true"></i>قيد البناء</div>
+      </div>
+
     <div class="index__foot">
       <a class="btn btn--ghost" href="https://github.com/AhmedMarzouk-AI" rel="me">كل شيء على GitHub
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -234,9 +293,157 @@
     </div>
   </section>
 
-  <section class="wrap section" id="about">
+  <section class="wrap section" id="education">
     <div class="section__head">
       <span class="num">03</span>
+      <h2>التعلّم والشهادات</h2>
+    </div>
+    <p class="section__note">الدرجة، والشهادة التي وراءها، والتدريب الذي حولها.</p>
+    <div class="about">
+      <div class="prose">
+        <p>أنا في كلية الذكاء الاصطناعي بجامعة المنوفية الأهلية، قسم علوم البيانات، والتخرّج المتوقّع 2027. أهم ما شكّل طريقتي في العمل: تعلّم الآلة، والرؤية الحاسوبية، والإحصاء الذي يقف خلف الاثنين.</p>
+        <p>وخارج الدراسة أكملت <strong>مسار هواوي المتقدّم في الذكاء الاصطناعي</strong> وحصلت على شهادته، والتدريب في <bdi>Creative Tanta</bdi>. وقبله تدريب على الواجهة الأمامية والخلفية عبر مهارتك و<bdi>Coursera</bdi> وأكاديمية <bdi>Black</bdi>، وتدريب برمجة في خطوتك الأولى. أما مادة هارفارد في الذكاء الاصطناعي فدرستها وحدي، فلا شهادة أدّعيها فيها ولا أدّعيها.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>الجامعة</dt><dd>جامعة المنوفية الأهلية</dd></div>
+        <div><dt>الكلية</dt><dd>الذكاء الاصطناعي، قسم علوم البيانات</dd></div>
+        <div><dt>التخرّج</dt><dd>2027</dd></div>
+        <div><dt>الشهادة</dt><dd>مسار هواوي المتقدّم في الذكاء الاصطناعي، مكتمل في <bdi>Creative Tanta</bdi></dd></div>
+        <div><dt>تدريب أيضًا</dt><dd>مهارتك، <bdi>Coursera</bdi>، أكاديمية <bdi>Black</bdi>، خطوتك الأولى</dd></div>
+        <div><dt>دراسة ذاتية</dt><dd>مادة هارفارد في الذكاء الاصطناعي، بلا شهادة</dd></div>
+      </dl>
+    </div>
+    <div class="award">
+      <div class="award__copy">
+        <span class="label label--ink">جائزة</span>
+        <h3>المركز الثالث، معرض المشاريع الهندسية</h3>
+        <p>جامعة المنوفية الأهلية، كلية الهندسة، 2026. مُنحت للروفر الذي بُني لمقرر الروبوتيك بإشراف د. عماد الشيخ، وموقّعة من د. طارق حسنين، ود. طه شريف، ود. أماني إبراهيم. وحقل المستوى في الشهادة مكتوب فيه &#171;الثالث&#187;.</p>
+      </div>
+      <figure class="award__figure">
+        <picture>
+          <source srcset="../assets/img/award-exhibition.webp" type="image/webp">
+          <img src="../assets/img/award-exhibition.jpg" width="591" height="420" alt="شهادة شكر وتقدير من كلية الهندسة عن مشروع الروفر، المستوى: الثالث." decoding="async">
+        </picture>
+        <figcaption><span>شكل 5</span><span>الشهادة من كلية الهندسة.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="speaking">
+    <div class="section__head">
+      <span class="num">04</span>
+      <h2>التحدّث</h2>
+    </div>
+    <p class="section__note">شرح النموذج أمام قاعة هو أسرع طريقة لأعرف هل فهمته فعلًا. فعلت ذلك في أربعة أنواع من الفعاليات.</p>
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name">خطوتك الأولى في البرمجة</div>
+        <div class="index__what">متحدّث في مسار الذكاء الاصطناعي: جلسة لمن يبدأ من الصفر، عن المفاهيم وعن المسارات التي توصل إلى شيء.</div>
+        <div class="status">مسار AI</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name"><bdi>Google Developer Groups</bdi></div>
+        <div class="index__what">جلسات تقنية في فعاليات المجتمع، أمام مطوّرين وطلاب.</div>
+        <div class="status">متحدّث</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">مؤتمر <bdi>Future Eyes</bdi></div>
+        <div class="index__what">مشاركة كمتحدّث في المؤتمر حول الذكاء الاصطناعي والتقنية.</div>
+        <div class="status">متحدّث</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">مؤتمرات وفعاليات تقنية</div>
+        <div class="index__what">عدة مؤتمرات للذكاء الاصطناعي وفعاليات تقنية جامعية، أغلبهما عن اتجاه المجال وكيف يدخله طالب.</div>
+        <div class="status">متحدّث</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="leadership">
+    <div class="section__head">
+      <span class="num">05</span>
+      <h2>القيادة</h2>
+    </div>
+    <p class="section__note">عمل تنسيقي، أغلبه مع الناس لا مع الشيفرة. أكبر ما نسّقته وصل إلى 400 مشارك.</p>
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name">شباب مستقبل</div>
+        <div class="index__what">قيادة وتنسيق على مستوى محافظة الغربية، ثم مسؤوليات على المستوى المركزي في التقنية والتحوّل الرقمي. فرق ومبادرات وصلت إلى 400 مشارك.</div>
+        <div class="status">حتى 400</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">جامعة المنوفية الأهلية</div>
+        <div class="index__what">رئيس لجنة الإعلام، وقائد فريق العلاقات العامة.</div>
+        <div class="status">رئيس لجنة</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">أسرة مصر</div>
+        <div class="index__what">رئيس لجنة العلاقات العامة.</div>
+        <div class="status">رئيس لجنة</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name"><bdi>ICBC</bdi>، جامعة المنوفية الأهلية</div>
+        <div class="index__what">قائد مشارك في النشاط الطلابي.</div>
+        <div class="status">قائد مشارك</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">مجتمع وتطوّع</div>
+        <div class="index__what">فعاليات <bdi>NASA Space Apps</bdi>، وفعاليات <bdi>GDG</bdi>، وفعاليات تقنية جامعية.</div>
+        <div class="status">متطوّع</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="skills">
+    <div class="section__head">
+      <span class="num">06</span>
+      <h2>ما أعمل به</h2>
+    </div>
+    <p class="section__note">أدوات استخدمتها لإنجاز شيء فعلي، لا قائمة منسوخة من مقرر.</p>
+    <dl class="facts facts--wide">
+      <div><dt>اللغات</dt><dd><bdi>Python</bdi>، <bdi>C/C++</bdi>، <bdi>JavaScript</bdi>، <bdi>HTML</bdi>، <bdi>CSS</bdi></dd></div>
+      <div><dt>تعلّم الآلة</dt><dd><bdi>PyTorch</bdi>، <bdi>TensorFlow</bdi>، <bdi>scikit-learn</bdi>، <bdi>NumPy</bdi></dd></div>
+      <div><dt>الرؤية الحاسوبية</dt><dd><bdi>OpenCV</bdi>، معالجة الصور، كشف الميزات ومطابقتها</dd></div>
+      <div><dt>البيانات</dt><dd><bdi>pandas</bdi>، <bdi>NumPy</bdi>، <bdi>Matplotlib</bdi>، التهيئة والتحليل الاستكشافي</dd></div>
+      <div><dt>الويب</dt><dd>أساسيات الواجهة الأمامية والخلفية، و<bdi>Git</bdi> و<bdi>GitHub</bdi></dd></div>
+      <div><dt>العتاد</dt><dd><bdi>ESP32</bdi>، <bdi>Arduino</bdi>، <bdi>PWM</bdi>، روابط تسلسلية</dd></div>
+      <div><dt>أيضًا</dt><dd><bdi>Excel</bdi>، <bdi>PowerPoint</bdi>، <bdi>Word</bdi> (<bdi>ICDL</bdi>)</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" id="earlier">
+    <div class="section__head">
+      <span class="num">07</span>
+      <h2>أعمال أقدم</h2>
+    </div>
+    <p class="section__note">مشاريع دراسية واستكشافية من قبل الروفر. أتركها لأنها أصل العادة، وأسمّيها بما هي.</p>
+    <div class="index">
+      <div class="index__row">
+        <div class="index__name"><bdi>ViralVision AI</bdi></div>
+        <div class="index__what">مشروع فريق عمّا يرتبط بالانتشار: الخطّاف، ووقت النشر، والتفاعل، وكيف يتغيّر أداء الفيديو. شاركت في التحليل، لا في المشروع كله.</div>
+        <div class="status status--next">مشروع فريق</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">تحليل مبيعات سوبر ماركت</div>
+        <div class="index__what">سنة كاملة من مبيعات سوبر ماركت بـ<bdi>Python</bdi>: الأنماط أولًا، ثم نموذجا <bdi>Random Forest</bdi> و<bdi>Decision Tree</bdi> للتنبؤ.</div>
+        <div class="status status--next">عمل دراسي</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">تقسيم العملاء</div>
+        <div class="index__what">تجميع العملاء بحسب خصائص مشتركة، وتعلّم ما يمنحه التقسيم فعلًا قبل أن يمنحك أي شيء.</div>
+        <div class="status status--next">عمل دراسي</div>
+      </div>
+      <div class="index__row">
+        <div class="index__name">تدريبات رؤية وويب</div>
+        <div class="index__what">تدريبات <bdi>OpenCV</bdi> وبناءات صغيرة للواجهة والخلفية من التدريب، أتركها لأنها أصل الممارسة.</div>
+        <div class="status status--next">عمل دراسي</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section__head">
+      <span class="num">08</span>
       <h2>عني</h2>
     </div>
     <div class="about">
@@ -256,13 +463,17 @@
 
   <section class="wrap section" id="contact">
     <div class="section__head">
-      <span class="num">04</span>
+      <span class="num">09</span>
       <h2>تواصل</h2>
     </div>
     <div class="contact">
       <div>
         <p class="section__note" style="margin-bottom:0">متاح لتدريب في الذكاء الاصطناعي وتعلّم الآلة في مصر وعن بُعد. الكود عام، فابدأ من هناك، أو راسلني مباشرة.</p>
         <a class="contact__mail" href="mailto:ahmedgoucodj@gmail.com">ahmedgoucodj@gmail.com</a>
+        <div class="qr">
+          <img src="../assets/img/qr-site.svg" width="132" height="132" alt="رمز QR يفتح هذه الصفحة." decoding="async">
+          <span class="label">امسح الرمز لفتح الصفحة</span>
+        </div>
       </div>
       <div class="contact__links">
         <a href="https://github.com/AhmedMarzouk-AI" rel="me">GitHub
