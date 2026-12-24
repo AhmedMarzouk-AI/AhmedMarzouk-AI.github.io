@@ -70,12 +70,14 @@
   gap: var(--s-4);
 }
 
+.card__head picture { flex: none; display: block; }
+
 .card__photo {
-  flex: none;
-  width: 76px;
-  height: 76px;
+  display: block;
+  width: 80px;
+  height: 80px;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 50%;
   border-radius: 50%;
   border: 1px solid rgba(232, 230, 225, 0.22);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(11, 14, 20, 0.5);
@@ -194,12 +196,19 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(232, 230, 225, 0.18);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
+  border: 1px solid rgba(232, 230, 225, 0.16);
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.035);
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.tile__glyph svg { display: block; width: 21px; height: 21px; fill: currentColor; }
+.tile__glyph svg[stroke] { fill: none; }
+
+/* brand colour only on pointer/keyboard focus, never at rest */
+.tile:hover .tile__glyph,
+.tile:focus-visible .tile__glyph {
+  color: var(--brand, var(--ink));
+  border-color: color-mix(in srgb, var(--brand, var(--ink)) 45%, transparent);
 }
 
 .tile__name {
