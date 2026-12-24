@@ -1,0 +1,30 @@
+{
+  "_note": "One entry per network. null means the handle is not verified yet and the block renders nothing for it. Never invent a handle, never guess a URL form. Verified by main or by the page itself.",
+  "github": {
+    "label": "GitHub",
+    "url": "https://github.com/AhmedMarzouk-AI",
+    "handle": "AhmedMarzouk-AI",
+    "verified": true
+  },
+  "linkedin": {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/ahmed-marzouk-5ab797406",
+    "handle": "in/ahmed-marzouk-5ab797406",
+    "verified": true
+  },
+  "email": {
+    "label": "Email",
+    "url": "mailto:ahmedgoucodj@gmail.com",
+    "handle": "ahmedgoucodj@gmail.com",
+    "verified": true
+  },
+  "site": {
+    "label": "This site",
+    "url": "https://ahmedmarzouk-ai.github.io/",
+    "handle": "ahmedmarzouk-ai.github.io",
+    "verified": true
+  },
+  "facebook": null,
+  "tiktok": null,
+  "instagram": null
+}
