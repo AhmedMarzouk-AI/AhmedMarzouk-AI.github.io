@@ -47,50 +47,41 @@
   "order": 1
  },
  {
-  "slug": "arabic-doc-intake-platform",
-  "repo": "arabic-doc-intake-platform",
-  "name": "Arabic document intake",
-  "image": "proj-intake.jpg",
-  "image_alt": {
-   "en": "The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each.",
-   "ar": "شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل."
-  },
-  "caption": {
-   "en": "The review screen: word boxes on the page, six fields with confidence beside them.",
-   "ar": "شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة."
+  "slug": "ml-experiment-automation",
+  "repo": "ml-experiment-automation",
+  "name": "Resumable experiment sweeps",
+  "shows": {
+   "en": "Shows the harness rather than the model: fingerprints that refuse duplicate work, a registry a person can read, and a measurement of its own reproducibility limits.",
+   "ar": "يعرض الأداة لا النموذج: بصمات تمنع تكرار العمل، وسجل يقرأه إنسان، وقياسًا لحدود قابليته للتكرار هو نفسه."
   },
   "desc": {
-   "en": "A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.",
-   "ar": "خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة."
+   "en": "A sweep runner built on one append-only JSONL registry: describe a search space in YAML, run grid, random or successive-halving sweeps, and kill it whenever you like, because the next invocation resumes from the last finished trial and refuses a configuration it has already run. The example workload is ArSAS Arabic sentiment on one core. The honest part is the report: the top five configurations span less than one standard deviation of split noise (0.0092), so it prints the whole top slice instead of crowning a winner.",
+   "ar": "مشغّل مسح للمعاملات مبني على سجل JSONL واحد يُضاف إليه فقط: تصف مساحة البحث في YAML، وتشغّل مسحًا شبكيًا أو عشوائيًا أو بتنصيف متتالٍ، وتوقفه متى شئت، لأن التشغيل التالي يكمل من آخر تجربة منتهية ويرفض إعدادًا جرى من قبل. الحملة المثال هي ArSAS للمشاعر العربية على نواة واحدة. والجزء الصادق هو التقرير: أفضل خمسة إعدادات تقع داخل أقل من انحراف معياري واحد من ضجيج التقسيم (0.0092)، فالتقرير يعرض الشريحة العليا كلها بدل أن يتوّج فائزًا."
   },
-  "stack": "Python, FastAPI, Tesseract, SQLite, Docker",
+  "stack": "Python, scikit-learn, YAML, JSONL",
   "numbers": [
    {
-    "v": "0.92",
+    "v": "0.6208",
     "k": {
-     "en": "F1 on documents with Western digits",
-     "ar": "F1 على المستندات بأرقام غربية"
+     "en": "macro F1 on the held-out test, ArSAS",
+     "ar": "ماكرو F1 على مجموعة الاختبار المحجوزة، ArSAS"
     }
    },
    {
-    "v": "0.09",
+    "v": "191.5 s",
     "k": {
-     "en": "F1 on Arabic-Indic digits, the honest gap",
-     "ar": "F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة"
+     "en": "compute for 40 trials, one core",
+     "ar": "زمن حساب 40 تجربة على نواة واحدة"
     }
    },
    {
-    "v": "0.541",
+    "v": "3/8",
     "k": {
-     "en": "F1 over 180 field slots, up from 0.480",
-     "ar": "F1 على 180 حقلًا، مقابل 0.480"
+     "en": "trials survived a kill at 20 s; a plain loop kept 0/8",
+     "ar": "تجارب نجت من الإنهاء عند 20 ثانية، مقابل 0/8 في حلقة عادية"
     }
    }
   ],
-  "shows": {
-   "en": "Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.",
-   "ar": "يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا."
-  },
   "order": 2
  },
  {
@@ -141,10 +132,95 @@
   }
  },
  {
+  "slug": "nile-delta-landcover",
+  "repo": "nile-delta-landcover",
+  "name": "Nile Delta land cover",
+  "shows": {
+   "en": "Shows the change question answered end to end from free data, with the five classes that fail reported next to the two that work.",
+   "ar": "يعرض سؤال التغيّر مجابًا من بيانات مجانية من طرف إلى طرف، والفئات الخمس التي تفشل معروضة بجانب الاثنتين اللتين تعملان."
+  },
+  "desc": {
+   "en": "A random forest over six Sentinel-2 bands, seven spectral indices and two texture layers, predicting two clear-sky August dates five years apart over the farmland around Tanta, with ESA WorldCover 2021 as labels. 518,400 pixels, 20,736 hectares, no GPU. Overall accuracy is 0.884 but mean IoU is 0.230: cropland and built-up are the only classes that work, and the labels are WorldCover pseudo-labels, so every score measures agreement with WorldCover rather than with the ground.",
+   "ar": "غابة عشوائية على ست حزم من Sentinel-2 وسبعة مؤشرات طيفية وطبقتي نسيج، تتنبأ بتاريخين صافيين في أغسطس بينهما خمس سنوات فوق أراضي طنطا الزراعية، بتسميات ESA WorldCover 2021. 518,400 بكسل، و20,736 هكتارًا، بلا GPU. الدقة الكلية 0.884 لكن متوسط IoU هو 0.230: الأراضي الزراعية والمباني فقط هما الفئتان اللتان تعملان، والتسميات تسميات بديلة من WorldCover، فكل نتيجة تقيس التوافق مع WorldCover لا مع الأرض."
+  },
+  "stack": "Python, scikit-learn, Sentinel-2, ESA WorldCover",
+  "numbers": [
+   {
+    "v": "547 ha",
+    "k": {
+     "en": "net farmland turned into buildings, 2019 to 2024",
+     "ar": "صافي الأراضي الزراعية التي صارت مبانٍ، 2019 إلى 2024"
+    }
+   },
+   {
+    "v": "2.6%",
+    "k": {
+     "en": "of the compared area changed to buildings",
+     "ar": "من المساحة المقارنة تحوّل إلى مبانٍ"
+    }
+   },
+   {
+    "v": "0.230",
+    "k": {
+     "en": "mean IoU over seven classes; two of them work",
+     "ar": "متوسط IoU على سبع فئات، اثنتان منها تعملان"
+    }
+   }
+  ],
+  "order": 4
+ },
+ {
+  "slug": "arabic-doc-intake-platform",
+  "repo": "arabic-doc-intake-platform",
+  "name": "Arabic document intake",
+  "image": "proj-intake.jpg",
+  "image_alt": {
+   "en": "The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each.",
+   "ar": "شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل."
+  },
+  "caption": {
+   "en": "The review screen: word boxes on the page, six fields with confidence beside them.",
+   "ar": "شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة."
+  },
+  "desc": {
+   "en": "A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.",
+   "ar": "خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة."
+  },
+  "stack": "Python, FastAPI, Tesseract, SQLite, Docker",
+  "numbers": [
+   {
+    "v": "0.92",
+    "k": {
+     "en": "F1 on documents with Western digits",
+     "ar": "F1 على المستندات بأرقام غربية"
+    }
+   },
+   {
+    "v": "0.09",
+    "k": {
+     "en": "F1 on Arabic-Indic digits, the honest gap",
+     "ar": "F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة"
+    }
+   },
+   {
+    "v": "0.541",
+    "k": {
+     "en": "F1 over 180 field slots, up from 0.480",
+     "ar": "F1 على 180 حقلًا، مقابل 0.480"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.",
+   "ar": "يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا."
+  },
+  "order": 5
+ },
+ {
   "slug": "arabic-dialect-id",
   "repo": "arabic-dialect-id",
   "name": "Arabic dialect identification",
-  "order": 4,
+  "order": 6,
   "image": "proj-dialect.jpg",
   "image_alt": {
    "en": "Confusion matrix of the five dialects on the held-out test set.",
@@ -188,6 +264,44 @@
   }
  },
  {
+  "slug": "arabic-rag-qa",
+  "repo": "arabic-rag-qa",
+  "name": "Arabic RAG question answering",
+  "shows": {
+   "en": "Shows retrieval measured properly rather than a chatbot demo: recall at 1, 5 and 10, MRR, and how often the gold answer actually reaches the generator.",
+   "ar": "يعرض الاسترجاع مقيسًا كما يجب، لا عرضًا تجريبيًا لمحادثة: الاستدعاء عند 1 و5 و10، وMRR، ونسبة الأسئلة التي يصل جوابها الذهبي فعلًا إلى المولّد."
+  },
+  "desc": {
+   "en": "Arabic questions over 5,545 Arabic Wikipedia passages, answered only from what is retrieved: sentence-aligned chunking, Arabic normalisation, a conservative stemmer, Okapi BM25, and a static-embedding dense arm fused by reciprocal rank fusion. 6,037 held-out questions, one vCPU, no GPU. Fusion wins when the reader gets ten passages and loses when it gets one: the tuned lexical retriever still beats it at rank 1, 44.4% against 43.5%, and the README says so.",
+   "ar": "أسئلة عربية على 5,545 مقطعًا من ويكيبيديا العربية، يُجاب عنها من المقاطع المسترجعة فقط: تقطيع عند حدود الجمل، وتطبيع عربي، ومجذّر محافظ، وOkapi BM25، وذراع كثيف بتضمين ساكن يُدمج بالدمج بترتيب الرتب. 6,037 سؤالًا محجوزًا، على نواة واحدة بلا GPU. الدمج يفوز حين يتلقى القارئ عشرة مقاطع ويخسر حين يتلقى مقطعًا واحدًا: المسترجع المعجمي المضبوط يتقدم عليه في الرتبة الأولى، 44.4% مقابل 43.5%، والـREADME يقول ذلك."
+  },
+  "stack": "Python, NumPy, SciPy, BM25, reciprocal rank fusion",
+  "numbers": [
+   {
+    "v": "72.8%",
+    "k": {
+     "en": "recall@10, hybrid BM25 + dense",
+     "ar": "استدعاء@10، هجين BM25 + كثيف"
+    }
+   },
+   {
+    "v": "0.532",
+    "k": {
+     "en": "MRR@10 for the same run",
+     "ar": "MRR@10 للتشغيل نفسه"
+    }
+   },
+   {
+    "v": "65.1%",
+    "k": {
+     "en": "questions whose answer reached the top 5",
+     "ar": "أسئلة وصل جوابها إلى أفضل خمسة مقاطع"
+    }
+   }
+  ],
+  "order": 7
+ },
+ {
   "slug": "nested-arabic-ner",
   "repo": "nested-arabic-ner",
   "name": "Nested Arabic NER",
@@ -224,7 +338,7 @@
    "en": "Shows a limitation of the standard approach measured on the exact mentions it fails on, not an average that hides it.",
    "ar": "يعرض قصور الطريقة الشائعة مقيسًا على الإشارات التي تفشل فيها بالضبط، لا متوسطًا يخفيها."
   },
-  "order": 5
+  "order": 8
  },
  {
   "slug": "arabic-diacritization",
@@ -263,13 +377,13 @@
    "en": "Shows a strong result from a model that trains in 70 seconds on one core, with the baselines beside it so the gain is visible.",
    "ar": "يعرض نتيجة قوية من نموذج يتدرّب في 70 ثانية على نواة واحدة، وبجانبها خطوط الأساس ليظهر الفرق."
   },
-  "order": 6
+  "order": 9
  },
  {
   "slug": "arabic-document-ocr-bench",
   "repo": "arabic-document-ocr-bench",
   "name": "Arabic OCR benchmark",
-  "order": 7,
+  "order": 10,
   "image": null,
   "desc": {
    "en": "A reproducible comparison of open-source OCR on real Arabic documents, with CER, WER and runtime per page measured on one sample set and an error breakdown for what breaks in Arabic.",
@@ -308,7 +422,7 @@
   "slug": "arabic-nlp-serving",
   "repo": "arabic-nlp-serving",
   "name": "Serving an Arabic model",
-  "order": 8,
+  "order": 11,
   "image": null,
   "desc": {
    "en": "An AraBERT sentiment classifier behind FastAPI, exported to ONNX, quantised to int8 and load-tested until it saturates, with what int8 actually costs in accuracy.",
@@ -347,7 +461,7 @@
   "slug": "egypt-power-transition",
   "repo": "egypt-power-transition",
   "name": "Egypt's power transition",
-  "order": 9,
+  "order": 12,
   "image": "proj-power.jpg",
   "image_alt": {
    "en": "Egypt's electricity generation mix by source, drawn from the pipeline's own tables.",
@@ -394,7 +508,7 @@
   "slug": "egyptian-text-corpus-eda",
   "repo": "egyptian-text-corpus-eda",
   "name": "Inside 1.9M Egyptian texts",
-  "order": 10,
+  "order": 13,
   "image": "proj-corpus.jpg",
   "image_alt": {
    "en": "Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents.",
@@ -441,7 +555,7 @@
   "slug": "arxiv-arabic-digest",
   "repo": "arxiv-arabic-digest",
   "name": "Arabic arXiv digest",
-  "order": 11,
+  "order": 14,
   "image": null,
   "desc": {
    "en": "A daily digest, in Arabic, of the new arXiv papers that matter for Arabic NLP and computer vision. It remembers what it already showed you and writes one readable page a day.",
@@ -480,7 +594,7 @@
   "slug": "internship-radar",
   "repo": "internship-radar",
   "name": "Internship radar",
-  "order": 12,
+  "order": 15,
   "image": null,
   "desc": {
    "en": "Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.",

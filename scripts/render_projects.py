@@ -71,9 +71,9 @@ def section(entries, lang):
     pre = "" if lang == "en" else "../"
     head = "Projects, with their numbers" if lang == "en" else "المشاريع، بأرقامها"
     note = (
-        "Every public repository, with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down."
+        "The public repositories worth reading, each with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down."
         if lang == "en"
-        else "كل مستودع عام، بأرقامه ومخرجاته. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة."
+        else "المستودعات العامة التي تستحق القراءة، لكل منها أرقامها ومخرجاتها. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة."
     )
     cards = "".join(card(e_, lang).replace("{pre}", pre) for e_ in entries)
     return f'''{START}

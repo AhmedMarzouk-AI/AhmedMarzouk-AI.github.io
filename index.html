@@ -139,14 +139,14 @@
           <p class="pcard__foot"><span>Python, FastAPI, SQLite FTS5, Jinja</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/marzouk">Repository &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard">
-        <figure class="pcard__media"><picture><source srcset="assets/img/proj-intake.webp" type="image/webp"><img src="assets/img/proj-intake.jpg" width="900" height="500" alt="The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each." loading="lazy" decoding="async"></picture><figcaption>The review screen: word boxes on the page, six fields with confidence beside them.</figcaption></figure>
+      <article class="pcard pcard--wide">
+        
         <div class="pcard__body">
-          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform" rel="me">Arabic document intake</a></h3>
-          <p class="pcard__shows">Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.</p>
-          <p class="pcard__desc">A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.</p>
-          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.92</b><span>F1 on documents with Western digits</span></div><div class="pcard__num"><b>0.09</b><span>F1 on Arabic-Indic digits, the honest gap</span></div><div class="pcard__num"><b>0.541</b><span>F1 over 180 field slots, up from 0.480</span></div></div>
-          <p class="pcard__foot"><span>Python, FastAPI, Tesseract, SQLite, Docker</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform">Repository &#8599;</a></p>
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/ml-experiment-automation" rel="me">Resumable experiment sweeps</a></h3>
+          <p class="pcard__shows">Shows the harness rather than the model: fingerprints that refuse duplicate work, a registry a person can read, and a measurement of its own reproducibility limits.</p>
+          <p class="pcard__desc">A sweep runner built on one append-only JSONL registry: describe a search space in YAML, run grid, random or successive-halving sweeps, and kill it whenever you like, because the next invocation resumes from the last finished trial and refuses a configuration it has already run. The example workload is ArSAS Arabic sentiment on one core. The honest part is the report: the top five configurations span less than one standard deviation of split noise (0.0092), so it prints the whole top slice instead of crowning a winner.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.6208</b><span>macro F1 on the held-out test, ArSAS</span></div><div class="pcard__num"><b>191.5 s</b><span>compute for 40 trials, one core</span></div><div class="pcard__num"><b>3/8</b><span>trials survived a kill at 20 s; a plain loop kept 0/8</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, YAML, JSONL</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/ml-experiment-automation">Repository &#8599;</a></p>
         </div>
       </article>
       <article class="pcard">
@@ -159,6 +159,26 @@
           <p class="pcard__foot"><span>Python, NumPy, Jupyter</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">Repository &#8599;</a></p>
         </div>
       </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/nile-delta-landcover" rel="me">Nile Delta land cover</a></h3>
+          <p class="pcard__shows">Shows the change question answered end to end from free data, with the five classes that fail reported next to the two that work.</p>
+          <p class="pcard__desc">A random forest over six Sentinel-2 bands, seven spectral indices and two texture layers, predicting two clear-sky August dates five years apart over the farmland around Tanta, with ESA WorldCover 2021 as labels. 518,400 pixels, 20,736 hectares, no GPU. Overall accuracy is 0.884 but mean IoU is 0.230: cropland and built-up are the only classes that work, and the labels are WorldCover pseudo-labels, so every score measures agreement with WorldCover rather than with the ground.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>547 ha</b><span>net farmland turned into buildings, 2019 to 2024</span></div><div class="pcard__num"><b>2.6%</b><span>of the compared area changed to buildings</span></div><div class="pcard__num"><b>0.230</b><span>mean IoU over seven classes; two of them work</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, Sentinel-2, ESA WorldCover</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/nile-delta-landcover">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-intake.webp" type="image/webp"><img src="assets/img/proj-intake.jpg" width="900" height="500" alt="The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each." loading="lazy" decoding="async"></picture><figcaption>The review screen: word boxes on the page, six fields with confidence beside them.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform" rel="me">Arabic document intake</a></h3>
+          <p class="pcard__shows">Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.</p>
+          <p class="pcard__desc">A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.92</b><span>F1 on documents with Western digits</span></div><div class="pcard__num"><b>0.09</b><span>F1 on Arabic-Indic digits, the honest gap</span></div><div class="pcard__num"><b>0.541</b><span>F1 over 180 field slots, up from 0.480</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, Tesseract, SQLite, Docker</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform">Repository &#8599;</a></p>
+        </div>
+      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="assets/img/proj-dialect.webp" type="image/webp"><img src="assets/img/proj-dialect.jpg" width="900" height="500" alt="Confusion matrix of the five dialects on the held-out test set." loading="lazy" decoding="async"></picture><figcaption>The committed confusion matrix: which dialects the model mixes up.</figcaption></figure>
         <div class="pcard__body">
@@ -167,6 +187,16 @@
           <p class="pcard__desc">Given an Arabic tweet, say which country's dialect it is in, with a calibrated confidence and a confusion matrix that shows what it gets wrong.</p>
           <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>86.6%</b><span>accuracy on the held-out split</span></div><div class="pcard__num"><b>0.836</b><span>macro F1 across five dialects</span></div><div class="pcard__num"><b>0.903</b><span>F1 on the Egypt-vs-rest head</span></div></div>
           <p class="pcard__foot"><span>Python, scikit-learn, TF-IDF, LinearSVC</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-rag-qa" rel="me">Arabic RAG question answering</a></h3>
+          <p class="pcard__shows">Shows retrieval measured properly rather than a chatbot demo: recall at 1, 5 and 10, MRR, and how often the gold answer actually reaches the generator.</p>
+          <p class="pcard__desc">Arabic questions over 5,545 Arabic Wikipedia passages, answered only from what is retrieved: sentence-aligned chunking, Arabic normalisation, a conservative stemmer, Okapi BM25, and a static-embedding dense arm fused by reciprocal rank fusion. 6,037 held-out questions, one vCPU, no GPU. Fusion wins when the reader gets ten passages and loses when it gets one: the tuned lexical retriever still beats it at rank 1, 44.4% against 43.5%, and the README says so.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>72.8%</b><span>recall@10, hybrid BM25 + dense</span></div><div class="pcard__num"><b>0.532</b><span>MRR@10 for the same run</span></div><div class="pcard__num"><b>65.1%</b><span>questions whose answer reached the top 5</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, SciPy, BM25, reciprocal rank fusion</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-rag-qa">Repository &#8599;</a></p>
         </div>
       </article>
       <article class="pcard pcard--wide">

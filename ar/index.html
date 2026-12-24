@@ -120,14 +120,14 @@
           <p class="pcard__foot"><span>Python, FastAPI, SQLite FTS5, Jinja</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/marzouk">المستودع &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard">
-        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-intake.webp" type="image/webp"><img src="../assets/img/proj-intake.jpg" width="900" height="500" alt="شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل." loading="lazy" decoding="async"></picture><figcaption>شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة.</figcaption></figure>
+      <article class="pcard pcard--wide">
+        
         <div class="pcard__body">
-          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform" rel="me">Arabic document intake</a></h3>
-          <p class="pcard__shows">يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا.</p>
-          <p class="pcard__desc">خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة.</p>
-          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.92</b><span>F1 على المستندات بأرقام غربية</span></div><div class="pcard__num"><b>0.09</b><span>F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة</span></div><div class="pcard__num"><b>0.541</b><span>F1 على 180 حقلًا، مقابل 0.480</span></div></div>
-          <p class="pcard__foot"><span>Python, FastAPI, Tesseract, SQLite, Docker</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform">المستودع &#8599;</a></p>
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/ml-experiment-automation" rel="me">Resumable experiment sweeps</a></h3>
+          <p class="pcard__shows">يعرض الأداة لا النموذج: بصمات تمنع تكرار العمل، وسجل يقرأه إنسان، وقياسًا لحدود قابليته للتكرار هو نفسه.</p>
+          <p class="pcard__desc">مشغّل مسح للمعاملات مبني على سجل JSONL واحد يُضاف إليه فقط: تصف مساحة البحث في YAML، وتشغّل مسحًا شبكيًا أو عشوائيًا أو بتنصيف متتالٍ، وتوقفه متى شئت، لأن التشغيل التالي يكمل من آخر تجربة منتهية ويرفض إعدادًا جرى من قبل. الحملة المثال هي ArSAS للمشاعر العربية على نواة واحدة. والجزء الصادق هو التقرير: أفضل خمسة إعدادات تقع داخل أقل من انحراف معياري واحد من ضجيج التقسيم (0.0092)، فالتقرير يعرض الشريحة العليا كلها بدل أن يتوّج فائزًا.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.6208</b><span>ماكرو F1 على مجموعة الاختبار المحجوزة، ArSAS</span></div><div class="pcard__num"><b>191.5 s</b><span>زمن حساب 40 تجربة على نواة واحدة</span></div><div class="pcard__num"><b>3/8</b><span>تجارب نجت من الإنهاء عند 20 ثانية، مقابل 0/8 في حلقة عادية</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, YAML, JSONL</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/ml-experiment-automation">المستودع &#8599;</a></p>
         </div>
       </article>
       <article class="pcard">
@@ -140,6 +140,26 @@
           <p class="pcard__foot"><span>Python, NumPy, Jupyter</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/cv-classical-pipelines-canny-harris-sift-ransac">المستودع &#8599;</a></p>
         </div>
       </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/nile-delta-landcover" rel="me">Nile Delta land cover</a></h3>
+          <p class="pcard__shows">يعرض سؤال التغيّر مجابًا من بيانات مجانية من طرف إلى طرف، والفئات الخمس التي تفشل معروضة بجانب الاثنتين اللتين تعملان.</p>
+          <p class="pcard__desc">غابة عشوائية على ست حزم من Sentinel-2 وسبعة مؤشرات طيفية وطبقتي نسيج، تتنبأ بتاريخين صافيين في أغسطس بينهما خمس سنوات فوق أراضي طنطا الزراعية، بتسميات ESA WorldCover 2021. 518,400 بكسل، و20,736 هكتارًا، بلا GPU. الدقة الكلية 0.884 لكن متوسط IoU هو 0.230: الأراضي الزراعية والمباني فقط هما الفئتان اللتان تعملان، والتسميات تسميات بديلة من WorldCover، فكل نتيجة تقيس التوافق مع WorldCover لا مع الأرض.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>547 ha</b><span>صافي الأراضي الزراعية التي صارت مبانٍ، 2019 إلى 2024</span></div><div class="pcard__num"><b>2.6%</b><span>من المساحة المقارنة تحوّل إلى مبانٍ</span></div><div class="pcard__num"><b>0.230</b><span>متوسط IoU على سبع فئات، اثنتان منها تعملان</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, Sentinel-2, ESA WorldCover</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/nile-delta-landcover">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="../assets/img/proj-intake.webp" type="image/webp"><img src="../assets/img/proj-intake.jpg" width="900" height="500" alt="شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل." loading="lazy" decoding="async"></picture><figcaption>شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة.</figcaption></figure>
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform" rel="me">Arabic document intake</a></h3>
+          <p class="pcard__shows">يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا.</p>
+          <p class="pcard__desc">خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.92</b><span>F1 على المستندات بأرقام غربية</span></div><div class="pcard__num"><b>0.09</b><span>F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة</span></div><div class="pcard__num"><b>0.541</b><span>F1 على 180 حقلًا، مقابل 0.480</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, Tesseract, SQLite, Docker</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-doc-intake-platform">المستودع &#8599;</a></p>
+        </div>
+      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="../assets/img/proj-dialect.webp" type="image/webp"><img src="../assets/img/proj-dialect.jpg" width="900" height="500" alt="مصفوفة الالتباس للهجات الخمس على مجموعة الاختبار المحجوزة." loading="lazy" decoding="async"></picture><figcaption>مصفوفة الالتباس المرفوعة مع المستودع: أي اللهجات يخلط بينها النموذج.</figcaption></figure>
         <div class="pcard__body">
@@ -148,6 +168,16 @@
           <p class="pcard__desc">يعطي تغريدة عربية، فيحدّد لهجة أي بلد كُتبت به، بثقة معايرة، ومصفوفة التباس تُظهر ما يخطئ فيه.</p>
           <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>86.6%</b><span>دقة على القسم المحجوز للاختبار</span></div><div class="pcard__num"><b>0.836</b><span>F1 ماكرو على خمس لهجات</span></div><div class="pcard__num"><b>0.903</b><span>F1 في رأس مصر مقابل الباقي</span></div></div>
           <p class="pcard__foot"><span>Python, scikit-learn, TF-IDF, LinearSVC</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-dialect-id">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/arabic-rag-qa" rel="me">Arabic RAG question answering</a></h3>
+          <p class="pcard__shows">يعرض الاسترجاع مقيسًا كما يجب، لا عرضًا تجريبيًا لمحادثة: الاستدعاء عند 1 و5 و10، وMRR، ونسبة الأسئلة التي يصل جوابها الذهبي فعلًا إلى المولّد.</p>
+          <p class="pcard__desc">أسئلة عربية على 5,545 مقطعًا من ويكيبيديا العربية، يُجاب عنها من المقاطع المسترجعة فقط: تقطيع عند حدود الجمل، وتطبيع عربي، ومجذّر محافظ، وOkapi BM25، وذراع كثيف بتضمين ساكن يُدمج بالدمج بترتيب الرتب. 6,037 سؤالًا محجوزًا، على نواة واحدة بلا GPU. الدمج يفوز حين يتلقى القارئ عشرة مقاطع ويخسر حين يتلقى مقطعًا واحدًا: المسترجع المعجمي المضبوط يتقدم عليه في الرتبة الأولى، 44.4% مقابل 43.5%، والـREADME يقول ذلك.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>72.8%</b><span>استدعاء@10، هجين BM25 + كثيف</span></div><div class="pcard__num"><b>0.532</b><span>MRR@10 للتشغيل نفسه</span></div><div class="pcard__num"><b>65.1%</b><span>أسئلة وصل جوابها إلى أفضل خمسة مقاطع</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, SciPy, BM25, reciprocal rank fusion</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/arabic-rag-qa">المستودع &#8599;</a></p>
         </div>
       </article>
       <article class="pcard pcard--wide">
