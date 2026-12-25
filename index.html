@@ -129,8 +129,8 @@
     </div>
     <p class="section__note">The public repositories worth reading, each with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down.</p>
     <div class="pgrid">
-      <article class="pcard pcard--wide">
-        
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-readmission.webp" type="image/webp"><img src="assets/img/proj-readmission.jpg" width="900" height="500" alt="A scatter plot of predicted against observed readmission rate, one bubble per probability bin, sized by how many encounters fall in it. The points sit on the perfect-calibration diagonal." loading="lazy" decoding="async"></picture><figcaption>Predicted against observed readmission rate, by probability bin, on patients the model never saw. Bubble size is the number of encounters in the bin.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/readmission-risk-honest-validation" rel="me">Readmission risk, honestly validated</a></h3>
           <p class="pcard__shows">Predicts 30-day readmission from 99,343 hospital encounters, and measures the leakage instead of assuming it.</p>
@@ -139,8 +139,8 @@
           <p class="pcard__foot"><span>Python, scikit-learn, pandas, UCI data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/readmission-risk-honest-validation">Repository &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard pcard--wide">
-        
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-driftwatch.webp" type="image/webp"><img src="assets/img/proj-driftwatch.jpg" width="900" height="500" alt="Grouped bars showing the share of runs that raised an alarm at four drift severities, for three detectors. All detectors catch 50% and 100% shifts; only the lower PSI threshold and KS catch the 25% shift." loading="lazy" decoding="async"></picture><figcaption>Share of runs that raised an alarm, by how much of the traffic came from the shifted subpopulation. Nothing fires at zero drift.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/driftwatch-ml-monitoring" rel="me">driftwatch: serving with drift detection</a></h3>
           <p class="pcard__shows">Serves a model and measures how quickly it notices that the world has changed.</p>
@@ -149,8 +149,8 @@
           <p class="pcard__foot"><span>Python, FastAPI, Prometheus, scipy</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/driftwatch-ml-monitoring">Repository &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard pcard--wide">
-        
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-forecasting.webp" type="image/webp"><img src="assets/img/proj-forecasting.jpg" width="900" height="500" alt="Two lines of mean absolute error against forecast horizon: gradient boosting below the seasonal naive baseline for most horizons, and above it at hour 24." loading="lazy" decoding="async"></picture><figcaption>Error by hour ahead. The learned model wins early and loses to the naive baseline at hour 24, which is where a day-ahead forecast is hardest.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/household-load-forecasting" rel="me">Day-ahead load forecasting</a></h3>
           <p class="pcard__shows">Forecasts the next 24 hours of a real house's electricity use, and loses to the naive baseline at hour 24.</p>
@@ -159,8 +159,8 @@
           <p class="pcard__foot"><span>Python, pandas, scikit-learn, UCI data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/household-load-forecasting">Repository &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard pcard--wide">
-        
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-recsys.webp" type="image/webp"><img src="assets/img/proj-recsys.jpg" width="900" height="500" alt="Horizontal bars of NDCG@10 for five recommenders: random 0.0010, most popular 0.0195, item-kNN 0.0296, SVD-64 0.0470 and EASE 0.0525, with EASE highlighted." loading="lazy" decoding="async"></picture><figcaption>NDCG@10 for five recommenders over the full 3,706-item catalogue, with no negative sampling.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/movielens-ranking-recsys" rel="me">Movie ranking, five ways</a></h3>
           <p class="pcard__shows">Five recommenders ranked on the whole MovieLens catalogue, with the cold-start hole measured rather than mentioned.</p>
@@ -169,8 +169,8 @@
           <p class="pcard__foot"><span>Python, NumPy, SciPy, MovieLens-1M</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/movielens-ranking-recsys">Repository &#8599;</a></p>
         </div>
       </article>
-      <article class="pcard pcard--wide">
-        
+      <article class="pcard">
+        <figure class="pcard__media"><picture><source srcset="assets/img/proj-audio.webp" type="image/webp"><img src="assets/img/proj-audio.jpg" width="900" height="500" alt="Horizontal bars of accuracy for the ten weakest sound classes, from helicopter at 0.05 to airplane at 0.47, against an overall accuracy of 0.649." loading="lazy" decoding="async"></picture><figcaption>The ten classes the network handles worst, averaged over the five official folds. Overall accuracy is 0.649 against 0.020 chance.</figcaption></figure>
         <div class="pcard__body">
           <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/esc50-audio-cnn-from-scratch" rel="me">Environmental sound, from scratch</a></h3>
           <p class="pcard__shows">Classifies 50 kinds of environmental sound with a network trained from scratch on one CPU core, and says where it falls short.</p>

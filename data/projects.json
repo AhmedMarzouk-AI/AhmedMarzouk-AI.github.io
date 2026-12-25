@@ -4,7 +4,7 @@
     "repo": "readmission-risk-honest-validation",
     "name": "Readmission risk, honestly validated",
     "order": 1,
-    "image": null,
+    "image": "proj-readmission.jpg",
     "stack": "Python, scikit-learn, pandas, UCI data",
     "shows": {
       "en": "Predicts 30-day readmission from 99,343 hospital encounters, and measures the leakage instead of assuming it.",
@@ -36,14 +36,22 @@
           "ar": "من حالات الإعادة الملتقطة عند دقة 20%"
         }
       }
-    ]
+    ],
+    "image_alt": {
+      "en": "A scatter plot of predicted against observed readmission rate, one bubble per probability bin, sized by how many encounters fall in it. The points sit on the perfect-calibration diagonal.",
+      "ar": "مخطط انتشار للاحتمال المتوقّع مقابل المعدّل الملاحَظ، دائرة لكل فئة احتمال وحجمها بعدد الزيارات فيها، والنقاط على قطر المعايرة التامة."
+    },
+    "caption": {
+      "en": "Predicted against observed readmission rate, by probability bin, on patients the model never saw. Bubble size is the number of encounters in the bin.",
+      "ar": "الاحتمال المتوقّع مقابل المعدّل الملاحَظ، بحسب فئة الاحتمال، على مرضى لم يرهم النموذج. حجم الدائرة هو عدد الزيارات في الفئة."
+    }
   },
   {
     "slug": "driftwatch-ml-monitoring",
     "repo": "driftwatch-ml-monitoring",
     "name": "driftwatch: serving with drift detection",
     "order": 2,
-    "image": null,
+    "image": "proj-driftwatch.jpg",
     "stack": "Python, FastAPI, Prometheus, scipy",
     "shows": {
       "en": "Serves a model and measures how quickly it notices that the world has changed.",
@@ -75,14 +83,22 @@
           "ar": "من الإنتاجية ثمنًا للمراقبة"
         }
       }
-    ]
+    ],
+    "image_alt": {
+      "en": "Grouped bars showing the share of runs that raised an alarm at four drift severities, for three detectors. All detectors catch 50% and 100% shifts; only the lower PSI threshold and KS catch the 25% shift.",
+      "ar": "أعمدة مجمَّعة تُظهر نسبة التجارب التي أطلقت إنذارًا عند أربع شدات انزياح، لثلاثة كاشفات. كلها تكتشف تحوّل 50% و100%، بينما حدّ PSI الأدنى وKS وحدهما يكتشفان تحوّل 25%."
+    },
+    "caption": {
+      "en": "Share of runs that raised an alarm, by how much of the traffic came from the shifted subpopulation. Nothing fires at zero drift.",
+      "ar": "نسبة التجارب التي أطلقت إنذارًا، بحسب حصة الحركة القادمة من الفئة المتحوّلة. لا شيء ينطلق عند انعدام الانزياح."
+    }
   },
   {
     "slug": "household-load-forecasting",
     "repo": "household-load-forecasting",
     "name": "Day-ahead load forecasting",
     "order": 3,
-    "image": null,
+    "image": "proj-forecasting.jpg",
     "stack": "Python, pandas, scikit-learn, UCI data",
     "shows": {
       "en": "Forecasts the next 24 hours of a real house's electricity use, and loses to the naive baseline at hour 24.",
@@ -114,14 +130,22 @@
           "ar": "لحظة تنبؤ اختُبرت رجعيًا"
         }
       }
-    ]
+    ],
+    "image_alt": {
+      "en": "Two lines of mean absolute error against forecast horizon: gradient boosting below the seasonal naive baseline for most horizons, and above it at hour 24.",
+      "ar": "خطّان لمتوسط الخطأ المطلق بحسب أفق التنبؤ: التعزيز التدريجي أدنى من النموذج الساذج في معظم الآفاق، وأعلى منه عند الساعة 24."
+    },
+    "caption": {
+      "en": "Error by hour ahead. The learned model wins early and loses to the naive baseline at hour 24, which is where a day-ahead forecast is hardest.",
+      "ar": "الخطأ بحسب الساعة القادمة. النموذج المدرَّب يتقدّم في البداية ويخسر أمام النموذج الساذج عند الساعة 24، وهي أصعب نقطة في تنبؤ اليوم القادم."
+    }
   },
   {
     "slug": "movielens-ranking-recsys",
     "repo": "movielens-ranking-recsys",
     "name": "Movie ranking, five ways",
     "order": 4,
-    "image": null,
+    "image": "proj-recsys.jpg",
     "stack": "Python, NumPy, SciPy, MovieLens-1M",
     "shows": {
       "en": "Five recommenders ranked on the whole MovieLens catalogue, with the cold-start hole measured rather than mentioned.",
@@ -153,14 +177,22 @@
           "ar": "NDCG@10 للعناصر بأقل من 20 تقييمًا"
         }
       }
-    ]
+    ],
+    "image_alt": {
+      "en": "Horizontal bars of NDCG@10 for five recommenders: random 0.0010, most popular 0.0195, item-kNN 0.0296, SVD-64 0.0470 and EASE 0.0525, with EASE highlighted.",
+      "ar": "أعمدة أفقية لـNDCG@10 لخمسة أنظمة: عشوائي 0.0010، الأكثر شيوعًا 0.0195، item-kNN 0.0296، SVD-64 0.0470، وEASE 0.0525، مع إبراز EASE."
+    },
+    "caption": {
+      "en": "NDCG@10 for five recommenders over the full 3,706-item catalogue, with no negative sampling.",
+      "ar": "NDCG@10 لخمسة أنظمة على كامل الكتالوج (3,706 عناصر)، بلا أخذ عيّنات سالبة."
+    }
   },
   {
     "slug": "esc50-audio-cnn-from-scratch",
     "repo": "esc50-audio-cnn-from-scratch",
     "name": "Environmental sound, from scratch",
     "order": 5,
-    "image": null,
+    "image": "proj-audio.jpg",
     "stack": "Python, PyTorch, NumPy, ESC-50",
     "shows": {
       "en": "Classifies 50 kinds of environmental sound with a network trained from scratch on one CPU core, and says where it falls short.",
@@ -192,7 +224,15 @@
           "ar": "دورة لكل طبقة على نواة واحدة"
         }
       }
-    ]
+    ],
+    "image_alt": {
+      "en": "Horizontal bars of accuracy for the ten weakest sound classes, from helicopter at 0.05 to airplane at 0.47, against an overall accuracy of 0.649.",
+      "ar": "أعمدة أفقية لدقة أضعف عشر فئات صوتية، من الهليكوبتر 0.05 إلى الطائرة 0.47، مقابل دقة إجمالية 0.649."
+    },
+    "caption": {
+      "en": "The ten classes the network handles worst, averaged over the five official folds. Overall accuracy is 0.649 against 0.020 chance.",
+      "ar": "أضعف عشر فئات لدى الشبكة، بمتوسط الطبقات الرسمية الخمس. الدقة الإجمالية 0.649 مقابل 0.020 للصدفة."
+    }
   },
   {
     "slug": "marzouk",
