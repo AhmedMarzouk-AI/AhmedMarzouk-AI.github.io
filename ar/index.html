@@ -110,6 +110,56 @@
     </div>
     <p class="section__note">المستودعات العامة التي تستحق القراءة، لكل منها أرقامها ومخرجاتها. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة.</p>
     <div class="pgrid">
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/readmission-risk-honest-validation" rel="me">Readmission risk, honestly validated</a></h3>
+          <p class="pcard__shows">يتوقّع إعادة دخول المريض إلى المستشفى خلال 30 يومًا من 99,343 زيارة، ويقيس التسرّب بدلًا من افتراضه.</p>
+          <p class="pcard__desc">تحقّق متقاطع مجمَّع حسب المريض، وجدول معايرة، وحدود قرار تُضبط بنسبة تكلفة لا بأرقام دولارية مخترعة. التقسيم العشوائي يعطي 0.231 PR-AUC والتقسيم المجمَّع حسب المريض يعطي 0.228، أي أن تسرّب المريض الذي يُحذَّر منه دائمًا قيمته 0.003 هنا. والـREADME يبدأ بهذه الـ0.003.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.228</b><span>PR-AUC مجمَّعًا حسب المريض (المعدّل الأساسي 0.114)</span></div><div class="pcard__num"><b>0.003</b><span>قيمة تسرّب المريض فعليًا بالـPR-AUC</span></div><div class="pcard__num"><b>47%</b><span>من حالات الإعادة الملتقطة عند دقة 20%</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, pandas, UCI data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/readmission-risk-honest-validation">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/driftwatch-ml-monitoring" rel="me">driftwatch: serving with drift detection</a></h3>
+          <p class="pcard__shows">يقدّم نموذجًا ويقيس سرعة انتباهه إلى تغيّر العالم من حوله.</p>
+          <p class="pcard__desc">كاشفات PSI وكولموغوروف-سميرنوف وإزاحة المتوسط تعمل داخل مسار الطلب، مع تجربة إعادة تشغيل تحقن تحوّلًا حقيقيًا في تركيب الحالات داخل تدفّق طلبات حقيقي. تحوّل بنسبة 50% يُكتشف خلال 400 طلب بلا إنذارات كاذبة؛ وعند 25% لا يكتشفه حدّ PSI التقليدي إلا في تجربتين من عشر. وتكلّف المراقبة 6% من الإنتاجية و315 ملّي ثانية في p99.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>400</b><span>طلبًا لاكتشاف تحوّل بنسبة 50%</span></div><div class="pcard__num"><b>0</b><span>إنذارات كاذبة في 10 تدفّقات ثابتة</span></div><div class="pcard__num"><b>6%</b><span>من الإنتاجية ثمنًا للمراقبة</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, Prometheus, scipy</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/driftwatch-ml-monitoring">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/household-load-forecasting" rel="me">Day-ahead load forecasting</a></h3>
+          <p class="pcard__shows">يتوقّع استهلاك منزل حقيقي من الكهرباء للساعات الأربع والعشرين القادمة، ويخسر أمام النموذج الساذج عند الساعة 24.</p>
+          <p class="pcard__desc">حِمل ساعي مبنيّ من 2.08 مليون قراءة دقيقة، وبناء سمات مع اختبار يُثبت أنه لا ينظر بعد لحظة التنبؤ، وأربعة نماذج مرجعية. التعزيز التدريجي يحقّق MASE 0.947 مقابل 1.107 لنفس الساعة أمس، أي خطأ مطلق أقل بنسبة 14.4%، وهو أسوأ من ذلك المرجع عند الأفق 24.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.947</b><span>MASE مقابل 1.107 للساذج الموسمي</span></div><div class="pcard__num"><b>14.4%</b><span>خطأ أقل من نفس الساعة أمس</span></div><div class="pcard__num"><b>98</b><span>لحظة تنبؤ اختُبرت رجعيًا</span></div></div>
+          <p class="pcard__foot"><span>Python, pandas, scikit-learn, UCI data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/household-load-forecasting">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/movielens-ranking-recsys" rel="me">Movie ranking, five ways</a></h3>
+          <p class="pcard__shows">خمسة أنظمة توصية مرتّبة على كامل كتالوج MovieLens، مع قياس ثغرة البداية الباردة لا مجرّد ذكرها.</p>
+          <p class="pcard__desc">تقييم leave-one-out على 3,706 فيلمًا بلا أخذ عيّنات سالبة: EASE يحقّق NDCG@10 = 0.0525 ووسيط رتبة 142، مقابل 0.0195 للشائع. وللعناصر التي لها أقل من 20 تفاعلًا تدريبيًا يحقّق النموذج نفسه 0.000 بالضبط، وهذا هو الرقم المهم.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.0525</b><span>NDCG@10 على 3,706 مرشّحًا</span></div><div class="pcard__num"><b>142</b><span>وسيط رتبة الفيلم الصحيح</span></div><div class="pcard__num"><b>0.000</b><span>NDCG@10 للعناصر بأقل من 20 تقييمًا</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, SciPy, MovieLens-1M</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/movielens-ranking-recsys">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/esc50-audio-cnn-from-scratch" rel="me">Environmental sound, from scratch</a></h3>
+          <p class="pcard__shows">يصنّف 50 نوعًا من أصوات البيئة بشبكة مدرَّبة من الصفر على نواة معالج واحدة، ويقول أين تقصّر.</p>
+          <p class="pcard__desc">بنك مرشّحات mel والتقطيع وتحلقة التدريب مكتوبة يدويًا ومختبَرة مقابل تحويل فورييه مباشر. الدقة .649 على خمس طبقات، مقابل 0.79 إلى 0.89 لشبكات منشورة مدرَّبة من الصفر وأعلى من 0.95 لشبكات مدرَّبة مسبقًا. الفارق في ميزانية التدريب، والـREADME يقول ذلك بدل أن يخفيه.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>.649</b><span>دقة على خمس طبقات، من الصفر</span></div><div class="pcard__num"><b>595k</b><span>معاملًا، بلا أوزان مدرَّبة مسبقًا</span></div><div class="pcard__num"><b>22</b><span>دورة لكل طبقة على نواة واحدة</span></div></div>
+          <p class="pcard__foot"><span>Python, PyTorch, NumPy, ESC-50</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/esc50-audio-cnn-from-scratch">المستودع &#8599;</a></p>
+        </div>
+      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="../assets/img/proj-marzouk.webp" type="image/webp"><img src="../assets/img/proj-marzouk.jpg" width="900" height="500" alt="الصفحة الرئيسية لمتجر مرزوق: حقل البحث، وشريط الأقسام، والعنوان، وثلاثة منتجات مميّزة." loading="lazy" decoding="async"></picture><figcaption>الصفحة الرئيسية: عشرة أرفف، وبحث مرتّب، ولا خطوة دفع في أي مكان.</figcaption></figure>
         <div class="pcard__body">

@@ -129,6 +129,56 @@
     </div>
     <p class="section__note">The public repositories worth reading, each with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down.</p>
     <div class="pgrid">
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/readmission-risk-honest-validation" rel="me">Readmission risk, honestly validated</a></h3>
+          <p class="pcard__shows">Predicts 30-day readmission from 99,343 hospital encounters, and measures the leakage instead of assuming it.</p>
+          <p class="pcard__desc">Patient-grouped cross-validation, a calibration table, and decision thresholds set by a cost ratio rather than invented dollars. A random row split scores 0.231 PR-AUC and the patient-grouped split scores 0.228, so the patient leak that every write-up warns about is worth 0.003 here. The README leads with the 0.003.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.228</b><span>PR-AUC, patient-grouped (base rate 0.114)</span></div><div class="pcard__num"><b>0.003</b><span>PR-AUC the patient leak was actually worth</span></div><div class="pcard__num"><b>47%</b><span>of readmissions caught at 20% precision</span></div></div>
+          <p class="pcard__foot"><span>Python, scikit-learn, pandas, UCI data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/readmission-risk-honest-validation">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/driftwatch-ml-monitoring" rel="me">driftwatch: serving with drift detection</a></h3>
+          <p class="pcard__shows">Serves a model and measures how quickly it notices that the world has changed.</p>
+          <p class="pcard__desc">PSI, Kolmogorov-Smirnov and mean-shift detectors running inside the request path, with a replay experiment that injects a real case-mix shift into a real request stream. A 50% shift is caught in 400 requests with no false alarms; at 25% the conventional PSI threshold catches 2 runs in 10. Monitoring costs 6% of throughput and 315 ms of p99.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>400</b><span>requests to detect a 50% shift</span></div><div class="pcard__num"><b>0</b><span>false alarms in 10 stationary streams</span></div><div class="pcard__num"><b>6%</b><span>throughput paid for monitoring</span></div></div>
+          <p class="pcard__foot"><span>Python, FastAPI, Prometheus, scipy</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/driftwatch-ml-monitoring">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/household-load-forecasting" rel="me">Day-ahead load forecasting</a></h3>
+          <p class="pcard__shows">Forecasts the next 24 hours of a real house's electricity use, and loses to the naive baseline at hour 24.</p>
+          <p class="pcard__desc">Hourly load built from 2.08 million minute readings, a feature builder with a test that proves it does not look past the forecast origin, and four baselines. Gradient boosting reaches MASE 0.947 against 1.107 for the same hour yesterday, 14.4% lower absolute error, and is worse than that baseline at horizon 24.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.947</b><span>MASE, against 1.107 for seasonal naive</span></div><div class="pcard__num"><b>14.4%</b><span>lower error than same hour yesterday</span></div><div class="pcard__num"><b>98</b><span>day-ahead origins backtested</span></div></div>
+          <p class="pcard__foot"><span>Python, pandas, scikit-learn, UCI data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/household-load-forecasting">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/movielens-ranking-recsys" rel="me">Movie ranking, five ways</a></h3>
+          <p class="pcard__shows">Five recommenders ranked on the whole MovieLens catalogue, with the cold-start hole measured rather than mentioned.</p>
+          <p class="pcard__desc">Leave-one-out over 3,706 films with no negative sampling: EASE reaches NDCG@10 0.0525 and a median rank of 142, against 0.0195 for most-popular. For items with fewer than 20 training interactions the same model scores exactly 0.000, and that is the number that matters.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>0.0525</b><span>NDCG@10 over 3,706 candidates</span></div><div class="pcard__num"><b>142</b><span>median rank of the right film</span></div><div class="pcard__num"><b>0.000</b><span>NDCG@10 for items with under 20 ratings</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, SciPy, MovieLens-1M</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/movielens-ranking-recsys">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/esc50-audio-cnn-from-scratch" rel="me">Environmental sound, from scratch</a></h3>
+          <p class="pcard__shows">Classifies 50 kinds of environmental sound with a network trained from scratch on one CPU core, and says where it falls short.</p>
+          <p class="pcard__desc">The mel filterbank, the STFT framing and the training loop are written by hand and tested against a naive DFT. Accuracy is .649 across five folds, against 0.79 to 0.89 for published from-scratch networks and above 0.95 for pretrained ones. The gap is training budget, and the README says so instead of hiding it.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>.649</b><span>accuracy over five folds, from scratch</span></div><div class="pcard__num"><b>595k</b><span>parameters, no pretrained weights</span></div><div class="pcard__num"><b>22</b><span>epochs per fold on one CPU core</span></div></div>
+          <p class="pcard__foot"><span>Python, PyTorch, NumPy, ESC-50</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/esc50-audio-cnn-from-scratch">Repository &#8599;</a></p>
+        </div>
+      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="assets/img/proj-marzouk.webp" type="image/webp"><img src="assets/img/proj-marzouk.jpg" width="900" height="500" alt="The Marzouk storefront home page: the search field, the department bar, the headline and three featured product cards." loading="lazy" decoding="async"></picture><figcaption>The home page: ten rails, a ranked search and no payment step anywhere.</figcaption></figure>
         <div class="pcard__body">
