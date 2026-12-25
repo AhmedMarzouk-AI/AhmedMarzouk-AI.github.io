@@ -167,12 +167,12 @@
       "ar": "يصنّف 50 نوعًا من أصوات البيئة بشبكة مدرَّبة من الصفر على نواة معالج واحدة، ويقول أين تقصّر."
     },
     "desc": {
-      "en": "The mel filterbank, the STFT framing and the training loop are written by hand and tested against a naive DFT. Accuracy is .649 across five folds, against 0.79 to 0.89 for published from-scratch networks and above 0.95 for pretrained ones. The gap is training budget, and the README says so instead of hiding it.",
-      "ar": "بنك مرشّحات mel والتقطيع وتحلقة التدريب مكتوبة يدويًا ومختبَرة مقابل تحويل فورييه مباشر. الدقة .649 على خمس طبقات، مقابل 0.79 إلى 0.89 لشبكات منشورة مدرَّبة من الصفر وأعلى من 0.95 لشبكات مدرَّبة مسبقًا. الفارق في ميزانية التدريب، والـREADME يقول ذلك بدل أن يخفيه."
+      "en": "The mel filterbank, the STFT framing and the training loop are written by hand and tested against a naive DFT. Accuracy is 0.649 across five folds, against 0.79 to 0.89 for published from-scratch networks and above 0.95 for pretrained ones. The gap is training budget, and the README says so instead of hiding it.",
+      "ar": "بنك مرشّحات mel والتقطيع وتحلقة التدريب مكتوبة يدويًا ومختبَرة مقابل تحويل فورييه مباشر. الدقة 0.649 على خمس طبقات، مقابل 0.79 إلى 0.89 لشبكات منشورة مدرَّبة من الصفر وأعلى من 0.95 لشبكات مدرَّبة مسبقًا. الفارق في ميزانية التدريب، والـREADME يقول ذلك بدل أن يخفيه."
     },
     "numbers": [
       {
-        "v": ".649",
+        "v": "0.649",
         "k": {
           "en": "accuracy over five folds, from scratch",
           "ar": "دقة على خمس طبقات، من الصفر"
