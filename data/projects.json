@@ -35,7 +35,16 @@
      "ar": "تكلفة التقسيم الخاطئ بـAUC على بيانات حقيقية"
     }
    }
-  ]
+  ],
+  "image": "proj-leakage-audit.jpg",
+  "image_alt": {
+   "en": "Bar chart: 20 of 20 injected leaks found for a value recorded after the outcome and for a row identifier, 18 of 20 for a target encoding by entity.",
+   "ar": "رسم أعمدة: 20 من 20 تسريبًا مزروعًا وُجد لقيمة تُسجَّل بعد النتيجة وللمُعرِّف، و18 من 20 لترميز الهدف حسب الكيان."
+  },
+  "caption": {
+   "en": "Recall per injected leak, 20 datasets.",
+   "ar": "الاستدعاء لكل تسريب مزروع، 20 مجموعة."
+  }
  },
  {
   "slug": "quant-matrix",
@@ -73,7 +82,16 @@
      "ar": "الانعكاس الشهري سنويًا"
     }
    }
-  ]
+  ],
+  "image": "proj-quant-matrix.jpg",
+  "image_alt": {
+   "en": "Line chart: momentum long-short grows steadily against the equal-weight universe, 1970 to 2026, log scale.",
+   "ar": "رسم خطي: الزخم طويل-قصير ينمو بثبات مقابل المحفظة المتساوية، 1970 إلى 2026، بمقياس لوغاريتمي."
+  },
+  "caption": {
+   "en": "Momentum net of costs against the universe, 1970-2026.",
+   "ar": "الزخم بعد التكاليف مقابل المحفظة، 1970-2026."
+  }
  },
  {
   "slug": "readmission-risk-honest-validation",
