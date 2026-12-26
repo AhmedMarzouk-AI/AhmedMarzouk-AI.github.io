@@ -110,6 +110,26 @@
     </div>
     <p class="section__note">المستودعات العامة التي تستحق القراءة، لكل منها أرقامها ومخرجاتها. الأرقام من كل مستودع نفسه، لا من سيرة ذاتية. وللروفر قسمه الخاص أسفل الصفحة.</p>
     <div class="pgrid">
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/leakage-audit" rel="me">Leakage audit: find the leak before a reviewer does</a></h3>
+          <p class="pcard__shows">تدقّق في البيانات بحثًا عن الأخطاء التي تنفخ النتيجة، وتقيس قيمة كل خطأ منها.</p>
+          <p class="pcard__desc">مجموعة كواشف مع اختبار جوابه معروف: 20 مجموعة بيانات فيها ثلاثة تسريبات مزروعة، و20 نظيفة كضابط. الدقة 1.000 والاستدعاء 0.967، ولم تتّهم شيئًا في أي مجموعة نظيفة. وعلى بيانات بنك حقيقية، تسريب `duration` الموثّق يساوي 0.130 AUC في تقسيم عشوائي، والتقسيم العشوائي نفسه يساوي 0.224، أي ضعف التسريب. كل عتبة مذكورة في الـREADME، بما فيها سقف 0.85 الذي لم يُفعَّل هناك.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>58/60</b><span>تسريبًا مزروعًا وُجد من 60، بلا اتهامات خاطئة</span></div><div class="pcard__num"><b>0.27</b><span>قيمة التسريبات بـAUC (من 0.987 إلى 0.717)</span></div><div class="pcard__num"><b>0.224</b><span>تكلفة التقسيم الخاطئ بـAUC على بيانات حقيقية</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, pandas, SciPy</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/leakage-audit">المستودع &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/quant-matrix" rel="me">Quant matrix: factors that survive their costs</a></h3>
+          <p class="pcard__shows">ثلاثة عوامل مقطعية على 49 قطاعًا أمريكيًا، بتقييم يمشي مع الزمن، مع خصم كل صفقة.</p>
+          <p class="pcard__desc">49 محفظة قطاعية من 1926 إلى 2026، شراء أفضل 10 وبيع أسوأ 10، بتكلفة 10 نقاط أساس لكل وحدة دوران. الزخم يربح 5.74% سنويًا صافيًا منذ 1970 بـt = 3.17، و1.96 فقط منذ 1990، فالـREADME يقول إن الأثر يتلاشى. الانعكاس الشهري يخسر 10.86% سنويًا بدوران 3.0، وخلط الثلاثة بالتساوي يعطي -2.88%، وهذا ما يستحقه خلط أحد مدخلاته مصدر خسارة.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>+5.74%</b><span>الزخم سنويًا بعد التكاليف</span></div><div class="pcard__num"><b>3.17</b><span>إحصائية Newey-West، 1970-2026</span></div><div class="pcard__num"><b>-10.9%</b><span>الانعكاس الشهري سنويًا</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, pandas, Ken French data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/quant-matrix">المستودع &#8599;</a></p>
+        </div>
+      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="../assets/img/proj-readmission.webp" type="image/webp"><img src="../assets/img/proj-readmission.jpg" width="900" height="500" alt="مخطط انتشار للاحتمال المتوقّع مقابل المعدّل الملاحَظ، دائرة لكل فئة احتمال وحجمها بعدد الزيارات فيها، والنقاط على قطر المعايرة التامة." loading="lazy" decoding="async"></picture><figcaption>الاحتمال المتوقّع مقابل المعدّل الملاحَظ، بحسب فئة الاحتمال، على مرضى لم يرهم النموذج. حجم الدائرة هو عدد الزيارات في الفئة.</figcaption></figure>
         <div class="pcard__body">
