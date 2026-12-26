@@ -1,0 +1,154 @@
+[
+  {
+    "id": "aimarketing",
+    "issuer": {
+      "en": "MaharaTech",
+      "ar": "مهارتك"
+    },
+    "issuer_note": {
+      "en": "Ministry of Communications and Information Technology, Egypt",
+      "ar": "وزارة الاتصالات وتكنولوجيا المعلومات، مصر"
+    },
+    "title": {
+      "en": "AI for Digital Marketing: Applications in Online Business",
+      "ar": "الذكاء الاصطناعي للتسويق الرقمي وتطبيقاته"
+    },
+    "date": "2025-04-12",
+    "date_label": {
+      "en": "12 April 2025",
+      "ar": "12 أبريل 2025"
+    },
+    "length": {
+      "en": "3 h 40 m",
+      "ar": "3 ساعات و40 دقيقة"
+    },
+    "credential": "zqSokANdrc",
+    "credential_ar": "QsfBLPWnDp",
+    "pdf": {
+      "en": "cert-aimarketing-en.pdf",
+      "ar": "cert-aimarketing-ar.pdf"
+    }
+  },
+  {
+    "id": "javafx",
+    "issuer": {
+      "en": "MaharaTech",
+      "ar": "مهارتك"
+    },
+    "issuer_note": {
+      "en": "Ministry of Communications and Information Technology, Egypt",
+      "ar": "وزارة الاتصالات وتكنولوجيا المعلومات، مصر"
+    },
+    "title": {
+      "en": "Comprehensive Guide to JavaFX Essentials",
+      "ar": "الدليل الكامل لتعلّم وتطبيق أساسيات JavaFX"
+    },
+    "date": "2025-04-30",
+    "date_label": {
+      "en": "30 April 2025",
+      "ar": "30 أبريل 2025"
+    },
+    "length": {
+      "en": "2 h 27 m",
+      "ar": "ساعتان و27 دقيقة"
+    },
+    "credential": "Rrw709lsAt",
+    "credential_ar": "gzxtMxTcAi",
+    "pdf": {
+      "en": "cert-javafx-en.pdf",
+      "ar": "cert-javafx-ar.pdf"
+    }
+  },
+  {
+    "id": "freelancing",
+    "issuer": {
+      "en": "MaharaTech",
+      "ar": "مهارتك"
+    },
+    "issuer_note": {
+      "en": "Ministry of Communications and Information Technology, Egypt",
+      "ar": "وزارة الاتصالات وتكنولوجيا المعلومات، مصر"
+    },
+    "title": {
+      "en": "Freelancing Basics",
+      "ar": "أساسيات العمل الحر"
+    },
+    "date": "2025-04-30",
+    "date_label": {
+      "en": "30 April 2025",
+      "ar": "30 أبريل 2025"
+    },
+    "length": {
+      "en": "3 h 8 m",
+      "ar": "3 ساعات و8 دقائق"
+    },
+    "credential": "pXSxtE8Mxr",
+    "credential_ar": "RHBvl9Igxh",
+    "pdf": {
+      "en": "cert-freelancing-en.pdf",
+      "ar": "cert-freelancing-ar.pdf"
+    }
+  },
+  {
+    "id": "upwork",
+    "issuer": {
+      "en": "MaharaTech",
+      "ar": "مهارتك"
+    },
+    "issuer_note": {
+      "en": "Ministry of Communications and Information Technology, Egypt",
+      "ar": "وزارة الاتصالات وتكنولوجيا المعلومات، مصر"
+    },
+    "title": {
+      "en": "Getting started as a freelancer (Upwork)",
+      "ar": "ابدأ طريقك في العمل الحر (Upwork)"
+    },
+    "date": "2025-03-09",
+    "date_label": {
+      "en": "9 March 2025",
+      "ar": "9 مارس 2025"
+    },
+    "length": {
+      "en": "50 m",
+      "ar": "50 دقيقة"
+    },
+    "credential": "sxtq1vIuNF",
+    "credential_ar": null,
+    "pdf": {
+      "en": null,
+      "ar": "cert-upwork-ar.pdf"
+    }
+  },
+  {
+    "id": "exhibition",
+    "issuer": {
+      "en": "Menoufia National University",
+      "ar": "جامعة المنوفية الأهلية"
+    },
+    "issuer_note": {
+      "en": "Faculty of Engineering · Engineering Projects Exhibition",
+      "ar": "كلية الهندسة · المعرض الهندسي للمشروعات الطلابية"
+    },
+    "title": {
+      "en": "Certificate of thanks and appreciation for the Engineering Projects Exhibition",
+      "ar": "شهادة شكر وتقدير للمشاركة في المعرض الهندسي للمشروعات الطلابية"
+    },
+    "date": "2026",
+    "date_label": {
+      "en": "2026",
+      "ar": "2026"
+    },
+    "length": null,
+    "credential": null,
+    "credential_ar": null,
+    "project": {
+      "en": "AI-Assisted 3D Mapping & Autonomous Obstacle-Avoidance 4WD Rover",
+      "ar": "الروفر: رسم خرائط ثلاثي الأبعاد بمساعدة الذكاء الاصطناعي وتجنّب العوائق ذاتيًا"
+    },
+    "image": "award-exhibition.jpg",
+    "pdf": {
+      "en": null,
+      "ar": null
+    }
+  }
+]

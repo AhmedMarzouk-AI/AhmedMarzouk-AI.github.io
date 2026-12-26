@@ -8,9 +8,9 @@
   --font-ar: "IBM Plex Sans Arabic", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
   /* surface: deep navy, gold accent */
-  --paper: #070C1B;
-  --paper-2: #0D1530;
-  --paper-3: #152043;
+  --paper: #05070B;
+  --paper-2: #070A11;
+  --paper-3: #0B1220;
   --ink: #F2EFE9;
   --ink-2: #8E99B3;
   --ink-3: #6C7896;
@@ -74,9 +74,9 @@ a { color: inherit; text-decoration: none; }
 
 /* spacing, type steps and motion, the same values the site uses */
 :root {
-  --bg: #070C1B;
-  --surface: #12161F;
-  --surface-2: #171C27;
+  --bg: #05070B;
+  --surface: #0A0E16;
+  --surface-2: #0D1119;
   --font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: var(--font-display);
   --step-display: clamp(2.75rem, 7vw, 5.5rem);
