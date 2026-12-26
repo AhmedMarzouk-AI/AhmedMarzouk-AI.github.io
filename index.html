@@ -129,6 +129,26 @@
     </div>
     <p class="section__note">The public repositories worth reading, each with its own numbers and its own output. The figures come from each repository, not from a résumé. The rover has its own section further down.</p>
     <div class="pgrid">
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/leakage-audit" rel="me">Leakage audit: find the leak before a reviewer does</a></h3>
+          <p class="pcard__shows">Audits a dataset for the mistakes that inflate a score, and measures what each mistake is worth.</p>
+          <p class="pcard__desc">A detector suite plus a benchmark with a known answer: 20 synthetic datasets with three injected leaks each, 20 clean ones as a control. Precision 1.000, recall 0.967, and nothing flagged on any clean dataset. On real bank data the documented `duration` leak is worth 0.130 AUC on a random split, and the random split itself is worth 0.224, twice the leak. Every threshold is stated in the README, including the 0.85 ceiling that did not fire there.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>58/60</b><span>injected leaks found, 0 false flags</span></div><div class="pcard__num"><b>0.27</b><span>AUC the leaks were worth (0.987 to 0.717)</span></div><div class="pcard__num"><b>0.224</b><span>AUC cost of the wrong split, real data</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, pandas, SciPy</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/leakage-audit">Repository &#8599;</a></p>
+        </div>
+      </article>
+      <article class="pcard pcard--wide">
+        
+        <div class="pcard__body">
+          <h3 class="pcard__name"><a href="https://github.com/AhmedMarzouk-AI/quant-matrix" rel="me">Quant matrix: factors that survive their costs</a></h3>
+          <p class="pcard__shows">Three cross-sectional factors on 49 US industries, walk-forward, charged for every trade.</p>
+          <p class="pcard__desc">49 industry portfolios, 1926 to 2026, long the top 10 and short the bottom 10, 10 bp per unit of turnover. Momentum earns 5.74% a year net since 1970 with a Newey-West t of 3.17, and only 1.96 since 1990, so the README says it is decaying. One-month reversal loses 10.86% a year at a turnover of 3.0, and an equal-weight blend of the three returns -2.88%, which is what a blend deserves when one input is a cost sink.</p>
+          <div class="pcard__nums"><div class="pcard__num pcard__num--lead"><b>+5.74%</b><span>momentum a year, net of costs</span></div><div class="pcard__num"><b>3.17</b><span>Newey-West t, 1970-2026</span></div><div class="pcard__num"><b>-10.9%</b><span>one-month reversal a year</span></div></div>
+          <p class="pcard__foot"><span>Python, NumPy, pandas, Ken French data</span><a class="pcard__link" href="https://github.com/AhmedMarzouk-AI/quant-matrix">Repository &#8599;</a></p>
+        </div>
+      </article>
       <article class="pcard">
         <figure class="pcard__media"><picture><source srcset="assets/img/proj-readmission.webp" type="image/webp"><img src="assets/img/proj-readmission.jpg" width="900" height="500" alt="A scatter plot of predicted against observed readmission rate, one bubble per probability bin, sized by how many encounters fall in it. The points sit on the perfect-calibration diagonal." loading="lazy" decoding="async"></picture><figcaption>Predicted against observed readmission rate, by probability bin, on patients the model never saw. Bubble size is the number of encounters in the bin.</figcaption></figure>
         <div class="pcard__body">
