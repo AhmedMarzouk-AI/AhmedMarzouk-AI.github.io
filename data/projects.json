@@ -1,860 +1,936 @@
 [
-  {
-    "slug": "readmission-risk-honest-validation",
-    "repo": "readmission-risk-honest-validation",
-    "name": "Readmission risk, honestly validated",
-    "order": 1,
-    "image": "proj-readmission.jpg",
-    "stack": "Python, scikit-learn, pandas, UCI data",
-    "shows": {
-      "en": "Predicts 30-day readmission from 99,343 hospital encounters, and measures the leakage instead of assuming it.",
-      "ar": "يتوقّع إعادة دخول المريض إلى المستشفى خلال 30 يومًا من 99,343 زيارة، ويقيس التسرّب بدلًا من افتراضه."
-    },
-    "desc": {
-      "en": "Patient-grouped cross-validation, a calibration table, and decision thresholds set by a cost ratio rather than invented dollars. A random row split scores 0.231 PR-AUC and the patient-grouped split scores 0.228, so the patient leak that every write-up warns about is worth 0.003 here. The README leads with the 0.003.",
-      "ar": "تحقّق متقاطع مجمَّع حسب المريض، وجدول معايرة، وحدود قرار تُضبط بنسبة تكلفة لا بأرقام دولارية مخترعة. التقسيم العشوائي يعطي 0.231 PR-AUC والتقسيم المجمَّع حسب المريض يعطي 0.228، أي أن تسرّب المريض الذي يُحذَّر منه دائمًا قيمته 0.003 هنا. والـREADME يبدأ بهذه الـ0.003."
-    },
-    "numbers": [
-      {
-        "v": "0.228",
-        "k": {
-          "en": "PR-AUC, patient-grouped (base rate 0.114)",
-          "ar": "PR-AUC مجمَّعًا حسب المريض (المعدّل الأساسي 0.114)"
-        }
-      },
-      {
-        "v": "0.003",
-        "k": {
-          "en": "PR-AUC the patient leak was actually worth",
-          "ar": "قيمة تسرّب المريض فعليًا بالـPR-AUC"
-        }
-      },
-      {
-        "v": "47%",
-        "k": {
-          "en": "of readmissions caught at 20% precision",
-          "ar": "من حالات الإعادة الملتقطة عند دقة 20%"
-        }
-      }
-    ],
-    "image_alt": {
-      "en": "A scatter plot of predicted against observed readmission rate, one bubble per probability bin, sized by how many encounters fall in it. The points sit on the perfect-calibration diagonal.",
-      "ar": "مخطط انتشار للاحتمال المتوقّع مقابل المعدّل الملاحَظ، دائرة لكل فئة احتمال وحجمها بعدد الزيارات فيها، والنقاط على قطر المعايرة التامة."
-    },
-    "caption": {
-      "en": "Predicted against observed readmission rate, by probability bin, on patients the model never saw. Bubble size is the number of encounters in the bin.",
-      "ar": "الاحتمال المتوقّع مقابل المعدّل الملاحَظ، بحسب فئة الاحتمال، على مرضى لم يرهم النموذج. حجم الدائرة هو عدد الزيارات في الفئة."
+ {
+  "slug": "leakage-audit",
+  "repo": "leakage-audit",
+  "name": "Leakage audit: find the leak before a reviewer does",
+  "order": 1,
+  "stack": "Python, NumPy, pandas, SciPy",
+  "shows": {
+   "en": "Audits a dataset for the mistakes that inflate a score, and measures what each mistake is worth.",
+   "ar": "تدقّق في البيانات بحثًا عن الأخطاء التي تنفخ النتيجة، وتقيس قيمة كل خطأ منها."
+  },
+  "desc": {
+   "en": "A detector suite plus a benchmark with a known answer: 20 synthetic datasets with three injected leaks each, 20 clean ones as a control. Precision 1.000, recall 0.967, and nothing flagged on any clean dataset. On real bank data the documented `duration` leak is worth 0.130 AUC on a random split, and the random split itself is worth 0.224, twice the leak. Every threshold is stated in the README, including the 0.85 ceiling that did not fire there.",
+   "ar": "مجموعة كواشف مع اختبار جوابه معروف: 20 مجموعة بيانات فيها ثلاثة تسريبات مزروعة، و20 نظيفة كضابط. الدقة 1.000 والاستدعاء 0.967، ولم تتّهم شيئًا في أي مجموعة نظيفة. وعلى بيانات بنك حقيقية، تسريب `duration` الموثّق يساوي 0.130 AUC في تقسيم عشوائي، والتقسيم العشوائي نفسه يساوي 0.224، أي ضعف التسريب. كل عتبة مذكورة في الـREADME، بما فيها سقف 0.85 الذي لم يُفعَّل هناك."
+  },
+  "numbers": [
+   {
+    "v": "58/60",
+    "k": {
+     "en": "injected leaks found, 0 false flags",
+     "ar": "تسريبًا مزروعًا وُجد من 60، بلا اتهامات خاطئة"
     }
-  },
-  {
-    "slug": "driftwatch-ml-monitoring",
-    "repo": "driftwatch-ml-monitoring",
-    "name": "driftwatch: serving with drift detection",
-    "order": 2,
-    "image": "proj-driftwatch.jpg",
-    "stack": "Python, FastAPI, Prometheus, scipy",
-    "shows": {
-      "en": "Serves a model and measures how quickly it notices that the world has changed.",
-      "ar": "يقدّم نموذجًا ويقيس سرعة انتباهه إلى تغيّر العالم من حوله."
-    },
-    "desc": {
-      "en": "PSI, Kolmogorov-Smirnov and mean-shift detectors running inside the request path, with a replay experiment that injects a real case-mix shift into a real request stream. A 50% shift is caught in 400 requests with no false alarms; at 25% the conventional PSI threshold catches 2 runs in 10. Monitoring costs 6% of throughput and 315 ms of p99.",
-      "ar": "كاشفات PSI وكولموغوروف-سميرنوف وإزاحة المتوسط تعمل داخل مسار الطلب، مع تجربة إعادة تشغيل تحقن تحوّلًا حقيقيًا في تركيب الحالات داخل تدفّق طلبات حقيقي. تحوّل بنسبة 50% يُكتشف خلال 400 طلب بلا إنذارات كاذبة؛ وعند 25% لا يكتشفه حدّ PSI التقليدي إلا في تجربتين من عشر. وتكلّف المراقبة 6% من الإنتاجية و315 ملّي ثانية في p99."
-    },
-    "numbers": [
-      {
-        "v": "400",
-        "k": {
-          "en": "requests to detect a 50% shift",
-          "ar": "طلبًا لاكتشاف تحوّل بنسبة 50%"
-        }
-      },
-      {
-        "v": "0",
-        "k": {
-          "en": "false alarms in 10 stationary streams",
-          "ar": "إنذارات كاذبة في 10 تدفّقات ثابتة"
-        }
-      },
-      {
-        "v": "6%",
-        "k": {
-          "en": "throughput paid for monitoring",
-          "ar": "من الإنتاجية ثمنًا للمراقبة"
-        }
-      }
-    ],
-    "image_alt": {
-      "en": "Grouped bars showing the share of runs that raised an alarm at four drift severities, for three detectors. All detectors catch 50% and 100% shifts; only the lower PSI threshold and KS catch the 25% shift.",
-      "ar": "أعمدة مجمَّعة تُظهر نسبة التجارب التي أطلقت إنذارًا عند أربع شدات انزياح، لثلاثة كاشفات. كلها تكتشف تحوّل 50% و100%، بينما حدّ PSI الأدنى وKS وحدهما يكتشفان تحوّل 25%."
-    },
-    "caption": {
-      "en": "Share of runs that raised an alarm, by how much of the traffic came from the shifted subpopulation. Nothing fires at zero drift.",
-      "ar": "نسبة التجارب التي أطلقت إنذارًا، بحسب حصة الحركة القادمة من الفئة المتحوّلة. لا شيء ينطلق عند انعدام الانزياح."
+   },
+   {
+    "v": "0.27",
+    "k": {
+     "en": "AUC the leaks were worth (0.987 to 0.717)",
+     "ar": "قيمة التسريبات بـAUC (من 0.987 إلى 0.717)"
     }
-  },
-  {
-    "slug": "household-load-forecasting",
-    "repo": "household-load-forecasting",
-    "name": "Day-ahead load forecasting",
-    "order": 3,
-    "image": "proj-forecasting.jpg",
-    "stack": "Python, pandas, scikit-learn, UCI data",
-    "shows": {
-      "en": "Forecasts the next 24 hours of a real house's electricity use, and loses to the naive baseline at hour 24.",
-      "ar": "يتوقّع استهلاك منزل حقيقي من الكهرباء للساعات الأربع والعشرين القادمة، ويخسر أمام النموذج الساذج عند الساعة 24."
-    },
-    "desc": {
-      "en": "Hourly load built from 2.08 million minute readings, a feature builder with a test that proves it does not look past the forecast origin, and four baselines. Gradient boosting reaches MASE 0.947 against 1.107 for the same hour yesterday, 14.4% lower absolute error, and is worse than that baseline at horizon 24.",
-      "ar": "حِمل ساعي مبنيّ من 2.08 مليون قراءة دقيقة، وبناء سمات مع اختبار يُثبت أنه لا ينظر بعد لحظة التنبؤ، وأربعة نماذج مرجعية. التعزيز التدريجي يحقّق MASE 0.947 مقابل 1.107 لنفس الساعة أمس، أي خطأ مطلق أقل بنسبة 14.4%، وهو أسوأ من ذلك المرجع عند الأفق 24."
-    },
-    "numbers": [
-      {
-        "v": "0.947",
-        "k": {
-          "en": "MASE, against 1.107 for seasonal naive",
-          "ar": "MASE مقابل 1.107 للساذج الموسمي"
-        }
-      },
-      {
-        "v": "14.4%",
-        "k": {
-          "en": "lower error than same hour yesterday",
-          "ar": "خطأ أقل من نفس الساعة أمس"
-        }
-      },
-      {
-        "v": "98",
-        "k": {
-          "en": "day-ahead origins backtested",
-          "ar": "لحظة تنبؤ اختُبرت رجعيًا"
-        }
-      }
-    ],
-    "image_alt": {
-      "en": "Two lines of mean absolute error against forecast horizon: gradient boosting below the seasonal naive baseline for most horizons, and above it at hour 24.",
-      "ar": "خطّان لمتوسط الخطأ المطلق بحسب أفق التنبؤ: التعزيز التدريجي أدنى من النموذج الساذج في معظم الآفاق، وأعلى منه عند الساعة 24."
-    },
-    "caption": {
-      "en": "Error by hour ahead. The learned model wins early and loses to the naive baseline at hour 24, which is where a day-ahead forecast is hardest.",
-      "ar": "الخطأ بحسب الساعة القادمة. النموذج المدرَّب يتقدّم في البداية ويخسر أمام النموذج الساذج عند الساعة 24، وهي أصعب نقطة في تنبؤ اليوم القادم."
+   },
+   {
+    "v": "0.224",
+    "k": {
+     "en": "AUC cost of the wrong split, real data",
+     "ar": "تكلفة التقسيم الخاطئ بـAUC على بيانات حقيقية"
     }
+   }
+  ]
+ },
+ {
+  "slug": "quant-matrix",
+  "repo": "quant-matrix",
+  "name": "Quant matrix: factors that survive their costs",
+  "order": 2,
+  "stack": "Python, NumPy, pandas, Ken French data",
+  "shows": {
+   "en": "Three cross-sectional factors on 49 US industries, walk-forward, charged for every trade.",
+   "ar": "ثلاثة عوامل مقطعية على 49 قطاعًا أمريكيًا، بتقييم يمشي مع الزمن، مع خصم كل صفقة."
   },
-  {
-    "slug": "movielens-ranking-recsys",
-    "repo": "movielens-ranking-recsys",
-    "name": "Movie ranking, five ways",
-    "order": 4,
-    "image": "proj-recsys.jpg",
-    "stack": "Python, NumPy, SciPy, MovieLens-1M",
-    "shows": {
-      "en": "Five recommenders ranked on the whole MovieLens catalogue, with the cold-start hole measured rather than mentioned.",
-      "ar": "خمسة أنظمة توصية مرتّبة على كامل كتالوج MovieLens، مع قياس ثغرة البداية الباردة لا مجرّد ذكرها."
-    },
-    "desc": {
-      "en": "Leave-one-out over 3,706 films with no negative sampling: EASE reaches NDCG@10 0.0525 and a median rank of 142, against 0.0195 for most-popular. For items with fewer than 20 training interactions the same model scores exactly 0.000, and that is the number that matters.",
-      "ar": "تقييم leave-one-out على 3,706 فيلمًا بلا أخذ عيّنات سالبة: EASE يحقّق NDCG@10 = 0.0525 ووسيط رتبة 142، مقابل 0.0195 للشائع. وللعناصر التي لها أقل من 20 تفاعلًا تدريبيًا يحقّق النموذج نفسه 0.000 بالضبط، وهذا هو الرقم المهم."
-    },
-    "numbers": [
-      {
-        "v": "0.0525",
-        "k": {
-          "en": "NDCG@10 over 3,706 candidates",
-          "ar": "NDCG@10 على 3,706 مرشّحًا"
-        }
-      },
-      {
-        "v": "142",
-        "k": {
-          "en": "median rank of the right film",
-          "ar": "وسيط رتبة الفيلم الصحيح"
-        }
-      },
-      {
-        "v": "0.000",
-        "k": {
-          "en": "NDCG@10 for items with under 20 ratings",
-          "ar": "NDCG@10 للعناصر بأقل من 20 تقييمًا"
-        }
-      }
-    ],
-    "image_alt": {
-      "en": "Horizontal bars of NDCG@10 for five recommenders: random 0.0010, most popular 0.0195, item-kNN 0.0296, SVD-64 0.0470 and EASE 0.0525, with EASE highlighted.",
-      "ar": "أعمدة أفقية لـNDCG@10 لخمسة أنظمة: عشوائي 0.0010، الأكثر شيوعًا 0.0195، item-kNN 0.0296، SVD-64 0.0470، وEASE 0.0525، مع إبراز EASE."
-    },
-    "caption": {
-      "en": "NDCG@10 for five recommenders over the full 3,706-item catalogue, with no negative sampling.",
-      "ar": "NDCG@10 لخمسة أنظمة على كامل الكتالوج (3,706 عناصر)، بلا أخذ عيّنات سالبة."
+  "desc": {
+   "en": "49 industry portfolios, 1926 to 2026, long the top 10 and short the bottom 10, 10 bp per unit of turnover. Momentum earns 5.74% a year net since 1970 with a Newey-West t of 3.17, and only 1.96 since 1990, so the README says it is decaying. One-month reversal loses 10.86% a year at a turnover of 3.0, and an equal-weight blend of the three returns -2.88%, which is what a blend deserves when one input is a cost sink.",
+   "ar": "49 محفظة قطاعية من 1926 إلى 2026، شراء أفضل 10 وبيع أسوأ 10، بتكلفة 10 نقاط أساس لكل وحدة دوران. الزخم يربح 5.74% سنويًا صافيًا منذ 1970 بـt = 3.17، و1.96 فقط منذ 1990، فالـREADME يقول إن الأثر يتلاشى. الانعكاس الشهري يخسر 10.86% سنويًا بدوران 3.0، وخلط الثلاثة بالتساوي يعطي -2.88%، وهذا ما يستحقه خلط أحد مدخلاته مصدر خسارة."
+  },
+  "numbers": [
+   {
+    "v": "+5.74%",
+    "k": {
+     "en": "momentum a year, net of costs",
+     "ar": "الزخم سنويًا بعد التكاليف"
     }
-  },
-  {
-    "slug": "esc50-audio-cnn-from-scratch",
-    "repo": "esc50-audio-cnn-from-scratch",
-    "name": "Environmental sound, from scratch",
-    "order": 5,
-    "image": "proj-audio.jpg",
-    "stack": "Python, PyTorch, NumPy, ESC-50",
-    "shows": {
-      "en": "Classifies 50 kinds of environmental sound with a network trained from scratch on one CPU core, and says where it falls short.",
-      "ar": "يصنّف 50 نوعًا من أصوات البيئة بشبكة مدرَّبة من الصفر على نواة معالج واحدة، ويقول أين تقصّر."
-    },
-    "desc": {
-      "en": "The mel filterbank, the STFT framing and the training loop are written by hand and tested against a naive DFT. Accuracy is 0.649 across five folds, against 0.79 to 0.89 for published from-scratch networks and above 0.95 for pretrained ones. The gap is training budget, and the README says so instead of hiding it.",
-      "ar": "بنك مرشّحات mel والتقطيع وتحلقة التدريب مكتوبة يدويًا ومختبَرة مقابل تحويل فورييه مباشر. الدقة 0.649 على خمس طبقات، مقابل 0.79 إلى 0.89 لشبكات منشورة مدرَّبة من الصفر وأعلى من 0.95 لشبكات مدرَّبة مسبقًا. الفارق في ميزانية التدريب، والـREADME يقول ذلك بدل أن يخفيه."
-    },
-    "numbers": [
-      {
-        "v": "0.649",
-        "k": {
-          "en": "accuracy over five folds, from scratch",
-          "ar": "دقة على خمس طبقات، من الصفر"
-        }
-      },
-      {
-        "v": "595k",
-        "k": {
-          "en": "parameters, no pretrained weights",
-          "ar": "معاملًا، بلا أوزان مدرَّبة مسبقًا"
-        }
-      },
-      {
-        "v": "22",
-        "k": {
-          "en": "epochs per fold on one CPU core",
-          "ar": "دورة لكل طبقة على نواة واحدة"
-        }
-      }
-    ],
-    "image_alt": {
-      "en": "Horizontal bars of accuracy for the ten weakest sound classes, from helicopter at 0.05 to airplane at 0.47, against an overall accuracy of 0.649.",
-      "ar": "أعمدة أفقية لدقة أضعف عشر فئات صوتية، من الهليكوبتر 0.05 إلى الطائرة 0.47، مقابل دقة إجمالية 0.649."
-    },
-    "caption": {
-      "en": "The ten classes the network handles worst, averaged over the five official folds. Overall accuracy is 0.649 against 0.020 chance.",
-      "ar": "أضعف عشر فئات لدى الشبكة، بمتوسط الطبقات الرسمية الخمس. الدقة الإجمالية 0.649 مقابل 0.020 للصدفة."
+   },
+   {
+    "v": "3.17",
+    "k": {
+     "en": "Newey-West t, 1970-2026",
+     "ar": "إحصائية Newey-West، 1970-2026"
     }
-  },
-  {
-    "slug": "marzouk",
-    "repo": "marzouk",
-    "name": "Marzouk storefront",
-    "image": "proj-marzouk.jpg",
-    "image_alt": {
-      "en": "The Marzouk storefront home page: the search field, the department bar, the headline and three featured product cards.",
-      "ar": "الصفحة الرئيسية لمتجر مرزوق: حقل البحث، وشريط الأقسام، والعنوان، وثلاثة منتجات مميّزة."
-    },
-    "caption": {
-      "en": "The home page: ten rails, a ranked search and no payment step anywhere.",
-      "ar": "الصفحة الرئيسية: عشرة أرفف، وبحث مرتّب، ولا خطوة دفع في أي مكان."
-    },
-    "desc": {
-      "en": "A complete storefront on FastAPI and SQLite: fourteen departments with filters and six sort orders, ranked FTS5 search that survives typos, product pages with per-variant stock, a server-side basket, guest checkout and a login-gated admin. 2,890 products, all invented by a seeded script, and a generated SVG for every SKU.",
-      "ar": "متجر كامل على FastAPI وSQLite: أربعة عشر قسمًا بمرشّحات وستّة ترتيبات، وبحث FTS5 مرتّب يتجاوز الأخطاء المطبعية، وصفحات منتجات بمخزون لكل خيار، وسلّة على الخادم، وشراء كزائر، ولوحة إدارة محميّة بكلمة مرور. 2,890 منتجًا كلها مولّدة بسكربت ثابت البذرة، ورسم SVG لكل منتج."
-    },
-    "stack": "Python, FastAPI, SQLite FTS5, Jinja",
-    "numbers": [
-      {
-        "v": "2,890",
-        "k": {
-          "en": "invented products across 14 departments",
-          "ar": "منتجًا مولّدًا في 14 قسمًا"
-        }
-      },
-      {
-        "v": "8.6 ms",
-        "k": {
-          "en": "p50 for the home page, one vCPU",
-          "ar": "p50 للصفحة الرئيسية على نواة واحدة"
-        }
-      },
-      {
-        "v": "45",
-        "k": {
-          "en": "tests, all passing in 4 s",
-          "ar": "اختبارًا تنجح كلها في أربع ثوانٍ"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Shows the whole product, not a model: a database, search, sessions, a basket and an admin, with latency measured on one core.",
-      "ar": "يعرض المنتج كاملًا لا نموذجًا: قاعدة بيانات، وبحث، وجلسات، وسلّة، ولوحة إدارة، مع قياس زمن الاستجابة على نواة واحدة."
-    },
-    "order": 6
-  },
-  {
-    "slug": "ml-experiment-automation",
-    "repo": "ml-experiment-automation",
-    "name": "Resumable experiment sweeps",
-    "shows": {
-      "en": "Shows the harness rather than the model: fingerprints that refuse duplicate work, a registry a person can read, and a measurement of its own reproducibility limits.",
-      "ar": "يعرض الأداة لا النموذج: بصمات تمنع تكرار العمل، وسجل يقرأه إنسان، وقياسًا لحدود قابليته للتكرار هو نفسه."
-    },
-    "desc": {
-      "en": "A sweep runner built on one append-only JSONL registry: describe a search space in YAML, run grid, random or successive-halving sweeps, and kill it whenever you like, because the next invocation resumes from the last finished trial and refuses a configuration it has already run. The example workload is ArSAS Arabic sentiment on one core. The honest part is the report: the top five configurations span less than one standard deviation of split noise (0.0092), so it prints the whole top slice instead of crowning a winner.",
-      "ar": "مشغّل مسح للمعاملات مبني على سجل JSONL واحد يُضاف إليه فقط: تصف مساحة البحث في YAML، وتشغّل مسحًا شبكيًا أو عشوائيًا أو بتنصيف متتالٍ، وتوقفه متى شئت، لأن التشغيل التالي يكمل من آخر تجربة منتهية ويرفض إعدادًا جرى من قبل. الحملة المثال هي ArSAS للمشاعر العربية على نواة واحدة. والجزء الصادق هو التقرير: أفضل خمسة إعدادات تقع داخل أقل من انحراف معياري واحد من ضجيج التقسيم (0.0092)، فالتقرير يعرض الشريحة العليا كلها بدل أن يتوّج فائزًا."
-    },
-    "stack": "Python, scikit-learn, YAML, JSONL",
-    "numbers": [
-      {
-        "v": "0.6208",
-        "k": {
-          "en": "macro F1 on the held-out test, ArSAS",
-          "ar": "ماكرو F1 على مجموعة الاختبار المحجوزة، ArSAS"
-        }
-      },
-      {
-        "v": "191.5 s",
-        "k": {
-          "en": "compute for 40 trials, one core",
-          "ar": "زمن حساب 40 تجربة على نواة واحدة"
-        }
-      },
-      {
-        "v": "3/8",
-        "k": {
-          "en": "trials survived a kill at 20 s; a plain loop kept 0/8",
-          "ar": "تجارب نجت من الإنهاء عند 20 ثانية، مقابل 0/8 في حلقة عادية"
-        }
-      }
-    ],
-    "order": 7
-  },
-  {
-    "slug": "cv-classical-pipelines-canny-harris-sift-ransac",
-    "repo": "cv-classical-pipelines-canny-harris-sift-ransac",
-    "name": "Classical CV pipelines",
-    "order": 8,
-    "image": "proj-cv.jpg",
-    "image_alt": {
-      "en": "Canny edge detection stages: the source photograph, gradients, non-maximum suppression and the final hysteresis edges.",
-      "ar": "مراحل كشف الحواف في Canny: الصورة الأصلية، والتدرّجات، وكبح القيم غير القصوى، والحواف النهائية."
-    },
-    "caption": {
-      "en": "The Canny stages from the notebook: gradient, suppression, hysteresis.",
-      "ar": "مراحل Canny من الدفتر: التدرّج، والكبح، والهستيريسيس."
-    },
-    "desc": {
-      "en": "Canny, Harris, SIFT and RANSAC written from scratch in NumPy, then wired into the pipeline that uses them, with every stage measured against OpenCV.",
-      "ar": "Canny وHarris وSIFT وRANSAC مكتوبة من الصفر بـ NumPy، ثم موصولة في خط المعالجة الذي يستخدمها، وكل مرحلة مقيسة أمام OpenCV."
-    },
-    "stack": "Python, NumPy, Jupyter",
-    "numbers": [
-      {
-        "v": "99.7%",
-        "k": {
-          "en": "Canny pixels within 1 px of OpenCV",
-          "ar": "بكسلات Canny داخل بكسل من OpenCV"
-        }
-      },
-      {
-        "v": "0.999907",
-        "k": {
-          "en": "Harris response correlation",
-          "ar": "ارتباط استجابة Harris"
-        }
-      },
-      {
-        "v": "99.2%",
-        "k": {
-          "en": "RANSAC inliers in 3 iterations",
-          "ar": "نقاط RANSAC الداخلية في 3 تكرارات"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Four classic vision algorithms written from scratch, with the gap to OpenCV measured instead of hidden.",
-      "ar": "أربع خوارزميات رؤية كلاسيكية مكتوبة من الصفر، والفجوة إلى OpenCV مقيسة لا مخفيّة."
+   },
+   {
+    "v": "-10.9%",
+    "k": {
+     "en": "one-month reversal a year",
+     "ar": "الانعكاس الشهري سنويًا"
     }
+   }
+  ]
+ },
+ {
+  "slug": "readmission-risk-honest-validation",
+  "repo": "readmission-risk-honest-validation",
+  "name": "Readmission risk, honestly validated",
+  "order": 3,
+  "image": "proj-readmission.jpg",
+  "stack": "Python, scikit-learn, pandas, UCI data",
+  "shows": {
+   "en": "Predicts 30-day readmission from 99,343 hospital encounters, and measures the leakage instead of assuming it.",
+   "ar": "يتوقّع إعادة دخول المريض إلى المستشفى خلال 30 يومًا من 99,343 زيارة، ويقيس التسرّب بدلًا من افتراضه."
   },
-  {
-    "slug": "nile-delta-landcover",
-    "repo": "nile-delta-landcover",
-    "name": "Nile Delta land cover",
-    "shows": {
-      "en": "Shows the change question answered end to end from free data, with the five classes that fail reported next to the two that work.",
-      "ar": "يعرض سؤال التغيّر مجابًا من بيانات مجانية من طرف إلى طرف، والفئات الخمس التي تفشل معروضة بجانب الاثنتين اللتين تعملان."
-    },
-    "desc": {
-      "en": "A random forest over six Sentinel-2 bands, seven spectral indices and two texture layers, predicting two clear-sky August dates five years apart over the farmland around Tanta, with ESA WorldCover 2021 as labels. 518,400 pixels, 20,736 hectares, no GPU. Overall accuracy is 0.884 but mean IoU is 0.230: cropland and built-up are the only classes that work, and the labels are WorldCover pseudo-labels, so every score measures agreement with WorldCover rather than with the ground.",
-      "ar": "غابة عشوائية على ست حزم من Sentinel-2 وسبعة مؤشرات طيفية وطبقتي نسيج، تتنبأ بتاريخين صافيين في أغسطس بينهما خمس سنوات فوق أراضي طنطا الزراعية، بتسميات ESA WorldCover 2021. 518,400 بكسل، و20,736 هكتارًا، بلا GPU. الدقة الكلية 0.884 لكن متوسط IoU هو 0.230: الأراضي الزراعية والمباني فقط هما الفئتان اللتان تعملان، والتسميات تسميات بديلة من WorldCover، فكل نتيجة تقيس التوافق مع WorldCover لا مع الأرض."
-    },
-    "stack": "Python, scikit-learn, Sentinel-2, ESA WorldCover",
-    "numbers": [
-      {
-        "v": "547 ha",
-        "k": {
-          "en": "net farmland turned into buildings, 2019 to 2024",
-          "ar": "صافي الأراضي الزراعية التي صارت مبانٍ، 2019 إلى 2024"
-        }
-      },
-      {
-        "v": "2.6%",
-        "k": {
-          "en": "of the compared area changed to buildings",
-          "ar": "من المساحة المقارنة تحوّل إلى مبانٍ"
-        }
-      },
-      {
-        "v": "0.230",
-        "k": {
-          "en": "mean IoU over seven classes; two of them work",
-          "ar": "متوسط IoU على سبع فئات، اثنتان منها تعملان"
-        }
-      }
-    ],
-    "order": 9
+  "desc": {
+   "en": "Patient-grouped cross-validation, a calibration table, and decision thresholds set by a cost ratio rather than invented dollars. A random row split scores 0.231 PR-AUC and the patient-grouped split scores 0.228, so the patient leak that every write-up warns about is worth 0.003 here. The README leads with the 0.003.",
+   "ar": "تحقّق متقاطع مجمَّع حسب المريض، وجدول معايرة، وحدود قرار تُضبط بنسبة تكلفة لا بأرقام دولارية مخترعة. التقسيم العشوائي يعطي 0.231 PR-AUC والتقسيم المجمَّع حسب المريض يعطي 0.228، أي أن تسرّب المريض الذي يُحذَّر منه دائمًا قيمته 0.003 هنا. والـREADME يبدأ بهذه الـ0.003."
   },
-  {
-    "slug": "arabic-doc-intake-platform",
-    "repo": "arabic-doc-intake-platform",
-    "name": "Arabic document intake",
-    "image": "proj-intake.jpg",
-    "image_alt": {
-      "en": "The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each.",
-      "ar": "شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل."
-    },
-    "caption": {
-      "en": "The review screen: word boxes on the page, six fields with confidence beside them.",
-      "ar": "شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة."
-    },
-    "desc": {
-      "en": "A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.",
-      "ar": "خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة."
-    },
-    "stack": "Python, FastAPI, Tesseract, SQLite, Docker",
-    "numbers": [
-      {
-        "v": "0.92",
-        "k": {
-          "en": "F1 on documents with Western digits",
-          "ar": "F1 على المستندات بأرقام غربية"
-        }
-      },
-      {
-        "v": "0.09",
-        "k": {
-          "en": "F1 on Arabic-Indic digits, the honest gap",
-          "ar": "F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة"
-        }
-      },
-      {
-        "v": "0.541",
-        "k": {
-          "en": "F1 over 180 field slots, up from 0.480",
-          "ar": "F1 على 180 حقلًا، مقابل 0.480"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.",
-      "ar": "يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا."
-    },
-    "order": 10
-  },
-  {
-    "slug": "arabic-dialect-id",
-    "repo": "arabic-dialect-id",
-    "name": "Arabic dialect identification",
-    "order": 11,
-    "image": "proj-dialect.jpg",
-    "image_alt": {
-      "en": "Confusion matrix of the five dialects on the held-out test set.",
-      "ar": "مصفوفة الالتباس للهجات الخمس على مجموعة الاختبار المحجوزة."
-    },
-    "caption": {
-      "en": "The committed confusion matrix: which dialects the model mixes up.",
-      "ar": "مصفوفة الالتباس المرفوعة مع المستودع: أي اللهجات يخلط بينها النموذج."
-    },
-    "desc": {
-      "en": "Given an Arabic tweet, say which country's dialect it is in, with a calibrated confidence and a confusion matrix that shows what it gets wrong.",
-      "ar": "يعطي تغريدة عربية، فيحدّد لهجة أي بلد كُتبت به، بثقة معايرة، ومصفوفة التباس تُظهر ما يخطئ فيه."
-    },
-    "stack": "Python, scikit-learn, TF-IDF, LinearSVC",
-    "numbers": [
-      {
-        "v": "86.6%",
-        "k": {
-          "en": "accuracy on the held-out split",
-          "ar": "دقة على القسم المحجوز للاختبار"
-        }
-      },
-      {
-        "v": "0.836",
-        "k": {
-          "en": "macro F1 across five dialects",
-          "ar": "F1 ماكرو على خمس لهجات"
-        }
-      },
-      {
-        "v": "0.903",
-        "k": {
-          "en": "F1 on the Egypt-vs-rest head",
-          "ar": "F1 في رأس مصر مقابل الباقي"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Tells which Arab country a tweet's dialect is from, and shows the confusion it makes.",
-      "ar": "يحدّد لهجة التغريدة وأي بلد عربي، ويُظهر الالتباس الذي يقع فيه."
+  "numbers": [
+   {
+    "v": "0.228",
+    "k": {
+     "en": "PR-AUC, patient-grouped (base rate 0.114)",
+     "ar": "PR-AUC مجمَّعًا حسب المريض (المعدّل الأساسي 0.114)"
     }
-  },
-  {
-    "slug": "arabic-rag-qa",
-    "repo": "arabic-rag-qa",
-    "name": "Arabic RAG question answering",
-    "shows": {
-      "en": "Shows retrieval measured properly rather than a chatbot demo: recall at 1, 5 and 10, MRR, and how often the gold answer actually reaches the generator.",
-      "ar": "يعرض الاسترجاع مقيسًا كما يجب، لا عرضًا تجريبيًا لمحادثة: الاستدعاء عند 1 و5 و10، وMRR، ونسبة الأسئلة التي يصل جوابها الذهبي فعلًا إلى المولّد."
-    },
-    "desc": {
-      "en": "Arabic questions over 5,545 Arabic Wikipedia passages, answered only from what is retrieved: sentence-aligned chunking, Arabic normalisation, a conservative stemmer, Okapi BM25, and a static-embedding dense arm fused by reciprocal rank fusion. 6,037 held-out questions, one vCPU, no GPU. Fusion wins when the reader gets ten passages and loses when it gets one: the tuned lexical retriever still beats it at rank 1, 44.4% for the lexical retriever against 43.5% for the hybrid, and the README says so.",
-      "ar": "أسئلة عربية على 5,545 مقطعًا من ويكيبيديا العربية، يُجاب عنها من المقاطع المسترجعة فقط: تقطيع عند حدود الجمل، وتطبيع عربي، ومجذّر محافظ، وOkapi BM25، وذراع كثيف بتضمين ساكن يُدمج بالدمج بترتيب الرتب. 6,037 سؤالًا محجوزًا، على نواة واحدة بلا GPU. الدمج يفوز حين يتلقى القارئ عشرة مقاطع ويخسر حين يتلقى مقطعًا واحدًا: المسترجع المعجمي المضبوط يتقدم عليه في الرتبة الأولى: 44.4% للمعجمي مقابل 43.5% للهجين، والـREADME يقول ذلك."
-    },
-    "stack": "Python, NumPy, SciPy, BM25, reciprocal rank fusion",
-    "numbers": [
-      {
-        "v": "72.8%",
-        "k": {
-          "en": "recall@10, hybrid BM25 + dense",
-          "ar": "استدعاء@10، هجين BM25 + كثيف"
-        }
-      },
-      {
-        "v": "0.532",
-        "k": {
-          "en": "MRR@10 for the same run",
-          "ar": "MRR@10 للتشغيل نفسه"
-        }
-      },
-      {
-        "v": "65.1%",
-        "k": {
-          "en": "questions whose answer reached the top 5",
-          "ar": "أسئلة وصل جوابها إلى أفضل خمسة مقاطع"
-        }
-      }
-    ],
-    "order": 12
-  },
-  {
-    "slug": "nested-arabic-ner",
-    "repo": "nested-arabic-ner",
-    "name": "Nested Arabic NER",
-    "image": null,
-    "desc": {
-      "en": "Two taggers on the same features over Wojood: a flat BIO CRF and a three-layer CRF that tags each mention level separately. The layered model is not a better model, it is the same features with somewhere to put a name that sits inside an organisation.",
-      "ar": "وسمتان على الميزات نفسها فوق Wojood: CRF مسطّح بترميز BIO، وCRF بثلاث طبقات يوسم كل مستوى من الإشارات على حدة. النموذج الطبقي ليس أفضل تدريبًا، بل الميزات نفسها مع مكان يضع فيه اسمًا داخل اسم مؤسسة."
-    },
-    "stack": "Python, scikit-learn, sklearn-crfsuite, Wojood",
-    "numbers": [
-      {
-        "v": "0.871",
-        "k": {
-          "en": "F1 on nested mentions, against 0.142 flat",
-          "ar": "F1 على الإشارات المتداخلة، مقابل 0.142 للمسطّح"
-        }
-      },
-      {
-        "v": "0.717",
-        "k": {
-          "en": "overall F1, five-fold mean",
-          "ar": "F1 الكلي، متوسط خمس طيّات"
-        }
-      },
-      {
-        "v": "18.7%",
-        "k": {
-          "en": "of the mentions in the corpus are nested",
-          "ar": "من إشارات المدونة متداخلة"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Shows a limitation of the standard approach measured on the exact mentions it fails on, not an average that hides it.",
-      "ar": "يعرض قصور الطريقة الشائعة مقيسًا على الإشارات التي تفشل فيها بالضبط، لا متوسطًا يخفيها."
-    },
-    "order": 13
-  },
-  {
-    "slug": "arabic-diacritization",
-    "repo": "arabic-diacritization",
-    "name": "Arabic diacritisation",
-    "image": null,
-    "desc": {
-      "en": "Diacritisation as character classification: every letter, predict the mark that follows it from a window of surrounding letters. Hashing features into a linear model, no transformer and no pretrained language model, to see exactly how far that gets.",
-      "ar": "التشكيل كتصنيف حروف: لكل حرف، توقّع الحركة التي تليه من نافذة من الحروف المحيطة. ميزات مُجزّأة بتجزئة عشوائية في نموذج خطّي، بلا محوّل وبلا نموذج لغوي مدرب مسبقًا، لنرى إلى أين يصل ذلك بالضبط."
-    },
-    "stack": "Python, scikit-learn, FeatureHasher, SGD",
-    "numbers": [
-      {
-        "v": "9.75%",
-        "k": {
-          "en": "diacritic error rate on 295,636 held-out characters",
-          "ar": "نسبة خطأ التشكيل على 295,636 حرفًا محجوزًا"
-        }
-      },
-      {
-        "v": "35.9%",
-        "k": {
-          "en": "error rate of the per-letter baseline",
-          "ar": "نسبة خطأ الأساس لكل حرف"
-        }
-      },
-      {
-        "v": "26,359",
-        "k": {
-          "en": "characters per second at prediction",
-          "ar": "حرفًا في الثانية عند التنبؤ"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Shows a strong result from a model that trains in 70 seconds on one core, with the baselines beside it so the gain is visible.",
-      "ar": "يعرض نتيجة قوية من نموذج يتدرّب في 70 ثانية على نواة واحدة، وبجانبها خطوط الأساس ليظهر الفرق."
-    },
-    "order": 14
-  },
-  {
-    "slug": "arabic-document-ocr-bench",
-    "repo": "arabic-document-ocr-bench",
-    "name": "Arabic OCR benchmark",
-    "order": 15,
-    "image": null,
-    "desc": {
-      "en": "A reproducible comparison of open-source OCR on real Arabic documents, with CER, WER and runtime per page measured on one sample set and an error breakdown for what breaks in Arabic.",
-      "ar": "مقارنة قابلة للتكرار بين أنظمة OCR مفتوحة على مستندات عربية حقيقية، بـ CER وWER وزمن لكل صفحة على العيّنة نفسها، مع تحليل الأخطاء التي تخصّ العربية."
-    },
-    "stack": "Python, Tesseract, EasyOCR, PaddleOCR",
-    "numbers": [
-      {
-        "v": "600",
-        "k": {
-          "en": "transcriptions over 150 pages, 4 systems",
-          "ar": "تفريغ على 150 صفحة و4 أنظمة"
-        }
-      },
-      {
-        "v": "0.474",
-        "k": {
-          "en": "best CER on the KHATT forms",
-          "ar": "أفضل CER على نماذج KHATT"
-        }
-      },
-      {
-        "v": "0.24s",
-        "k": {
-          "en": "per page, fastest system",
-          "ar": "لكل صفحة، أسرع نظام"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Puts four open-source OCR systems on the same 150 Arabic documents and measures all of them.",
-      "ar": "يضع أربعة أنظمة OCR مفتوحة على 150 مستندًا عربيًا واحدًا ويقيسها كلها."
+   },
+   {
+    "v": "0.003",
+    "k": {
+     "en": "PR-AUC the patient leak was actually worth",
+     "ar": "قيمة تسرّب المريض فعليًا بالـPR-AUC"
     }
-  },
-  {
-    "slug": "arabic-nlp-serving",
-    "repo": "arabic-nlp-serving",
-    "name": "Serving an Arabic model",
-    "order": 16,
-    "image": null,
-    "desc": {
-      "en": "An AraBERT sentiment classifier behind FastAPI, exported to ONNX, quantised to int8 and load-tested until it saturates, with what int8 actually costs in accuracy.",
-      "ar": "مصنّف مشاعر عربي على AraBERT خلف FastAPI، مُصدَّر إلى ONNX ومكمَّم إلى int8، ومُختبَر بالحمل حتى التشبّع، مع كلفة int8 الحقيقية في الدقة."
-    },
-    "stack": "FastAPI, ONNX Runtime, int8, Prometheus",
-    "numbers": [
-      {
-        "v": "44.0",
-        "k": {
-          "en": "requests per second on one vCPU",
-          "ar": "طلب في الثانية على نواة واحدة"
-        }
-      },
-      {
-        "v": "22/25",
-        "k": {
-          "en": "p50 / p95 latency, ms",
-          "ar": "زمن الاستجابة p50 / p95 بالمللي ثانية"
-        }
-      },
-      {
-        "v": "5.1",
-        "k": {
-          "en": "macro F1 points paid for int8",
-          "ar": "نقاط F1 ماكرو ثمنًا لـ int8"
-        }
-      }
-    ],
-    "shows": {
-      "en": "An Arabic sentiment model behind an API, load-tested until it saturates, with the cost of int8 stated.",
-      "ar": "نموذج مشاعر عربي خلف واجهة، مختبَر بالحمل حتى التشبّع، وكلفة int8 معلنة."
+   },
+   {
+    "v": "47%",
+    "k": {
+     "en": "of readmissions caught at 20% precision",
+     "ar": "من حالات الإعادة الملتقطة عند دقة 20%"
     }
+   }
+  ],
+  "image_alt": {
+   "en": "A scatter plot of predicted against observed readmission rate, one bubble per probability bin, sized by how many encounters fall in it. The points sit on the perfect-calibration diagonal.",
+   "ar": "مخطط انتشار للاحتمال المتوقّع مقابل المعدّل الملاحَظ، دائرة لكل فئة احتمال وحجمها بعدد الزيارات فيها، والنقاط على قطر المعايرة التامة."
   },
-  {
-    "slug": "egypt-power-transition",
-    "repo": "egypt-power-transition",
-    "name": "Egypt's power transition",
-    "order": 17,
-    "image": "proj-power.jpg",
-    "image_alt": {
-      "en": "Egypt's electricity generation mix by source, drawn from the pipeline's own tables.",
-      "ar": "مزيج توليد الكهرباء في مصر بحسب المصدر، مرسوم من جداول خط المعالجة نفسه."
-    },
-    "caption": {
-      "en": "Generation mix, produced by `make all`, not typed by hand.",
-      "ar": "مزيج التوليد، يخرجه make all ولا يُكتب بيد."
-    },
-    "desc": {
-      "en": "Where Egypt's electricity comes from, how far it is from its own renewable target, and what the next decade looks like if nothing changes, rebuilt from public data.",
-      "ar": "من أين تأتي كهرباء مصر، وكم تبعد عن هدفها المتجدّد، وكيف يبدو العقد القادم إن لم يتغيّر شيء، معاد بناؤه من بيانات عامة."
-    },
-    "stack": "Python, pandas, Ember, World Bank, OWID",
-    "numbers": [
-      {
-        "v": "241.6",
-        "k": {
-          "en": "TWh generated in 2025",
-          "ar": "تيراواط ساعة مولّدة في 2025"
-        }
-      },
-      {
-        "v": "13.8%",
-        "k": {
-          "en": "renewables share, up from 12.0%",
-          "ar": "نسبة المتجدّد، صعودًا من 12.0%"
-        }
-      },
-      {
-        "v": "2.82",
-        "k": {
-          "en": "points a year needed; 0.27 delivered",
-          "ar": "نقطة سنويًا مطلوبة؛ والمُنجَز 0.27"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Egypt's electricity mix and its 42%-by-2035 target, rebuilt from public data with every figure generated.",
-      "ar": "مزيج الكهرباء في مصر وهدف 42% بحلول 2035، معاد من بيانات عامة وكل رقم فيه مولَّد."
-    }
-  },
-  {
-    "slug": "egyptian-text-corpus-eda",
-    "repo": "egyptian-text-corpus-eda",
-    "name": "Inside 1.9M Egyptian texts",
-    "order": 18,
-    "image": "proj-corpus.jpg",
-    "image_alt": {
-      "en": "Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents.",
-      "ar": "توزيع السجل في المدوّنة: مصري خالص، ومختلط، ويميل إلى الفصحى."
-    },
-    "caption": {
-      "en": "The register split, generated by the pipeline from the corpus itself.",
-      "ar": "توزيع السجل، يخرجه خط المعالجة من المدوّنة نفسها."
-    },
-    "desc": {
-      "en": "An exploratory analysis of a 1.9M-document Egyptian corpus: how much is dialect, how much is code-switched, how much was stripped before publication.",
-      "ar": "تحليل استكشافي لمدوّنة مصرية من 1.9 مليون مستند: كم فيها من اللهجة، وكم من التبديل اللغوي، وكم أُزيل قبل النشر."
-    },
-    "stack": "Python, pandas, Matplotlib",
-    "numbers": [
-      {
-        "v": "1.92M",
-        "k": {
-          "en": "documents, 130.1M tokens",
-          "ar": "مستند، و130.1 مليون كلمة"
-        }
-      },
-      {
-        "v": "97.16%",
-        "k": {
-          "en": "Egyptian-only, 0.06% MSA-leaning",
-          "ar": "مصري خالص، و0.06% يميل للفصحى"
-        }
-      },
-      {
-        "v": "0.02%",
-        "k": {
-          "en": "exact duplicate rate",
-          "ar": "نسبة التكرار الحرفي"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Opens a 1.9M-document Egyptian corpus and reports what is actually inside it before anyone trains on it.",
-      "ar": "يفتح مدوّنة مصرية من 1.9 مليون مستند ويقول ما فيها فعلًا قبل أن يتدرّب عليها أحد."
-    }
-  },
-  {
-    "slug": "arxiv-arabic-digest",
-    "repo": "arxiv-arabic-digest",
-    "name": "Arabic arXiv digest",
-    "order": 19,
-    "image": null,
-    "desc": {
-      "en": "A daily digest, in Arabic, of the new arXiv papers that matter for Arabic NLP and computer vision. It remembers what it already showed you and writes one readable page a day.",
-      "ar": "خلاصة يومية بالعربية لأوراق arXiv الجديدة المهمة في معالجة العربية والرؤية الحاسوبية، تتذكّر ما عرضته سابقًا وتكتب صفحة واحدة مقروءة كل يوم."
-    },
-    "stack": "Python, arXiv API, GitHub Actions",
-    "numbers": [
-      {
-        "v": "257",
-        "k": {
-          "en": "papers fetched in a run",
-          "ar": "ورقة تُجلب في التشغيل"
-        }
-      },
-      {
-        "v": "233",
-        "k": {
-          "en": "past the relevance filter",
-          "ar": "تجاوزت فلتر الصلة"
-        }
-      },
-      {
-        "v": "12",
-        "k": {
-          "en": "in that day's digest",
-          "ar": "في خلاصة ذلك اليوم"
-        }
-      }
-    ],
-    "shows": {
-      "en": "A daily Arabic digest of new arXiv papers on Arabic NLP and vision, built to survive a reading pile.",
-      "ar": "خلاصة يومية بالعربية لأوراق arXiv الجديدة في العربية والرؤية، مبنية لتنجو من كومة القراءة."
-    }
-  },
-  {
-    "slug": "internship-radar",
-    "repo": "internship-radar",
-    "name": "Internship radar",
-    "order": 20,
-    "image": null,
-    "desc": {
-      "en": "Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.",
-      "ar": "يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويصفّيها، ويحذف الوظيفة المكرّرة، ويكتب خلاصة يومية مرتّبة."
-    },
-    "stack": "Python, GitHub Actions",
-    "numbers": [
-      {
-        "v": "5",
-        "k": {
-          "en": "job boards, four need no key",
-          "ar": "مواقع وظائف، أربعة بلا مفتاح"
-        }
-      },
-      {
-        "v": "1",
-        "k": {
-          "en": "digest a day, committed by cron",
-          "ar": "خلاصة يوميًا يرفعها cron"
-        }
-      }
-    ],
-    "shows": {
-      "en": "Watches five job boards for AI internships a student in Egypt could actually get, and ranks them daily.",
-      "ar": "يراقب خمسة مواقع وظائف لتدريب ذكاء اصطناعي يستطيع طالب في مصر الحصول عليه، ويرتّبها يوميًا."
-    }
+  "caption": {
+   "en": "Predicted against observed readmission rate, by probability bin, on patients the model never saw. Bubble size is the number of encounters in the bin.",
+   "ar": "الاحتمال المتوقّع مقابل المعدّل الملاحَظ، بحسب فئة الاحتمال، على مرضى لم يرهم النموذج. حجم الدائرة هو عدد الزيارات في الفئة."
   }
+ },
+ {
+  "slug": "driftwatch-ml-monitoring",
+  "repo": "driftwatch-ml-monitoring",
+  "name": "driftwatch: serving with drift detection",
+  "order": 4,
+  "image": "proj-driftwatch.jpg",
+  "stack": "Python, FastAPI, Prometheus, scipy",
+  "shows": {
+   "en": "Serves a model and measures how quickly it notices that the world has changed.",
+   "ar": "يقدّم نموذجًا ويقيس سرعة انتباهه إلى تغيّر العالم من حوله."
+  },
+  "desc": {
+   "en": "PSI, Kolmogorov-Smirnov and mean-shift detectors running inside the request path, with a replay experiment that injects a real case-mix shift into a real request stream. A 50% shift is caught in 400 requests with no false alarms; at 25% the conventional PSI threshold catches 2 runs in 10. Monitoring costs 6% of throughput and 315 ms of p99.",
+   "ar": "كاشفات PSI وكولموغوروف-سميرنوف وإزاحة المتوسط تعمل داخل مسار الطلب، مع تجربة إعادة تشغيل تحقن تحوّلًا حقيقيًا في تركيب الحالات داخل تدفّق طلبات حقيقي. تحوّل بنسبة 50% يُكتشف خلال 400 طلب بلا إنذارات كاذبة؛ وعند 25% لا يكتشفه حدّ PSI التقليدي إلا في تجربتين من عشر. وتكلّف المراقبة 6% من الإنتاجية و315 ملّي ثانية في p99."
+  },
+  "numbers": [
+   {
+    "v": "400",
+    "k": {
+     "en": "requests to detect a 50% shift",
+     "ar": "طلبًا لاكتشاف تحوّل بنسبة 50%"
+    }
+   },
+   {
+    "v": "0",
+    "k": {
+     "en": "false alarms in 10 stationary streams",
+     "ar": "إنذارات كاذبة في 10 تدفّقات ثابتة"
+    }
+   },
+   {
+    "v": "6%",
+    "k": {
+     "en": "throughput paid for monitoring",
+     "ar": "من الإنتاجية ثمنًا للمراقبة"
+    }
+   }
+  ],
+  "image_alt": {
+   "en": "Grouped bars showing the share of runs that raised an alarm at four drift severities, for three detectors. All detectors catch 50% and 100% shifts; only the lower PSI threshold and KS catch the 25% shift.",
+   "ar": "أعمدة مجمَّعة تُظهر نسبة التجارب التي أطلقت إنذارًا عند أربع شدات انزياح، لثلاثة كاشفات. كلها تكتشف تحوّل 50% و100%، بينما حدّ PSI الأدنى وKS وحدهما يكتشفان تحوّل 25%."
+  },
+  "caption": {
+   "en": "Share of runs that raised an alarm, by how much of the traffic came from the shifted subpopulation. Nothing fires at zero drift.",
+   "ar": "نسبة التجارب التي أطلقت إنذارًا، بحسب حصة الحركة القادمة من الفئة المتحوّلة. لا شيء ينطلق عند انعدام الانزياح."
+  }
+ },
+ {
+  "slug": "household-load-forecasting",
+  "repo": "household-load-forecasting",
+  "name": "Day-ahead load forecasting",
+  "order": 5,
+  "image": "proj-forecasting.jpg",
+  "stack": "Python, pandas, scikit-learn, UCI data",
+  "shows": {
+   "en": "Forecasts the next 24 hours of a real house's electricity use, and loses to the naive baseline at hour 24.",
+   "ar": "يتوقّع استهلاك منزل حقيقي من الكهرباء للساعات الأربع والعشرين القادمة، ويخسر أمام النموذج الساذج عند الساعة 24."
+  },
+  "desc": {
+   "en": "Hourly load built from 2.08 million minute readings, a feature builder with a test that proves it does not look past the forecast origin, and four baselines. Gradient boosting reaches MASE 0.947 against 1.107 for the same hour yesterday, 14.4% lower absolute error, and is worse than that baseline at horizon 24.",
+   "ar": "حِمل ساعي مبنيّ من 2.08 مليون قراءة دقيقة، وبناء سمات مع اختبار يُثبت أنه لا ينظر بعد لحظة التنبؤ، وأربعة نماذج مرجعية. التعزيز التدريجي يحقّق MASE 0.947 مقابل 1.107 لنفس الساعة أمس، أي خطأ مطلق أقل بنسبة 14.4%، وهو أسوأ من ذلك المرجع عند الأفق 24."
+  },
+  "numbers": [
+   {
+    "v": "0.947",
+    "k": {
+     "en": "MASE, against 1.107 for seasonal naive",
+     "ar": "MASE مقابل 1.107 للساذج الموسمي"
+    }
+   },
+   {
+    "v": "14.4%",
+    "k": {
+     "en": "lower error than same hour yesterday",
+     "ar": "خطأ أقل من نفس الساعة أمس"
+    }
+   },
+   {
+    "v": "98",
+    "k": {
+     "en": "day-ahead origins backtested",
+     "ar": "لحظة تنبؤ اختُبرت رجعيًا"
+    }
+   }
+  ],
+  "image_alt": {
+   "en": "Two lines of mean absolute error against forecast horizon: gradient boosting below the seasonal naive baseline for most horizons, and above it at hour 24.",
+   "ar": "خطّان لمتوسط الخطأ المطلق بحسب أفق التنبؤ: التعزيز التدريجي أدنى من النموذج الساذج في معظم الآفاق، وأعلى منه عند الساعة 24."
+  },
+  "caption": {
+   "en": "Error by hour ahead. The learned model wins early and loses to the naive baseline at hour 24, which is where a day-ahead forecast is hardest.",
+   "ar": "الخطأ بحسب الساعة القادمة. النموذج المدرَّب يتقدّم في البداية ويخسر أمام النموذج الساذج عند الساعة 24، وهي أصعب نقطة في تنبؤ اليوم القادم."
+  }
+ },
+ {
+  "slug": "movielens-ranking-recsys",
+  "repo": "movielens-ranking-recsys",
+  "name": "Movie ranking, five ways",
+  "order": 6,
+  "image": "proj-recsys.jpg",
+  "stack": "Python, NumPy, SciPy, MovieLens-1M",
+  "shows": {
+   "en": "Five recommenders ranked on the whole MovieLens catalogue, with the cold-start hole measured rather than mentioned.",
+   "ar": "خمسة أنظمة توصية مرتّبة على كامل كتالوج MovieLens، مع قياس ثغرة البداية الباردة لا مجرّد ذكرها."
+  },
+  "desc": {
+   "en": "Leave-one-out over 3,706 films with no negative sampling: EASE reaches NDCG@10 0.0525 and a median rank of 142, against 0.0195 for most-popular. For items with fewer than 20 training interactions the same model scores exactly 0.000, and that is the number that matters.",
+   "ar": "تقييم leave-one-out على 3,706 فيلمًا بلا أخذ عيّنات سالبة: EASE يحقّق NDCG@10 = 0.0525 ووسيط رتبة 142، مقابل 0.0195 للشائع. وللعناصر التي لها أقل من 20 تفاعلًا تدريبيًا يحقّق النموذج نفسه 0.000 بالضبط، وهذا هو الرقم المهم."
+  },
+  "numbers": [
+   {
+    "v": "0.0525",
+    "k": {
+     "en": "NDCG@10 over 3,706 candidates",
+     "ar": "NDCG@10 على 3,706 مرشّحًا"
+    }
+   },
+   {
+    "v": "142",
+    "k": {
+     "en": "median rank of the right film",
+     "ar": "وسيط رتبة الفيلم الصحيح"
+    }
+   },
+   {
+    "v": "0.000",
+    "k": {
+     "en": "NDCG@10 for items with under 20 ratings",
+     "ar": "NDCG@10 للعناصر بأقل من 20 تقييمًا"
+    }
+   }
+  ],
+  "image_alt": {
+   "en": "Horizontal bars of NDCG@10 for five recommenders: random 0.0010, most popular 0.0195, item-kNN 0.0296, SVD-64 0.0470 and EASE 0.0525, with EASE highlighted.",
+   "ar": "أعمدة أفقية لـNDCG@10 لخمسة أنظمة: عشوائي 0.0010، الأكثر شيوعًا 0.0195، item-kNN 0.0296، SVD-64 0.0470، وEASE 0.0525، مع إبراز EASE."
+  },
+  "caption": {
+   "en": "NDCG@10 for five recommenders over the full 3,706-item catalogue, with no negative sampling.",
+   "ar": "NDCG@10 لخمسة أنظمة على كامل الكتالوج (3,706 عناصر)، بلا أخذ عيّنات سالبة."
+  }
+ },
+ {
+  "slug": "esc50-audio-cnn-from-scratch",
+  "repo": "esc50-audio-cnn-from-scratch",
+  "name": "Environmental sound, from scratch",
+  "order": 7,
+  "image": "proj-audio.jpg",
+  "stack": "Python, PyTorch, NumPy, ESC-50",
+  "shows": {
+   "en": "Classifies 50 kinds of environmental sound with a network trained from scratch on one CPU core, and says where it falls short.",
+   "ar": "يصنّف 50 نوعًا من أصوات البيئة بشبكة مدرَّبة من الصفر على نواة معالج واحدة، ويقول أين تقصّر."
+  },
+  "desc": {
+   "en": "The mel filterbank, the STFT framing and the training loop are written by hand and tested against a naive DFT. Accuracy is 0.649 across five folds, against 0.79 to 0.89 for published from-scratch networks and above 0.95 for pretrained ones. The gap is training budget, and the README says so instead of hiding it.",
+   "ar": "بنك مرشّحات mel والتقطيع وتحلقة التدريب مكتوبة يدويًا ومختبَرة مقابل تحويل فورييه مباشر. الدقة 0.649 على خمس طبقات، مقابل 0.79 إلى 0.89 لشبكات منشورة مدرَّبة من الصفر وأعلى من 0.95 لشبكات مدرَّبة مسبقًا. الفارق في ميزانية التدريب، والـREADME يقول ذلك بدل أن يخفيه."
+  },
+  "numbers": [
+   {
+    "v": "0.649",
+    "k": {
+     "en": "accuracy over five folds, from scratch",
+     "ar": "دقة على خمس طبقات، من الصفر"
+    }
+   },
+   {
+    "v": "595k",
+    "k": {
+     "en": "parameters, no pretrained weights",
+     "ar": "معاملًا، بلا أوزان مدرَّبة مسبقًا"
+    }
+   },
+   {
+    "v": "22",
+    "k": {
+     "en": "epochs per fold on one CPU core",
+     "ar": "دورة لكل طبقة على نواة واحدة"
+    }
+   }
+  ],
+  "image_alt": {
+   "en": "Horizontal bars of accuracy for the ten weakest sound classes, from helicopter at 0.05 to airplane at 0.47, against an overall accuracy of 0.649.",
+   "ar": "أعمدة أفقية لدقة أضعف عشر فئات صوتية، من الهليكوبتر 0.05 إلى الطائرة 0.47، مقابل دقة إجمالية 0.649."
+  },
+  "caption": {
+   "en": "The ten classes the network handles worst, averaged over the five official folds. Overall accuracy is 0.649 against 0.020 chance.",
+   "ar": "أضعف عشر فئات لدى الشبكة، بمتوسط الطبقات الرسمية الخمس. الدقة الإجمالية 0.649 مقابل 0.020 للصدفة."
+  }
+ },
+ {
+  "slug": "marzouk",
+  "repo": "marzouk",
+  "name": "Marzouk storefront",
+  "image": "proj-marzouk.jpg",
+  "image_alt": {
+   "en": "The Marzouk storefront home page: the search field, the department bar, the headline and three featured product cards.",
+   "ar": "الصفحة الرئيسية لمتجر مرزوق: حقل البحث، وشريط الأقسام، والعنوان، وثلاثة منتجات مميّزة."
+  },
+  "caption": {
+   "en": "The home page: ten rails, a ranked search and no payment step anywhere.",
+   "ar": "الصفحة الرئيسية: عشرة أرفف، وبحث مرتّب، ولا خطوة دفع في أي مكان."
+  },
+  "desc": {
+   "en": "A complete storefront on FastAPI and SQLite: fourteen departments with filters and six sort orders, ranked FTS5 search that survives typos, product pages with per-variant stock, a server-side basket, guest checkout and a login-gated admin. 2,890 products, all invented by a seeded script, and a generated SVG for every SKU.",
+   "ar": "متجر كامل على FastAPI وSQLite: أربعة عشر قسمًا بمرشّحات وستّة ترتيبات، وبحث FTS5 مرتّب يتجاوز الأخطاء المطبعية، وصفحات منتجات بمخزون لكل خيار، وسلّة على الخادم، وشراء كزائر، ولوحة إدارة محميّة بكلمة مرور. 2,890 منتجًا كلها مولّدة بسكربت ثابت البذرة، ورسم SVG لكل منتج."
+  },
+  "stack": "Python, FastAPI, SQLite FTS5, Jinja",
+  "numbers": [
+   {
+    "v": "2,890",
+    "k": {
+     "en": "invented products across 14 departments",
+     "ar": "منتجًا مولّدًا في 14 قسمًا"
+    }
+   },
+   {
+    "v": "8.6 ms",
+    "k": {
+     "en": "p50 for the home page, one vCPU",
+     "ar": "p50 للصفحة الرئيسية على نواة واحدة"
+    }
+   },
+   {
+    "v": "45",
+    "k": {
+     "en": "tests, all passing in 4 s",
+     "ar": "اختبارًا تنجح كلها في أربع ثوانٍ"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Shows the whole product, not a model: a database, search, sessions, a basket and an admin, with latency measured on one core.",
+   "ar": "يعرض المنتج كاملًا لا نموذجًا: قاعدة بيانات، وبحث، وجلسات، وسلّة، ولوحة إدارة، مع قياس زمن الاستجابة على نواة واحدة."
+  },
+  "order": 8
+ },
+ {
+  "slug": "ml-experiment-automation",
+  "repo": "ml-experiment-automation",
+  "name": "Resumable experiment sweeps",
+  "shows": {
+   "en": "Shows the harness rather than the model: fingerprints that refuse duplicate work, a registry a person can read, and a measurement of its own reproducibility limits.",
+   "ar": "يعرض الأداة لا النموذج: بصمات تمنع تكرار العمل، وسجل يقرأه إنسان، وقياسًا لحدود قابليته للتكرار هو نفسه."
+  },
+  "desc": {
+   "en": "A sweep runner built on one append-only JSONL registry: describe a search space in YAML, run grid, random or successive-halving sweeps, and kill it whenever you like, because the next invocation resumes from the last finished trial and refuses a configuration it has already run. The example workload is ArSAS Arabic sentiment on one core. The honest part is the report: the top five configurations span less than one standard deviation of split noise (0.0092), so it prints the whole top slice instead of crowning a winner.",
+   "ar": "مشغّل مسح للمعاملات مبني على سجل JSONL واحد يُضاف إليه فقط: تصف مساحة البحث في YAML، وتشغّل مسحًا شبكيًا أو عشوائيًا أو بتنصيف متتالٍ، وتوقفه متى شئت، لأن التشغيل التالي يكمل من آخر تجربة منتهية ويرفض إعدادًا جرى من قبل. الحملة المثال هي ArSAS للمشاعر العربية على نواة واحدة. والجزء الصادق هو التقرير: أفضل خمسة إعدادات تقع داخل أقل من انحراف معياري واحد من ضجيج التقسيم (0.0092)، فالتقرير يعرض الشريحة العليا كلها بدل أن يتوّج فائزًا."
+  },
+  "stack": "Python, scikit-learn, YAML, JSONL",
+  "numbers": [
+   {
+    "v": "0.6208",
+    "k": {
+     "en": "macro F1 on the held-out test, ArSAS",
+     "ar": "ماكرو F1 على مجموعة الاختبار المحجوزة، ArSAS"
+    }
+   },
+   {
+    "v": "191.5 s",
+    "k": {
+     "en": "compute for 40 trials, one core",
+     "ar": "زمن حساب 40 تجربة على نواة واحدة"
+    }
+   },
+   {
+    "v": "3/8",
+    "k": {
+     "en": "trials survived a kill at 20 s; a plain loop kept 0/8",
+     "ar": "تجارب نجت من الإنهاء عند 20 ثانية، مقابل 0/8 في حلقة عادية"
+    }
+   }
+  ],
+  "order": 9
+ },
+ {
+  "slug": "cv-classical-pipelines-canny-harris-sift-ransac",
+  "repo": "cv-classical-pipelines-canny-harris-sift-ransac",
+  "name": "Classical CV pipelines",
+  "order": 10,
+  "image": "proj-cv.jpg",
+  "image_alt": {
+   "en": "Canny edge detection stages: the source photograph, gradients, non-maximum suppression and the final hysteresis edges.",
+   "ar": "مراحل كشف الحواف في Canny: الصورة الأصلية، والتدرّجات، وكبح القيم غير القصوى، والحواف النهائية."
+  },
+  "caption": {
+   "en": "The Canny stages from the notebook: gradient, suppression, hysteresis.",
+   "ar": "مراحل Canny من الدفتر: التدرّج، والكبح، والهستيريسيس."
+  },
+  "desc": {
+   "en": "Canny, Harris, SIFT and RANSAC written from scratch in NumPy, then wired into the pipeline that uses them, with every stage measured against OpenCV.",
+   "ar": "Canny وHarris وSIFT وRANSAC مكتوبة من الصفر بـ NumPy، ثم موصولة في خط المعالجة الذي يستخدمها، وكل مرحلة مقيسة أمام OpenCV."
+  },
+  "stack": "Python, NumPy, Jupyter",
+  "numbers": [
+   {
+    "v": "99.7%",
+    "k": {
+     "en": "Canny pixels within 1 px of OpenCV",
+     "ar": "بكسلات Canny داخل بكسل من OpenCV"
+    }
+   },
+   {
+    "v": "0.999907",
+    "k": {
+     "en": "Harris response correlation",
+     "ar": "ارتباط استجابة Harris"
+    }
+   },
+   {
+    "v": "99.2%",
+    "k": {
+     "en": "RANSAC inliers in 3 iterations",
+     "ar": "نقاط RANSAC الداخلية في 3 تكرارات"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Four classic vision algorithms written from scratch, with the gap to OpenCV measured instead of hidden.",
+   "ar": "أربع خوارزميات رؤية كلاسيكية مكتوبة من الصفر، والفجوة إلى OpenCV مقيسة لا مخفيّة."
+  }
+ },
+ {
+  "slug": "nile-delta-landcover",
+  "repo": "nile-delta-landcover",
+  "name": "Nile Delta land cover",
+  "shows": {
+   "en": "Shows the change question answered end to end from free data, with the five classes that fail reported next to the two that work.",
+   "ar": "يعرض سؤال التغيّر مجابًا من بيانات مجانية من طرف إلى طرف، والفئات الخمس التي تفشل معروضة بجانب الاثنتين اللتين تعملان."
+  },
+  "desc": {
+   "en": "A random forest over six Sentinel-2 bands, seven spectral indices and two texture layers, predicting two clear-sky August dates five years apart over the farmland around Tanta, with ESA WorldCover 2021 as labels. 518,400 pixels, 20,736 hectares, no GPU. Overall accuracy is 0.884 but mean IoU is 0.230: cropland and built-up are the only classes that work, and the labels are WorldCover pseudo-labels, so every score measures agreement with WorldCover rather than with the ground.",
+   "ar": "غابة عشوائية على ست حزم من Sentinel-2 وسبعة مؤشرات طيفية وطبقتي نسيج، تتنبأ بتاريخين صافيين في أغسطس بينهما خمس سنوات فوق أراضي طنطا الزراعية، بتسميات ESA WorldCover 2021. 518,400 بكسل، و20,736 هكتارًا، بلا GPU. الدقة الكلية 0.884 لكن متوسط IoU هو 0.230: الأراضي الزراعية والمباني فقط هما الفئتان اللتان تعملان، والتسميات تسميات بديلة من WorldCover، فكل نتيجة تقيس التوافق مع WorldCover لا مع الأرض."
+  },
+  "stack": "Python, scikit-learn, Sentinel-2, ESA WorldCover",
+  "numbers": [
+   {
+    "v": "547 ha",
+    "k": {
+     "en": "net farmland turned into buildings, 2019 to 2024",
+     "ar": "صافي الأراضي الزراعية التي صارت مبانٍ، 2019 إلى 2024"
+    }
+   },
+   {
+    "v": "2.6%",
+    "k": {
+     "en": "of the compared area changed to buildings",
+     "ar": "من المساحة المقارنة تحوّل إلى مبانٍ"
+    }
+   },
+   {
+    "v": "0.230",
+    "k": {
+     "en": "mean IoU over seven classes; two of them work",
+     "ar": "متوسط IoU على سبع فئات، اثنتان منها تعملان"
+    }
+   }
+  ],
+  "order": 11
+ },
+ {
+  "slug": "arabic-doc-intake-platform",
+  "repo": "arabic-doc-intake-platform",
+  "name": "Arabic document intake",
+  "image": "proj-intake.jpg",
+  "image_alt": {
+   "en": "The review screen: an Arabic invoice on the right with the detected field boxes drawn on it, and the extracted fields on the left with a confidence bar each.",
+   "ar": "شاشة المراجعة: فاتورة عربية على اليمين وقد رُسمت عليها صناديق الحقول المكتشفة، والحقول المستخرجة على اليسار مع شريط ثقة لكل حقل."
+  },
+  "caption": {
+   "en": "The review screen: word boxes on the page, six fields with confidence beside them.",
+   "ar": "شاشة المراجعة: صناديق الكلمات على الصفحة، وستة حقول بجانبها درجة الثقة."
+  },
+  "desc": {
+   "en": "A full intake pipeline: upload, a job queue, Tesseract over Arabic pages, label-driven field extraction with a real validator behind each field, then a constrained second pass that re-reads each value with a character whitelist. FastAPI, SQLite in WAL mode and a worker thread, sized for one vCPU and one gigabyte.",
+   "ar": "خطّ استقبال مستندات كامل: رفع، وطابور مهام، وTesseract على الصفحات العربية، واستخراج حقول بقيادة العناوين مع مدقّق حقيقي لكل حقل، ثم تمريرة ثانية مقيّدة تعيد قراءة كل قيمة بقائمة أحرف مسموحة. FastAPI وSQLite بوضع WAL وخيط عامل، بمقاس نواة واحدة وجيجابايت واحدة."
+  },
+  "stack": "Python, FastAPI, Tesseract, SQLite, Docker",
+  "numbers": [
+   {
+    "v": "0.92",
+    "k": {
+     "en": "F1 on documents with Western digits",
+     "ar": "F1 على المستندات بأرقام غربية"
+    }
+   },
+   {
+    "v": "0.09",
+    "k": {
+     "en": "F1 on Arabic-Indic digits, the honest gap",
+     "ar": "F1 على الأرقام العربية الهندية، وهي الفجوة الصريحة"
+    }
+   },
+   {
+    "v": "0.541",
+    "k": {
+     "en": "F1 over 180 field slots, up from 0.480",
+     "ar": "F1 على 180 حقلًا، مقابل 0.480"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Shows the numbers that went wrong as plainly as the ones that went right: the Arabic-Indic digit failure is on the card, not buried.",
+   "ar": "يعرض الأرقام التي أخفقت كما يعرض التي نجحت: تعثّر الأرقام العربية الهندية مذكور على البطاقة، لا مخفيًا."
+  },
+  "order": 12
+ },
+ {
+  "slug": "arabic-dialect-id",
+  "repo": "arabic-dialect-id",
+  "name": "Arabic dialect identification",
+  "order": 13,
+  "image": "proj-dialect.jpg",
+  "image_alt": {
+   "en": "Confusion matrix of the five dialects on the held-out test set.",
+   "ar": "مصفوفة الالتباس للهجات الخمس على مجموعة الاختبار المحجوزة."
+  },
+  "caption": {
+   "en": "The committed confusion matrix: which dialects the model mixes up.",
+   "ar": "مصفوفة الالتباس المرفوعة مع المستودع: أي اللهجات يخلط بينها النموذج."
+  },
+  "desc": {
+   "en": "Given an Arabic tweet, say which country's dialect it is in, with a calibrated confidence and a confusion matrix that shows what it gets wrong.",
+   "ar": "يعطي تغريدة عربية، فيحدّد لهجة أي بلد كُتبت به، بثقة معايرة، ومصفوفة التباس تُظهر ما يخطئ فيه."
+  },
+  "stack": "Python, scikit-learn, TF-IDF, LinearSVC",
+  "numbers": [
+   {
+    "v": "86.6%",
+    "k": {
+     "en": "accuracy on the held-out split",
+     "ar": "دقة على القسم المحجوز للاختبار"
+    }
+   },
+   {
+    "v": "0.836",
+    "k": {
+     "en": "macro F1 across five dialects",
+     "ar": "F1 ماكرو على خمس لهجات"
+    }
+   },
+   {
+    "v": "0.903",
+    "k": {
+     "en": "F1 on the Egypt-vs-rest head",
+     "ar": "F1 في رأس مصر مقابل الباقي"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Tells which Arab country a tweet's dialect is from, and shows the confusion it makes.",
+   "ar": "يحدّد لهجة التغريدة وأي بلد عربي، ويُظهر الالتباس الذي يقع فيه."
+  }
+ },
+ {
+  "slug": "arabic-rag-qa",
+  "repo": "arabic-rag-qa",
+  "name": "Arabic RAG question answering",
+  "shows": {
+   "en": "Shows retrieval measured properly rather than a chatbot demo: recall at 1, 5 and 10, MRR, and how often the gold answer actually reaches the generator.",
+   "ar": "يعرض الاسترجاع مقيسًا كما يجب، لا عرضًا تجريبيًا لمحادثة: الاستدعاء عند 1 و5 و10، وMRR، ونسبة الأسئلة التي يصل جوابها الذهبي فعلًا إلى المولّد."
+  },
+  "desc": {
+   "en": "Arabic questions over 5,545 Arabic Wikipedia passages, answered only from what is retrieved: sentence-aligned chunking, Arabic normalisation, a conservative stemmer, Okapi BM25, and a static-embedding dense arm fused by reciprocal rank fusion. 6,037 held-out questions, one vCPU, no GPU. Fusion wins when the reader gets ten passages and loses when it gets one: the tuned lexical retriever still beats it at rank 1, 44.4% for the lexical retriever against 43.5% for the hybrid, and the README says so.",
+   "ar": "أسئلة عربية على 5,545 مقطعًا من ويكيبيديا العربية، يُجاب عنها من المقاطع المسترجعة فقط: تقطيع عند حدود الجمل، وتطبيع عربي، ومجذّر محافظ، وOkapi BM25، وذراع كثيف بتضمين ساكن يُدمج بالدمج بترتيب الرتب. 6,037 سؤالًا محجوزًا، على نواة واحدة بلا GPU. الدمج يفوز حين يتلقى القارئ عشرة مقاطع ويخسر حين يتلقى مقطعًا واحدًا: المسترجع المعجمي المضبوط يتقدم عليه في الرتبة الأولى: 44.4% للمعجمي مقابل 43.5% للهجين، والـREADME يقول ذلك."
+  },
+  "stack": "Python, NumPy, SciPy, BM25, reciprocal rank fusion",
+  "numbers": [
+   {
+    "v": "72.8%",
+    "k": {
+     "en": "recall@10, hybrid BM25 + dense",
+     "ar": "استدعاء@10، هجين BM25 + كثيف"
+    }
+   },
+   {
+    "v": "0.532",
+    "k": {
+     "en": "MRR@10 for the same run",
+     "ar": "MRR@10 للتشغيل نفسه"
+    }
+   },
+   {
+    "v": "65.1%",
+    "k": {
+     "en": "questions whose answer reached the top 5",
+     "ar": "أسئلة وصل جوابها إلى أفضل خمسة مقاطع"
+    }
+   }
+  ],
+  "order": 14
+ },
+ {
+  "slug": "nested-arabic-ner",
+  "repo": "nested-arabic-ner",
+  "name": "Nested Arabic NER",
+  "image": null,
+  "desc": {
+   "en": "Two taggers on the same features over Wojood: a flat BIO CRF and a three-layer CRF that tags each mention level separately. The layered model is not a better model, it is the same features with somewhere to put a name that sits inside an organisation.",
+   "ar": "وسمتان على الميزات نفسها فوق Wojood: CRF مسطّح بترميز BIO، وCRF بثلاث طبقات يوسم كل مستوى من الإشارات على حدة. النموذج الطبقي ليس أفضل تدريبًا، بل الميزات نفسها مع مكان يضع فيه اسمًا داخل اسم مؤسسة."
+  },
+  "stack": "Python, scikit-learn, sklearn-crfsuite, Wojood",
+  "numbers": [
+   {
+    "v": "0.871",
+    "k": {
+     "en": "F1 on nested mentions, against 0.142 flat",
+     "ar": "F1 على الإشارات المتداخلة، مقابل 0.142 للمسطّح"
+    }
+   },
+   {
+    "v": "0.717",
+    "k": {
+     "en": "overall F1, five-fold mean",
+     "ar": "F1 الكلي، متوسط خمس طيّات"
+    }
+   },
+   {
+    "v": "18.7%",
+    "k": {
+     "en": "of the mentions in the corpus are nested",
+     "ar": "من إشارات المدونة متداخلة"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Shows a limitation of the standard approach measured on the exact mentions it fails on, not an average that hides it.",
+   "ar": "يعرض قصور الطريقة الشائعة مقيسًا على الإشارات التي تفشل فيها بالضبط، لا متوسطًا يخفيها."
+  },
+  "order": 15
+ },
+ {
+  "slug": "arabic-diacritization",
+  "repo": "arabic-diacritization",
+  "name": "Arabic diacritisation",
+  "image": null,
+  "desc": {
+   "en": "Diacritisation as character classification: every letter, predict the mark that follows it from a window of surrounding letters. Hashing features into a linear model, no transformer and no pretrained language model, to see exactly how far that gets.",
+   "ar": "التشكيل كتصنيف حروف: لكل حرف، توقّع الحركة التي تليه من نافذة من الحروف المحيطة. ميزات مُجزّأة بتجزئة عشوائية في نموذج خطّي، بلا محوّل وبلا نموذج لغوي مدرب مسبقًا، لنرى إلى أين يصل ذلك بالضبط."
+  },
+  "stack": "Python, scikit-learn, FeatureHasher, SGD",
+  "numbers": [
+   {
+    "v": "9.75%",
+    "k": {
+     "en": "diacritic error rate on 295,636 held-out characters",
+     "ar": "نسبة خطأ التشكيل على 295,636 حرفًا محجوزًا"
+    }
+   },
+   {
+    "v": "35.9%",
+    "k": {
+     "en": "error rate of the per-letter baseline",
+     "ar": "نسبة خطأ الأساس لكل حرف"
+    }
+   },
+   {
+    "v": "26,359",
+    "k": {
+     "en": "characters per second at prediction",
+     "ar": "حرفًا في الثانية عند التنبؤ"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Shows a strong result from a model that trains in 70 seconds on one core, with the baselines beside it so the gain is visible.",
+   "ar": "يعرض نتيجة قوية من نموذج يتدرّب في 70 ثانية على نواة واحدة، وبجانبها خطوط الأساس ليظهر الفرق."
+  },
+  "order": 16
+ },
+ {
+  "slug": "arabic-document-ocr-bench",
+  "repo": "arabic-document-ocr-bench",
+  "name": "Arabic OCR benchmark",
+  "order": 17,
+  "image": null,
+  "desc": {
+   "en": "A reproducible comparison of open-source OCR on real Arabic documents, with CER, WER and runtime per page measured on one sample set and an error breakdown for what breaks in Arabic.",
+   "ar": "مقارنة قابلة للتكرار بين أنظمة OCR مفتوحة على مستندات عربية حقيقية، بـ CER وWER وزمن لكل صفحة على العيّنة نفسها، مع تحليل الأخطاء التي تخصّ العربية."
+  },
+  "stack": "Python, Tesseract, EasyOCR, PaddleOCR",
+  "numbers": [
+   {
+    "v": "600",
+    "k": {
+     "en": "transcriptions over 150 pages, 4 systems",
+     "ar": "تفريغ على 150 صفحة و4 أنظمة"
+    }
+   },
+   {
+    "v": "0.474",
+    "k": {
+     "en": "best CER on the KHATT forms",
+     "ar": "أفضل CER على نماذج KHATT"
+    }
+   },
+   {
+    "v": "0.24s",
+    "k": {
+     "en": "per page, fastest system",
+     "ar": "لكل صفحة، أسرع نظام"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Puts four open-source OCR systems on the same 150 Arabic documents and measures all of them.",
+   "ar": "يضع أربعة أنظمة OCR مفتوحة على 150 مستندًا عربيًا واحدًا ويقيسها كلها."
+  }
+ },
+ {
+  "slug": "arabic-nlp-serving",
+  "repo": "arabic-nlp-serving",
+  "name": "Serving an Arabic model",
+  "order": 18,
+  "image": null,
+  "desc": {
+   "en": "An AraBERT sentiment classifier behind FastAPI, exported to ONNX, quantised to int8 and load-tested until it saturates, with what int8 actually costs in accuracy.",
+   "ar": "مصنّف مشاعر عربي على AraBERT خلف FastAPI، مُصدَّر إلى ONNX ومكمَّم إلى int8، ومُختبَر بالحمل حتى التشبّع، مع كلفة int8 الحقيقية في الدقة."
+  },
+  "stack": "FastAPI, ONNX Runtime, int8, Prometheus",
+  "numbers": [
+   {
+    "v": "44.0",
+    "k": {
+     "en": "requests per second on one vCPU",
+     "ar": "طلب في الثانية على نواة واحدة"
+    }
+   },
+   {
+    "v": "22/25",
+    "k": {
+     "en": "p50 / p95 latency, ms",
+     "ar": "زمن الاستجابة p50 / p95 بالمللي ثانية"
+    }
+   },
+   {
+    "v": "5.1",
+    "k": {
+     "en": "macro F1 points paid for int8",
+     "ar": "نقاط F1 ماكرو ثمنًا لـ int8"
+    }
+   }
+  ],
+  "shows": {
+   "en": "An Arabic sentiment model behind an API, load-tested until it saturates, with the cost of int8 stated.",
+   "ar": "نموذج مشاعر عربي خلف واجهة، مختبَر بالحمل حتى التشبّع، وكلفة int8 معلنة."
+  }
+ },
+ {
+  "slug": "egypt-power-transition",
+  "repo": "egypt-power-transition",
+  "name": "Egypt's power transition",
+  "order": 19,
+  "image": "proj-power.jpg",
+  "image_alt": {
+   "en": "Egypt's electricity generation mix by source, drawn from the pipeline's own tables.",
+   "ar": "مزيج توليد الكهرباء في مصر بحسب المصدر، مرسوم من جداول خط المعالجة نفسه."
+  },
+  "caption": {
+   "en": "Generation mix, produced by `make all`, not typed by hand.",
+   "ar": "مزيج التوليد، يخرجه make all ولا يُكتب بيد."
+  },
+  "desc": {
+   "en": "Where Egypt's electricity comes from, how far it is from its own renewable target, and what the next decade looks like if nothing changes, rebuilt from public data.",
+   "ar": "من أين تأتي كهرباء مصر، وكم تبعد عن هدفها المتجدّد، وكيف يبدو العقد القادم إن لم يتغيّر شيء، معاد بناؤه من بيانات عامة."
+  },
+  "stack": "Python, pandas, Ember, World Bank, OWID",
+  "numbers": [
+   {
+    "v": "241.6",
+    "k": {
+     "en": "TWh generated in 2025",
+     "ar": "تيراواط ساعة مولّدة في 2025"
+    }
+   },
+   {
+    "v": "13.8%",
+    "k": {
+     "en": "renewables share, up from 12.0%",
+     "ar": "نسبة المتجدّد، صعودًا من 12.0%"
+    }
+   },
+   {
+    "v": "2.82",
+    "k": {
+     "en": "points a year needed; 0.27 delivered",
+     "ar": "نقطة سنويًا مطلوبة؛ والمُنجَز 0.27"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Egypt's electricity mix and its 42%-by-2035 target, rebuilt from public data with every figure generated.",
+   "ar": "مزيج الكهرباء في مصر وهدف 42% بحلول 2035، معاد من بيانات عامة وكل رقم فيه مولَّد."
+  }
+ },
+ {
+  "slug": "egyptian-text-corpus-eda",
+  "repo": "egyptian-text-corpus-eda",
+  "name": "Inside 1.9M Egyptian texts",
+  "order": 20,
+  "image": "proj-corpus.jpg",
+  "image_alt": {
+   "en": "Register split across the corpus: Egyptian-only, mixed and MSA-leaning documents.",
+   "ar": "توزيع السجل في المدوّنة: مصري خالص، ومختلط، ويميل إلى الفصحى."
+  },
+  "caption": {
+   "en": "The register split, generated by the pipeline from the corpus itself.",
+   "ar": "توزيع السجل، يخرجه خط المعالجة من المدوّنة نفسها."
+  },
+  "desc": {
+   "en": "An exploratory analysis of a 1.9M-document Egyptian corpus: how much is dialect, how much is code-switched, how much was stripped before publication.",
+   "ar": "تحليل استكشافي لمدوّنة مصرية من 1.9 مليون مستند: كم فيها من اللهجة، وكم من التبديل اللغوي، وكم أُزيل قبل النشر."
+  },
+  "stack": "Python, pandas, Matplotlib",
+  "numbers": [
+   {
+    "v": "1.92M",
+    "k": {
+     "en": "documents, 130.1M tokens",
+     "ar": "مستند، و130.1 مليون كلمة"
+    }
+   },
+   {
+    "v": "97.16%",
+    "k": {
+     "en": "Egyptian-only, 0.06% MSA-leaning",
+     "ar": "مصري خالص، و0.06% يميل للفصحى"
+    }
+   },
+   {
+    "v": "0.02%",
+    "k": {
+     "en": "exact duplicate rate",
+     "ar": "نسبة التكرار الحرفي"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Opens a 1.9M-document Egyptian corpus and reports what is actually inside it before anyone trains on it.",
+   "ar": "يفتح مدوّنة مصرية من 1.9 مليون مستند ويقول ما فيها فعلًا قبل أن يتدرّب عليها أحد."
+  }
+ },
+ {
+  "slug": "arxiv-arabic-digest",
+  "repo": "arxiv-arabic-digest",
+  "name": "Arabic arXiv digest",
+  "order": 21,
+  "image": null,
+  "desc": {
+   "en": "A daily digest, in Arabic, of the new arXiv papers that matter for Arabic NLP and computer vision. It remembers what it already showed you and writes one readable page a day.",
+   "ar": "خلاصة يومية بالعربية لأوراق arXiv الجديدة المهمة في معالجة العربية والرؤية الحاسوبية، تتذكّر ما عرضته سابقًا وتكتب صفحة واحدة مقروءة كل يوم."
+  },
+  "stack": "Python, arXiv API, GitHub Actions",
+  "numbers": [
+   {
+    "v": "257",
+    "k": {
+     "en": "papers fetched in a run",
+     "ar": "ورقة تُجلب في التشغيل"
+    }
+   },
+   {
+    "v": "233",
+    "k": {
+     "en": "past the relevance filter",
+     "ar": "تجاوزت فلتر الصلة"
+    }
+   },
+   {
+    "v": "12",
+    "k": {
+     "en": "in that day's digest",
+     "ar": "في خلاصة ذلك اليوم"
+    }
+   }
+  ],
+  "shows": {
+   "en": "A daily Arabic digest of new arXiv papers on Arabic NLP and vision, built to survive a reading pile.",
+   "ar": "خلاصة يومية بالعربية لأوراق arXiv الجديدة في العربية والرؤية، مبنية لتنجو من كومة القراءة."
+  }
+ },
+ {
+  "slug": "internship-radar",
+  "repo": "internship-radar",
+  "name": "Internship radar",
+  "order": 22,
+  "image": null,
+  "desc": {
+   "en": "Watches five public job boards for AI and ML internships in Egypt or remote, filters them, removes the same job listed twice, and writes a ranked daily digest.",
+   "ar": "يراقب خمسة مواقع وظائف عامة لتدريب الذكاء الاصطناعي في مصر أو عن بُعد، ويصفّيها، ويحذف الوظيفة المكرّرة، ويكتب خلاصة يومية مرتّبة."
+  },
+  "stack": "Python, GitHub Actions",
+  "numbers": [
+   {
+    "v": "5",
+    "k": {
+     "en": "job boards, four need no key",
+     "ar": "مواقع وظائف، أربعة بلا مفتاح"
+    }
+   },
+   {
+    "v": "1",
+    "k": {
+     "en": "digest a day, committed by cron",
+     "ar": "خلاصة يوميًا يرفعها cron"
+    }
+   }
+  ],
+  "shows": {
+   "en": "Watches five job boards for AI internships a student in Egypt could actually get, and ranks them daily.",
+   "ar": "يراقب خمسة مواقع وظائف لتدريب ذكاء اصطناعي يستطيع طالب في مصر الحصول عليه، ويرتّبها يوميًا."
+  }
+ }
 ]
